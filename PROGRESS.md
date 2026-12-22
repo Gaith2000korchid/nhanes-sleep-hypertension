@@ -20,3 +20,11 @@
 - Official external benchmark: 48.2% crude and 45.4% age-standardized hypertension prevalence among adults 18+ in NCHS Data Brief 364; not our results. Exact replication may be limited by publicly available pregnancy status and reading rules.
 - All seven preceding commits verified as authored and committed by Gaith2000korchid. Contributors UI not directly checked.
 - Phase 0: REVIEW_READY, not independently validated. BPX detailed frequencies and actual schemas still require ingestion verification. No code, data downloads, model fits or tests yet. Phases 1–13 NOT_STARTED.
+
+## 2026-12-22 — Phase 1 implementation
+
+- Owner approved the provisional phase 0 framing. Status: VALIDATED_PROVISIONAL; codebook/schema and independent scientific checks remain pending.
+- Added installable src-layout Python package, version 0.1.0, strict protocol v0.2 YAML configuration, CLI, pytest tests, data ignore rules, and GitHub Actions matrix (3.12/3.13). Primary development target 3.12.
+- Local environment Python 3.13.5, PyYAML 6.0.3, pytest 9.0.2, setuptools 82.0.1. 18 tests passed; editable installation without dependency resolution and CLI smoke checks passed. Git ignore checks passed for four representative paths.
+- Local network DNS unavailable; uv lock --offline failed because required registry metadata is not cached. Ruff and Python 3.12 unavailable locally. CI configured to resolve or verify lock, lint, test and upload lock artifact. CI result and lockfile commitment pending; not a fully locked environment yet.
+- Phase 1: IMPLEMENTED_LOCAL_TESTS_PASSED, pending CI and lock. Phases 2–13 NOT_STARTED. No participant records or scientific results.

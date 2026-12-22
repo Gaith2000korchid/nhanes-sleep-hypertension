@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: protocol development. No analytical results have been produced or validated yet.**
+**Status: software initialization (phase 1). No analytical results have been produced or validated yet.**
 
 ## Research question
 
@@ -27,3 +27,16 @@ This observational analysis will estimate associations, not causal effects or in
 ## Project ownership
 
 Personal portfolio project maintained by Gaith Korchid. AI-assisted development is used; scientific decisions, implementation and results require review and verification.
+
+## Developer quickstart
+
+From the repository root with uv installed:
+
+```bash
+uv sync
+uv run nhanes-sleep validate-config
+uv run pytest -q
+uv run ruff check .
+```
+
+The CLI currently checks protocol v0.2 only; it does not download data or run an analysis. The initial dependency lock must be resolved and committed before claiming a locked environment. See [progress](PROGRESS.md) and [analysis protocol](docs/statistical_analysis_plan.md).

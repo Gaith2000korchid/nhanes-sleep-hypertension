@@ -1,0 +1,14 @@
+cycle: "2017-2018"
+minimum_age: 20
+sleep:
+  short_below: 7
+  long_above: 9
+blood_pressure:
+  systolic: 130
+  diastolic: 80
+  sensitivity_systolic: 140
+  sensitivity_diastolic: 90
+survey:
+  weight: WTMEC2YR
+  stratum: SDMVSTRA
+  psu: SDMVPSU

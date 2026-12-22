@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nhanes-sleep-hypertension"
+version = "0.1.0"
+description = "Reproducible NHANES sleep and hypertension analysis"
+requires-python = ">=3.12,<3.14"
+dependencies = ["PyYAML==6.0.3"]
+
+[project.scripts]
+nhanes-sleep = "nhanes_sleep.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.0.2", "ruff==0.11.13"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
