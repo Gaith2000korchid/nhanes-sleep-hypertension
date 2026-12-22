@@ -33,10 +33,10 @@ Personal portfolio project maintained by Gaith Korchid. AI-assisted development 
 From the repository root with uv installed:
 
 ```bash
-uv sync
-uv run nhanes-sleep validate-config
-uv run pytest -q
-uv run ruff check .
+uv sync --locked
+uv run --locked nhanes-sleep validate-config
+uv run --locked pytest -q
+uv run --locked ruff check .
 ```
 
-The CLI currently checks protocol v0.2 only; it does not download data or run an analysis. The initial dependency lock must be resolved and committed before claiming a locked environment. See [progress](PROGRESS.md) and [analysis protocol](docs/statistical_analysis_plan.md).
+The CLI currently checks protocol v0.2 only; it does not download data or run an analysis. The committed uv.lock records the resolved dependency set; CI verifies it and runs checks using explicit Python 3.12 and 3.13 targets. See [progress](PROGRESS.md) and [analysis protocol](docs/statistical_analysis_plan.md).
