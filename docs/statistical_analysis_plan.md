@@ -77,3 +77,7 @@ Self-reported sleep interval, one examination visit, cross-sectional temporality
 - [NHANES variance estimation and domain analysis](https://wwwn.cdc.gov/nchs/nhanes/tutorials/VarianceEstimation.aspx)
 
 See [targeted literature review](literature_review.md) and [data dictionary](data_dictionary.md). BPX variable-level frequencies and data schemas require confirmation at ingestion; no participant-level analysis has begun. Protocol choices remain versioned and subject to review before modeling.
+
+## Phase 4 implementation clarification (2026-12-23)
+
+Before fitting models: apply BPX documented editing constraints (even readings, systolic strictly greater than diastolic, systolic <=300 mmHg). Keep the pre-specified positive paired-reading primary definition, and record a separate zero-inclusive sensitivity because CDC explicitly permits diastolic zero. Retain all raw values and counts of excluded pairs. This is a documented operational clarification, not a change selected from association results. See [cohort methods](cohort.md).

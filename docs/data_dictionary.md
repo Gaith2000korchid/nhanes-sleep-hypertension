@@ -26,7 +26,7 @@ Reviewed against the CDC codebooks on 2026-12-22. Row counts below are published
 | RIDSTATR | 1 interviewed only, 2 interviewed and examined; design eligibility requires examined with positive MEC weight. |
 | RIDEXPRG | 1 pregnant, 2 not pregnant, 3 unknown; blank not observed. Publicly available only for females 20–44. |
 | SLD012, SLD013 | 3–13.5 hours in half-hour increments, 2 means <3, 14 means >=14. Preserve censor flags; exclude censored endpoints from continuous model, retain categories. |
-| BPXSY1–4, BPXDI1–4 | mmHg; preserve raw values and missingness. Valid pair requires finite positive systolic/diastolic and systolic >= diastolic; flag inconsistent pairs. Zero excluded from analytic means. Fourth measurement is an extra attempt. |
+| BPXSY1–4, BPXDI1–4 | mmHg; preserve raw values and missingness. Valid pair requires finite positive systolic/diastolic and systolic > diastolic, systolic <=300 and both readings even; flag inconsistent pairs. Zero excluded from primary analytic means; CDC permits zero diastolic, so retain a zero-inclusive sensitivity. Fourth measurement is an extra attempt. |
 | BPQ020 | 1 yes, 2 no (skip medication items), 7 refused, 9 unknown. |
 | BPQ040A | 1 advised medication, 2 no (skip BPQ050A), 7/9 unknown. |
 | BPQ050A | 1 currently takes medication, 2 no, 7/9 unknown; structurally skipped on documented negative path. |

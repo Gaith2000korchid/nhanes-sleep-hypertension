@@ -79,3 +79,8 @@
 - Final ignored CSV: 1239964 bytes, SHA-256 a1e32d9e668d8d53fd799f3c0c64481868c6741280b3287f299bdac131eddfba. Aggregate reports recovered verbatim from CI logs; Git blob hashes verified: JSON b8f0447ba3b455ac4028fa28bdec1c0c21470b1f; Markdown 43c3abd7c9848285583895819e752d4e1a82236a. Published under docs/evidence/phase3_data_quality.*. Original Phase 2 manifest and uv.lock unchanged. No raw XPT/CSV uploaded or tracked.
 - All three phase 3 code commits individually checked as authored and committed by Gaith2000korchid. No co-author trailers. Contributors UI not directly inspected. No other repository changed.
 - Phase 3: VALIDATED. Phase 2 and 1: VALIDATED. Phase 0: VALIDATED_PROVISIONAL. Phases 4–13 NOT_STARTED. Real processing was executed on GitHub Actions, not on the local PC. Phase 4 must implement clinical derivation, skip logic, survey domain and cohort flow. No hypertension prevalence, sleep association or model result exists yet. The multi-output publication is not a single transaction; concurrent cache/output writers unsupported.
+
+## 2026-12-23 — Phase 4 implementation
+
+- Baseline HEAD 14546ad704eeeb37ac85903edfefa278d32e491b. Reviewed CDC BPQ, SMQ, SLQ, BPX and DEMO codebooks. Clarified CDC BP editing requirements (even measurements, SBP > DBP, SBP <=300); kept protocol positive-pair rule and added zero-inclusive sensitivity because CDC permits DBP zero. No model fitting or outcome-driven choice.
+- Added verified Phase 3 input, clinical derivations, skip-path status, explicit survey and complete-case domains, exclusion precedence, aggregate flow/report and independent published-frequency checks. CI repeats real derivation and compares outputs; no new dependencies. Phase 4 IMPLEMENTED, awaiting CI.

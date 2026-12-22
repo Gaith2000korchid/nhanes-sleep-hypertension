@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: raw data quality and merge (phase 3). No analytical results have been produced or validated yet.**
+**Status: clinical derivation and cohort domains (phase 4). No analytical results have been produced or validated yet.**
 
 ## Research question
 
@@ -63,3 +63,11 @@ This offline step verifies the frozen source snapshot and keeps all demographic 
 The quality gate additionally checks CDC codebook counts for MEC examination weights and restores the exact known SAS XPT zero decoding artifact (with correction counts reported). This does not change the original source files or apply clinical recodes.
 
 Verified Phase 3 evidence ([CI run 13](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51191822935)): 9,254 unique demographic records, 32 columns (27 selected source variables including SEQN and five flags), zero lost records, duplicate keys or orphan keys. All six source records are present for 5,828 respondents; this is not the analytic sample. Read the [aggregate quality report](docs/evidence/phase3_data_quality.md) and [machine-readable evidence](docs/evidence/phase3_data_quality.json). The merged CSV is not published.
+
+## Construct the analytic domains
+
+```bash
+uv run --locked nhanes-sleep cohort
+```
+
+This step verifies the Phase 3 merged input, derives clinical variables and retains the full demographic spine with explicit survey-domain flags. See [cohort methods](docs/cohort.md). No population prevalence or associations are estimated yet.

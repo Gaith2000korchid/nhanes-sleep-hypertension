@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from nhanes_sleep import __version__
+from nhanes_sleep.cohort import CohortError, run_cohort
 from nhanes_sleep.config import ConfigError, load_config
 from nhanes_sleep.ingestion import IngestionError, ingest
 from nhanes_sleep.quality import QualityError, run_quality
@@ -36,6 +37,15 @@ def main(argv: list[str] | None = None) -> int:
     qc.add_argument("--output", type=Path, default=Path("data/processed/merged_raw.csv"))
     qc.add_argument("--report", type=Path, default=Path("results/qc/data_quality.json"))
     qc.add_argument("--markdown", type=Path, default=Path("results/qc/data_quality.md"))
+    cohort = sub.add_parser("cohort", help="Derive clinical variables and survey domains")
+    cohort.add_argument("--config", type=Path, default=Path("configs/analysis.yaml"))
+    cohort.add_argument("--input", type=Path, default=Path("data/processed/merged_raw.csv"))
+    cohort.add_argument(
+        "--quality-reference", type=Path, default=Path("docs/evidence/phase3_data_quality.json"),
+    )
+    cohort.add_argument("--output", type=Path, default=Path("data/processed/cohort.csv"))
+    cohort.add_argument("--report", type=Path, default=Path("results/qc/cohort.json"))
+    cohort.add_argument("--markdown", type=Path, default=Path("results/qc/cohort.md"))
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
@@ -49,11 +59,15 @@ def main(argv: list[str] | None = None) -> int:
                 refresh=args.refresh,
                 reference_manifest=args.reference_manifest,
             )
-        else:
+        elif args.command == "quality":
             result = run_quality(
                 args.raw_dir, args.reference_manifest, args.output, args.report, args.markdown,
             )
-    except (ConfigError, IngestionError, QualityError, OSError) as exc:
+        else:
+            result = run_cohort(
+                args.input, args.quality_reference, args.output, args.report, args.markdown,
+            )
+    except (ConfigError, IngestionError, QualityError, CohortError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, sort_keys=True))
     return 0

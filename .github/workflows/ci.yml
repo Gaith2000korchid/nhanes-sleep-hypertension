@@ -96,3 +96,31 @@ jobs:
             results/qc/data_quality.json
             results/qc/data_quality.md
           if-no-files-found: error
+
+      - name: Real cohort construction and deterministic replay
+        run: |
+          cmp results/qc/data_quality.json docs/evidence/phase3_data_quality.json
+          uv run --locked --python 3.12 nhanes-sleep cohort
+          cp results/qc/cohort.json /tmp/first_cohort.json
+          cp results/qc/cohort.md /tmp/first_cohort.md
+          sha256sum data/processed/cohort.csv > /tmp/cohort.sha256
+          uv run --locked --python 3.12 nhanes-sleep cohort
+          cmp /tmp/first_cohort.json results/qc/cohort.json
+          cmp /tmp/first_cohort.md results/qc/cohort.md
+          sha256sum --check /tmp/cohort.sha256
+          python -c "import json; d=json.load(open('results/qc/cohort.json')); assert d['rows_retained']==9254 and d['domains']['design_eligible']['n']==8704 and d['primary_flow'][-1]['remaining']==d['domains']['primary_complete_case']['n'] and d['output']['exact_roundtrip']"
+          git check-ignore data/processed/cohort.csv results/qc/cohort.json results/qc/cohort.md
+          test -z "$(git ls-files data results)"
+      - name: Emit aggregate cohort evidence
+        run: |
+          echo "COHORT_JSON_BLOB=$(git hash-object results/qc/cohort.json)"
+          sed 's/^/COHORT_JSON: /' results/qc/cohort.json
+          echo "COHORT_MD_BLOB=$(git hash-object results/qc/cohort.md)"
+          sed 's/^/COHORT_MD: /' results/qc/cohort.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-cohort
+          path: |
+            results/qc/cohort.json
+            results/qc/cohort.md
+          if-no-files-found: error
