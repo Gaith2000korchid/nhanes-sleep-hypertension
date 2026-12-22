@@ -39,7 +39,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -123,4 +123,35 @@ jobs:
           path: |
             results/qc/cohort.json
             results/qc/cohort.md
+          if-no-files-found: error
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.2'
+          use-public-rspm: true
+      - name: Install R survey
+        run: |
+          Rscript -e 'install.packages("survey"); stopifnot(packageVersion("survey") == "4.5")'
+      - name: R survey known-answer tests
+        run: Rscript analysis/survey_descriptive.R --self-test
+      - name: Real weighted descriptive analysis and replay
+        run: |
+          cmp results/qc/cohort.json docs/evidence/phase4_cohort.json
+          uv run --locked --python 3.12 nhanes-sleep describe
+          cp -r results/descriptive /tmp/first_descriptive
+          uv run --locked --python 3.12 nhanes-sleep describe
+          for f in estimates.csv verification.json report.md prevalence.svg benchmark.svg; do
+            cmp "/tmp/first_descriptive/$f" "results/descriptive/$f"
+          done
+          test -z "$(git ls-files data results)"
+      - name: Emit verified aggregate descriptive evidence
+        run: |
+          for f in estimates.csv verification.json report.md prevalence.svg benchmark.svg r_session.txt; do
+            echo "DESC_BLOB $f $(git hash-object "results/descriptive/$f")"
+            sed "s/^/DESC_$f: /" "results/descriptive/$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-descriptive
+          path: results/descriptive/
           if-no-files-found: error

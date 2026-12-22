@@ -73,3 +73,7 @@ uv run --locked nhanes-sleep cohort
 This step verifies the Phase 3 merged input, derives clinical variables and retains the full demographic spine with explicit survey-domain flags. See [cohort methods](docs/cohort.md). No population prevalence or associations are estimated yet.
 
 Verified Phase 4 ([CI run 16](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51193674254)): full 9,254-row dataset retained, 8,704 design-eligible records, 5,265 examined adults aged 20+, 4,315 primary complete cases, 4,262 extended complete cases. All counts are unweighted and are not prevalence estimates. See the [cohort flow and aggregate report](docs/evidence/phase4_cohort.md) and [JSON evidence](docs/evidence/phase4_cohort.json).
+
+## Weighted descriptive analysis (Phase 5)
+
+Install R 4.5.2 and survey 4.5; see [descriptive methods](docs/descriptive.md). After the cohort step, run `uv run --locked nhanes-sleep describe`. This produces aggregate Table 1, prevalence estimates, CDC comparison and SVG figures. R survey supplies design-based inference and Python independently validates estimates and standard errors. No regression yet.

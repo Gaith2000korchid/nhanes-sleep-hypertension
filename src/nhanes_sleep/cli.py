@@ -2,11 +2,13 @@
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
 from nhanes_sleep import __version__
 from nhanes_sleep.cohort import CohortError, run_cohort
 from nhanes_sleep.config import ConfigError, load_config
+from nhanes_sleep.descriptive import DescriptiveError, run_descriptive
 from nhanes_sleep.ingestion import IngestionError, ingest
 from nhanes_sleep.quality import QualityError, run_quality
 
@@ -46,6 +48,14 @@ def main(argv: list[str] | None = None) -> int:
     cohort.add_argument("--output", type=Path, default=Path("data/processed/cohort.csv"))
     cohort.add_argument("--report", type=Path, default=Path("results/qc/cohort.json"))
     cohort.add_argument("--markdown", type=Path, default=Path("results/qc/cohort.md"))
+    desc = sub.add_parser("describe", help="Run R survey weighted descriptive analysis")
+    desc.add_argument("--config", type=Path, default=Path("configs/analysis.yaml"))
+    desc.add_argument("--input", type=Path, default=Path("data/processed/cohort.csv"))
+    desc.add_argument(
+        "--reference", type=Path, default=Path("docs/evidence/phase4_cohort.json")
+    )
+    desc.add_argument("--out", type=Path, default=Path("results/descriptive"))
+    desc.add_argument("--script", type=Path, default=Path("analysis/survey_descriptive.R"))
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
@@ -63,11 +73,16 @@ def main(argv: list[str] | None = None) -> int:
             result = run_quality(
                 args.raw_dir, args.reference_manifest, args.output, args.report, args.markdown,
             )
-        else:
+        elif args.command == "cohort":
             result = run_cohort(
                 args.input, args.quality_reference, args.output, args.report, args.markdown,
             )
-    except (ConfigError, IngestionError, QualityError, CohortError, OSError) as exc:
+        else:
+            result = run_descriptive(args.input, args.reference, args.out, args.script)
+    except (
+        ConfigError, IngestionError, QualityError, CohortError, DescriptiveError,
+        OSError, subprocess.CalledProcessError,
+    ) as exc:
         parser.error(str(exc))
     print(json.dumps(result, sort_keys=True))
     return 0
