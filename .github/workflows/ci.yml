@@ -18,8 +18,13 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install uv
         run: python -m pip install uv==0.10.0
-      - name: Verify committed lock
-        run: uv lock --check
+      - name: Bootstrap phase 2 dependency lock
+        run: uv lock
+      - name: Emit lock for owner-account commit
+        if: matrix.python == '3.12'
+        run: |
+          echo "LOCK_BLOB=$(git hash-object uv.lock)"
+          sed 's/^/LOCKFILE: /' uv.lock
       - run: uv sync --locked --python "${{ matrix.python }}"
       - name: Verify selected Python
         run: uv run --locked --python "${{ matrix.python }}" python -c "import sys; assert '.'.join(map(str, sys.version_info[:2])) == '${{ matrix.python }}'; print(sys.version)"
@@ -33,4 +38,37 @@ jobs:
         with:
           name: uv-lock
           path: uv.lock
+          if-no-files-found: error
+
+  real-ingestion:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.10.0
+      - run: uv lock
+      - run: uv sync --locked --python 3.12
+      - name: Download official XPT files
+        run: |
+          uv run --locked --python 3.12 nhanes-sleep ingest | tee /tmp/acquisition.json
+          python -c "import json; d=json.load(open('/tmp/acquisition.json')); assert d['download']==6 and d['cache']==0"
+          cp results/qc/source_manifest.json /tmp/first_manifest.json
+      - name: Offline cache replay and byte comparison
+        run: |
+          uv run --locked --python 3.12 nhanes-sleep ingest --offline | tee /tmp/replay.json
+          python -c "import json; d=json.load(open('/tmp/replay.json')); assert d['download']==0 and d['cache']==6"
+          cmp /tmp/first_manifest.json results/qc/source_manifest.json
+      - name: Emit aggregate manifest evidence
+        run: |
+          echo "MANIFEST_BLOB=$(git hash-object results/qc/source_manifest.json)"
+          sed 's/^/MANIFEST: /' results/qc/source_manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-source-manifest
+          path: results/qc/source_manifest.json
           if-no-files-found: error

@@ -7,7 +7,7 @@ name = "nhanes-sleep-hypertension"
 version = "0.1.0"
 description = "Reproducible NHANES sleep and hypertension analysis"
 requires-python = ">=3.12,<3.14"
-dependencies = ["PyYAML==6.0.3"]
+dependencies = ["PyYAML==6.0.3", "pandas==2.2.3"]
 
 [project.scripts]
 nhanes-sleep = "nhanes_sleep.cli:main"

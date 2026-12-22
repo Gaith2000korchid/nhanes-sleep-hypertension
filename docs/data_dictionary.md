@@ -6,7 +6,7 @@ Reviewed against the CDC codebooks on 2026-12-22. Row counts below are published
 |---|---:|---|---|
 | DEMO_J | 9254 | SEQN, RIDAGEYR, RIAGENDR, RIDRETH3, DMDEDUC2, INDFMPIR, WTMEC2YR, SDMVSTRA, SDMVPSU, RIDSTATR, RIDEXPRG | [CDC](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm) |
 | SLQ_J | 6161 | SEQN, SLD012, SLD013 | [CDC](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/SLQ_J.htm) |
-| BPX_J | verify at ingestion | SEQN, BPXSY1, BPXSY2, BPXSY3, BPXSY4, BPXDI1, BPXDI2, BPXDI3, BPXDI4 | [CDC](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.htm) |
+| BPX_J | 8704 | SEQN, BPXSY1, BPXSY2, BPXSY3, BPXSY4, BPXDI1, BPXDI2, BPXDI3, BPXDI4 | [CDC](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.htm) |
 | BPQ_J | 6161 | SEQN, BPQ020, BPQ040A, BPQ050A | [CDC](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPQ_J.htm) |
 | BMX_J | 8704 | SEQN, BMXBMI | [CDC](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.htm) |
 | SMQ_J | 6724 | SEQN, SMQ020, SMQ040 | [CDC](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/SMQ_J.htm) |

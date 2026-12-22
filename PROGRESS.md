@@ -37,3 +37,10 @@
 - [CI run 3](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51165886754): both 3.12 and 3.13 jobs completed successfully, including runtime version assertion, locked install, Ruff, pytest, CLI and ignore checks. 18 tests per interpreter. README quickstart updated in b6a938049cb1655e5a77ed8123f36cc7a0d2dd5d.
 - All preceding commits checked individually: author and committer Gaith2000korchid. Contributors UI not directly checked. No other repository changed.
 - Phase 1: VALIDATED (software initialization only). Phase 0: VALIDATED_PROVISIONAL. Phases 2–13 NOT_STARTED. Data acquisition, scientific inference, R/Nextflow/Docker, and real results are not yet implemented. Ignore rules reduce accidental tracking; they are not an absolute security barrier. No participant-level data downloaded or committed.
+
+## 2026-12-22 — Phase 2 implementation
+
+- Phase 1 baseline HEAD: 33a29d0436aaf20878ade9825ec7dbad5655db68. Added fixed official source catalogue, pandas XPT reader, bounded HTTPS downloads, verified cache, offline replay, reference-manifest comparison, atomic aggregate metadata output, CLI and synthetic tests.
+- CDC codebooks confirm BPX_J expected rows = 8704. Other reference totals retained. Source and analytic results remain distinct.
+- Added pandas 2.2.3 as a direct dependency. CI temporarily resolves the lock and prints its exact contents and Git blob hash for transfer without a bot commit. The bootstrap step will be removed once the generated lock is published and checked.
+- Phase 2: IMPLEMENTED, awaiting test and real-data execution. Phase 3+ NOT_STARTED. No new analytical findings.
