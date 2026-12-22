@@ -24,3 +24,10 @@ dist/
 
 # Explicitly allow the verified aggregate Phase 5 evidence, never individual data.
 !docs/evidence/phase5/estimates.csv
+
+# Verified aggregate Phase 6 evidence only.
+!docs/evidence/phase6/coefficients.csv
+!docs/evidence/phase6/diagnostics.csv
+!docs/evidence/phase6/joint.csv
+!docs/evidence/phase6/spline.csv
+!docs/evidence/phase6/spline_info.csv

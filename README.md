@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: weighted descriptive analysis validated (phase 5). Adjusted regression has not been performed.**
+**Status: survey-weighted regression executed and validated at Phase 6; independent covariance audit and sensitivity analyses pending.**
 
 ## Research question
 
@@ -87,3 +87,9 @@ Verified Phase 5 ([CI run 19](https://github.com/Gaith2000korchid/nhanes-sleep-h
 ## Survey-weighted regression (Phase 6)
 
 Run `uv run --locked nhanes-sleep regress` after cohort construction. See [methods](docs/regression.md) for M0–M4, model diagnostics and pointwise spline contrasts.
+
+Verified Phase 6 ([CI run 22](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51199435101)): primary M2 short vs reference OR 0.997 (95% CI 0.831–1.195; p=0.9706), long vs reference OR 1.153 (0.804–1.654; p=0.4128); global sleep Wald p=0.6808. No statistically significant association detected in this model; this does not establish equivalence or absence of an effect. M3 has 16 coefficients and zero residual design df; its design-df inference is exploratory. M4 global sleep p=0.6220; not a formal test of nonlinearity. See [regression report](docs/evidence/phase6/report.md), [diagnostics](docs/evidence/phase6/diagnostics.csv), [all coefficients](docs/evidence/phase6/coefficients.csv), and [verification](docs/evidence/phase6/verification.json).
+
+![Forest plot of sleep contrasts](docs/evidence/phase6/forest.svg)
+
+![M4 natural spline odds ratios relative to 8 hours](docs/evidence/phase6/spline.svg)

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="444">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172b42">
+<text x="20" y="28" font-size="21" font-weight="bold">Survey logistic models</text>
+<text x="20" y="49" font-size="13">Prevalence odds ratios | 95% pointwise CI</text>
+<path d="M493.96 65 V406" stroke="#999" stroke-dasharray="4 4"/>
+<text x="20" y="85" font-size="12">M0 short: 1.13 [0.98, 1.30]</text>
+<path d="M487.57 81 H579.00" stroke="#286b82" stroke-width="2"/>
+<circle cx="533.28" cy="81" r="4" fill="#286b82"/>
+<text x="20" y="119" font-size="12">M0 long: 1.42 [0.97, 2.07]</text>
+<path d="M485.40 115 H729.21" stroke="#286b82" stroke-width="2"/>
+<circle cx="607.30" cy="115" r="4" fill="#286b82"/>
+<text x="20" y="153" font-size="12">M1 short: 1.11 [0.95, 1.31]</text>
+<path d="M476.29 149 H581.18" stroke="#286b82" stroke-width="2"/>
+<circle cx="528.74" cy="149" r="4" fill="#286b82"/>
+<text x="20" y="187" font-size="12">M1 long: 1.26 [0.90, 1.77]</text>
+<path d="M460.58 183 H678.39" stroke="#286b82" stroke-width="2"/>
+<circle cx="569.48" cy="183" r="4" fill="#286b82"/>
+<text x="20" y="221" font-size="12">M2 short: 1.00 [0.83, 1.20]</text>
+<path d="M434.20 217 H551.64" stroke="#286b82" stroke-width="2"/>
+<circle cx="492.92" cy="217" r="4" fill="#286b82"/>
+<text x="20" y="255" font-size="12">M2 long: 1.15 [0.80, 1.65]</text>
+<path d="M423.52 251 H656.46" stroke="#286b82" stroke-width="2"/>
+<circle cx="539.99" cy="251" r="4" fill="#286b82"/>
+<text x="20" y="289" font-size="12">M2_extended short: 1.00 [0.83, 1.21]</text>
+<path d="M433.36 285 H554.66" stroke="#286b82" stroke-width="2"/>
+<circle cx="494.01" cy="285" r="4" fill="#286b82"/>
+<text x="20" y="323" font-size="12">M2_extended long: 1.16 [0.81, 1.66]</text>
+<path d="M424.16 319 H657.70" stroke="#286b82" stroke-width="2"/>
+<circle cx="540.93" cy="319" r="4" fill="#286b82"/>
+<text x="20" y="357" font-size="12">M3 short: 0.96 [0.79, 1.17]</text>
+<path d="M418.62 353 H544.81" stroke="#286b82" stroke-width="2"/>
+<circle cx="481.71" cy="353" r="4" fill="#286b82"/>
+<text x="20" y="391" font-size="12">M3 long: 1.24 [0.90, 1.71]</text>
+<path d="M459.51 387 H666.56" stroke="#286b82" stroke-width="2"/>
+<circle cx="563.04" cy="387" r="4" fill="#286b82"/>
+<text x="270.00" y="426" text-anchor="middle" font-size="12">0.5</text>
+<text x="493.96" y="426" text-anchor="middle" font-size="12">1</text>
+<text x="717.91" y="426" text-anchor="middle" font-size="12">2</text>
+</g>
+</svg>

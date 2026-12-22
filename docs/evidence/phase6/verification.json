@@ -1,0 +1,8 @@
+{
+  "categorical_coefficients_checked": 50,
+  "covariance_validation": "Phase 7 pending",
+  "max_abs_log_or_difference": 3.561639871918487e-11,
+  "models": 6,
+  "spline_grid_points": 43,
+  "spline_reference_hours": 8
+}

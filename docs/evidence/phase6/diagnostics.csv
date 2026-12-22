@@ -1,0 +1,7 @@
+"model","domain","n","events","design_df","residual_df","rank","covariance_rank","iterations","converged","min_fitted","max_fitted","max_abs_scaled_score","glm_point_difference","condition_number","warning_count","warnings","flag"
+"M0","primary_complete_case",4315,2421,15,13,3,3,4,TRUE,0.473602657110091,0.560974870031351,3.55065532788578e-18,0,3.54881307091225,0,"","ok"
+"M1","primary_complete_case",4315,2421,15,11,5,5,4,TRUE,0.113355887171193,0.911238088583676,5.17881271277526e-11,0,197.836806096132,0,"","ok"
+"M2","primary_complete_case",4315,2421,15,3,13,13,4,TRUE,0.0712071752384359,0.960222276867348,2.88971720248962e-12,0,328.524668940849,0,"","low_residual_df"
+"M2_extended","extended_complete_case",4262,2377,15,3,13,13,4,TRUE,0.0680620870455395,0.960253651567361,3.475089135582e-12,0,327.502775840075,0,"","low_residual_df"
+"M3","extended_complete_case",4262,2377,15,0,16,15,4,TRUE,0.0287271763373359,0.997343672712338,4.43494784668375e-12,0,436.400251673999,0,"","limited_design_information"
+"M4","continuous_domain",4285,2403,15,2,14,14,4,TRUE,0.0711509118164476,0.965538934761713,2.78116860541078e-12,0,1048.15709160591,0,"","low_residual_df"
