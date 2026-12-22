@@ -28,3 +28,12 @@
 - Local environment Python 3.13.5, PyYAML 6.0.3, pytest 9.0.2, setuptools 82.0.1. 18 tests passed; editable installation without dependency resolution and CLI smoke checks passed. Git ignore checks passed for four representative paths.
 - Local network DNS unavailable; uv lock --offline failed because required registry metadata is not cached. Ruff and Python 3.12 unavailable locally. CI configured to resolve or verify lock, lint, test and upload lock artifact. CI result and lockfile commitment pending; not a fully locked environment yet.
 - Phase 1: IMPLEMENTED_LOCAL_TESTS_PASSED, pending CI and lock. Phases 2–13 NOT_STARTED. No participant records or scientific results.
+
+## 2026-12-22 — Phase 1 acceptance
+
+- Implementation commit: ee389ed3eb60e6a970b8317f4e2130a7f6ffd556. All nine new file blob hashes match the locally tested/prepared files.
+- GitHub CI [run 1](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51164436284) succeeded; retrieved uv-lock artifact 17592670838. ZIP SHA-256 cfd524401fd9d7dca3f5bbb055b1441e3098a3032459254c2a5a51b1024b2dc3 matches GitHub metadata. Extracted uv.lock SHA-256 960fe4d3241eb88aec95b4362361a616d4c531ed4e7ff096125f53212c99e103; Git blob d6dd004b52438169da5b217d5b7bc7095db04cdc. Committed unchanged in 5da780aaa8ab4a4c938ee42e81d6d6269b598f56. CI run 2 succeeded.
+- Initial matrix logs revealed that uv run could select the pinned default interpreter rather than the matrix interpreter. Corrected with explicit --python for every command, runtime version assertion, and mandatory uv lock --check in 18d3b49822e5f630d1e0ca0d730e0f45082b97a4.
+- [CI run 3](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51165886754): both 3.12 and 3.13 jobs completed successfully, including runtime version assertion, locked install, Ruff, pytest, CLI and ignore checks. 18 tests per interpreter. README quickstart updated in b6a938049cb1655e5a77ed8123f36cc7a0d2dd5d.
+- All preceding commits checked individually: author and committer Gaith2000korchid. Contributors UI not directly checked. No other repository changed.
+- Phase 1: VALIDATED (software initialization only). Phase 0: VALIDATED_PROVISIONAL. Phases 2–13 NOT_STARTED. Data acquisition, scientific inference, R/Nextflow/Docker, and real results are not yet implemented. Ignore rules reduce accidental tracking; they are not an absolute security barrier. No participant-level data downloaded or committed.
