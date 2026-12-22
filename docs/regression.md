@@ -1,0 +1,10 @@
+# Phase 6 — survey-weighted logistic regression
+
+Run from the root after the cohort step: `uv run --locked nhanes-sleep regress`.
+R survey 4.5 / R 4.5.2 are used; no new Python dependency resolution (NumPy is already in uv.lock via pandas).
+
+All 8,704 design-eligible records enter the survey design, then domains are subset. M0/M1/M2 use 4,315 primary complete cases; M2_extended and M3 use 4,262 extended cases; M4 uses 4,285 uncensored sleep cases. Formulae and reference categories follow protocol v0.2. Fit quasibinomial svyglm, Taylor covariance, design df=15 for t intervals and tests; report residual-df inference where positive. Global sleep Wald F tests use joint covariance and design df; residual-df alternative where possible. No p-value selection or unweighted inference. Intercept is baseline odds, not an exposure OR.
+
+Record convergence, model rank, covariance rank, residual df, fitted range, condition number, warnings, and weighted score. Compare weighted GLM point estimates in R, plus independent NumPy IRLS for categorical models; phase 7 will independently validate full covariance and inference. High parameter count relative to design information flags M3; no residual-df inference if nonpositive. M4 uses natural cubic spline df=3, unweighted domain quantile knots as implemented by R ns, contrasts against 8h using original fitted basis and joint covariance. Pointwise intervals, not simultaneous; basis coefficients not interpretable as individual duration ORs. No extrapolation beyond observed uncensored support. No claim of nonlinear association from overall sleep test. Standardized adjusted prevalence and formal sensitivity analyses deferred.
+
+Outputs: coefficients, diagnostics, global tests, spline contrasts and knot metadata, verification JSON, forest and spline SVGs, report and R session. Only aggregates published. All estimates are prevalence odds ratios, not risk ratios; cross-sectional associations cannot establish causation. R dependency versions recorded; full environment locking deferred.

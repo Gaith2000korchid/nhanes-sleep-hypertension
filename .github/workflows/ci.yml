@@ -155,3 +155,27 @@ jobs:
           name: nhanes-descriptive
           path: results/descriptive/
           if-no-files-found: error
+
+      - name: R regression contrast checks
+        run: Rscript analysis/survey_regression.R --self-test
+      - name: Real survey regression and deterministic replay
+        run: |
+          cmp results/descriptive/estimates.csv docs/evidence/phase5/estimates.csv
+          uv run --locked --python 3.12 nhanes-sleep regress
+          cp -r results/regression /tmp/first_regression
+          uv run --locked --python 3.12 nhanes-sleep regress
+          for f in coefficients.csv diagnostics.csv joint.csv spline.csv spline_info.csv verification.json forest.svg spline.svg report.md; do
+            cmp "/tmp/first_regression/$f" "results/regression/$f"
+          done
+          test -z "$(git ls-files data results)"
+      - name: Emit verified aggregate regression evidence
+        run: |
+          for f in coefficients.csv diagnostics.csv joint.csv spline.csv spline_info.csv verification.json forest.svg spline.svg report.md r_session.txt; do
+            echo "REG_BLOB $f $(git hash-object "results/regression/$f")"
+            sed "s/^/REG_$f: /" "results/regression/$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-regression
+          path: results/regression/
+          if-no-files-found: error

@@ -83,3 +83,7 @@ Verified Phase 5 ([CI run 19](https://github.com/Gaith2000korchid/nhanes-sleep-h
 ![Weighted hypertension prevalence by sleep](docs/evidence/phase5/prevalence.svg)
 
 ![Comparison with CDC benchmark](docs/evidence/phase5/benchmark.svg)
+
+## Survey-weighted regression (Phase 6)
+
+Run `uv run --locked nhanes-sleep regress` after cohort construction. See [methods](docs/regression.md) for M0–M4, model diagnostics and pointwise spline contrasts.

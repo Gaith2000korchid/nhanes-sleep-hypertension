@@ -11,6 +11,7 @@ from nhanes_sleep.config import ConfigError, load_config
 from nhanes_sleep.descriptive import DescriptiveError, run_descriptive
 from nhanes_sleep.ingestion import IngestionError, ingest
 from nhanes_sleep.quality import QualityError, run_quality
+from nhanes_sleep.regression import RegressionError, run_regression
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -56,6 +57,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     desc.add_argument("--out", type=Path, default=Path("results/descriptive"))
     desc.add_argument("--script", type=Path, default=Path("analysis/survey_descriptive.R"))
+    reg = sub.add_parser("regress", help="Run protocol survey-weighted logistic models")
+    reg.add_argument("--config", type=Path, default=Path("configs/analysis.yaml"))
+    reg.add_argument("--input", type=Path, default=Path("data/processed/cohort.csv"))
+    reg.add_argument("--reference", type=Path, default=Path("docs/evidence/phase4_cohort.json"))
+    reg.add_argument("--out", type=Path, default=Path("results/regression"))
+    reg.add_argument("--script", type=Path, default=Path("analysis/survey_regression.R"))
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
@@ -77,11 +84,13 @@ def main(argv: list[str] | None = None) -> int:
             result = run_cohort(
                 args.input, args.quality_reference, args.output, args.report, args.markdown,
             )
-        else:
+        elif args.command == "describe":
             result = run_descriptive(args.input, args.reference, args.out, args.script)
+        else:
+            result = run_regression(args.input, args.reference, args.out, args.script)
     except (
         ConfigError, IngestionError, QualityError, CohortError, DescriptiveError,
-        OSError, subprocess.CalledProcessError,
+        RegressionError, OSError, subprocess.CalledProcessError,
     ) as exc:
         parser.error(str(exc))
     print(json.dumps(result, sort_keys=True))
