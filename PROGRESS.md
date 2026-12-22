@@ -61,3 +61,9 @@
 - Observed file dimensions: DEMO_J 9254×46 (3412720 bytes), SLQ_J 6161×11 (470560), BPX_J 8704×21 (1466000), BPQ_J 6161×11 (544560), BMX_J 8704×21 (1466000), SMQ_J 6724×37 (2305600). Total 9665440 bytes and 45708 file rows; not distinct respondents. No clinical estimates.
 - Four preceding phase 2 commits individually verified with author and committer Gaith2000korchid; no co-author trailers. Contributors UI not directly checked. No other repository changed. Only provenance and schemas are published, not raw or participant-level data.
 - Phase 2: VALIDATED. Phase 1: VALIDATED. Phase 0: VALIDATED_PROVISIONAL. Phases 3–13 NOT_STARTED. Phase 3 will verify SEQN uniqueness, cross-file coverage, missingness and join cardinality; clinical derivations remain Phase 4. Local direct CDC network was unavailable; actual acquisition and automated tests ran on GitHub Actions. Reference hashes are project-observed, not CDC-signed checksums; concurrent cache writers unsupported.
+
+## 2026-12-22 — Phase 3 implementation
+
+- Phase 2 baseline HEAD 72d52e24e73a1d4aee3ea4f083b2e81084195899; CI run 10 succeeded. Added offline snapshot verification, strict SEQN and schema validation, protocol-column projection, one-to-one left joins and presence flags. Preserves raw codes, demographic spine and every selected source value. Reports source coverage, absent vs within-source blank fields, and raw exam/design diagnostics. No analytic filtering or clinical derivation.
+- Added deterministic ignored CSV output with exact pandas numeric/Boolean round-trip and aggregate JSON/Markdown evidence. No new dependencies; phase 2 uv.lock and source manifest unchanged. CI runs fresh ingestion, two real QC merges, byte/hash comparisons, and uploads only aggregate reports. Synthetic known-answer and failure tests added.
+- Phase 3: IMPLEMENTED, awaiting CI and real QC evidence. Phases 4–13 NOT_STARTED.

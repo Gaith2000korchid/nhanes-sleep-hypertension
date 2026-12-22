@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: official source acquisition (phase 2). No analytical results have been produced or validated yet.**
+**Status: raw data quality and merge (phase 3). No analytical results have been produced or validated yet.**
 
 ## Research question
 
@@ -39,7 +39,7 @@ uv run --locked pytest -q
 uv run --locked ruff check .
 ```
 
-The CLI validates protocol v0.2 and downloads/verifies the official raw sources; it does not yet run a statistical analysis. The committed uv.lock records the resolved dependency set; CI verifies it and runs checks using explicit Python 3.12 and 3.13 targets. See [progress](PROGRESS.md) and [analysis protocol](docs/statistical_analysis_plan.md).
+The CLI validates protocol v0.2, downloads/verifies the official raw sources and performs a checked one-to-one raw merge; it does not yet run a statistical analysis. The committed uv.lock records the resolved dependency set; CI verifies it and runs checks using explicit Python 3.12 and 3.13 targets. See [progress](PROGRESS.md) and [analysis protocol](docs/statistical_analysis_plan.md).
 
 ## Acquire the official NHANES source files
 
@@ -51,3 +51,11 @@ uv run --locked nhanes-sleep ingest --offline --reference-manifest docs/evidence
 See the [ingestion documentation](docs/ingestion.md) for the cache, provenance, reference-manifest checks and data boundaries.
 
 First real acquisition: [CI run 6](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51177499874), six official XPT files, 9,665,440 bytes, and exact offline manifest replay. The [source snapshot](docs/evidence/nhanes_2017_2018_manifest.json) records observed source hashes and schemas. The 45,708 cumulative file rows are not distinct respondents; 9,254 demographic records precede analytic inclusion/exclusion.
+
+## Raw data quality and merge
+
+```bash
+uv run --locked nhanes-sleep quality
+```
+
+This offline step verifies the frozen source snapshot and keeps all demographic records. The merged participant-level CSV remains ignored; only aggregate quality evidence is published. See [data quality documentation](docs/data_quality.md).

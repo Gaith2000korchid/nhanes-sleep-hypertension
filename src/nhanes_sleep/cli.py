@@ -1,4 +1,4 @@
-"""Command-line interface for configuration and NHANES ingestion."""
+"""Command-line interface for configuration, ingestion and data quality."""
 
 import argparse
 import json
@@ -7,6 +7,7 @@ from pathlib import Path
 from nhanes_sleep import __version__
 from nhanes_sleep.config import ConfigError, load_config
 from nhanes_sleep.ingestion import IngestionError, ingest
+from nhanes_sleep.quality import QualityError, run_quality
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -25,12 +26,22 @@ def main(argv: list[str] | None = None) -> int:
     mode = acquire.add_mutually_exclusive_group()
     mode.add_argument("--offline", action="store_true")
     mode.add_argument("--refresh", action="store_true")
+    qc = sub.add_parser("quality", help="Verify and merge raw sources without clinical recoding")
+    qc.add_argument("--config", type=Path, default=Path("configs/analysis.yaml"))
+    qc.add_argument("--raw-dir", type=Path, default=Path("data/raw/2017-2018"))
+    qc.add_argument(
+        "--reference-manifest", type=Path,
+        default=Path("docs/evidence/nhanes_2017_2018_manifest.json"),
+    )
+    qc.add_argument("--output", type=Path, default=Path("data/processed/merged_raw.csv"))
+    qc.add_argument("--report", type=Path, default=Path("results/qc/data_quality.json"))
+    qc.add_argument("--markdown", type=Path, default=Path("results/qc/data_quality.md"))
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
         if args.command == "validate-config":
             result = {"status": "valid", "config": config}
-        else:
+        elif args.command == "ingest":
             result = ingest(
                 args.raw_dir,
                 args.manifest,
@@ -38,7 +49,11 @@ def main(argv: list[str] | None = None) -> int:
                 refresh=args.refresh,
                 reference_manifest=args.reference_manifest,
             )
-    except (ConfigError, IngestionError, OSError) as exc:
+        else:
+            result = run_quality(
+                args.raw_dir, args.reference_manifest, args.output, args.report, args.markdown,
+            )
+    except (ConfigError, IngestionError, QualityError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, sort_keys=True))
     return 0

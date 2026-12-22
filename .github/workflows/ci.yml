@@ -27,7 +27,7 @@ jobs:
       - run: uv run --locked --python "${{ matrix.python }}" pytest -q
       - run: uv run --locked --python "${{ matrix.python }}" nhanes-sleep validate-config
       - name: Check ignored data paths
-        run: git check-ignore data/raw/demo.xpt data/raw/2017-2018/DEMO_J.metadata.json data/processed/cohort.parquet results/tables/table.csv .env
+        run: git check-ignore data/raw/demo.xpt data/raw/2017-2018/DEMO_J.metadata.json data/processed/cohort.parquet data/processed/merged_raw.csv results/qc/data_quality.json results/tables/table.csv .env
       - uses: actions/upload-artifact@v4
         if: matrix.python == '3.12'
         with:
@@ -69,4 +69,30 @@ jobs:
         with:
           name: nhanes-source-manifest
           path: results/qc/source_manifest.json
+          if-no-files-found: error
+
+      - name: Real six-source quality merge and deterministic replay
+        run: |
+          uv run --locked --python 3.12 nhanes-sleep quality
+          cp results/qc/data_quality.json /tmp/first_quality.json
+          cp results/qc/data_quality.md /tmp/first_quality.md
+          sha256sum data/processed/merged_raw.csv > /tmp/merged.sha256
+          uv run --locked --python 3.12 nhanes-sleep quality
+          cmp /tmp/first_quality.json results/qc/data_quality.json
+          cmp /tmp/first_quality.md results/qc/data_quality.md
+          sha256sum --check /tmp/merged.sha256
+          python -c "import json; d=json.load(open('results/qc/data_quality.json')); assert d['merge']['merged_rows']==9254 and d['merge']['unique_seqn']==9254 and d['merge']['merged_columns']==32 and d['merge']['lost_demographic_rows']==0 and d['output']['exact_roundtrip']"
+          test -z "$(git ls-files data results)"
+      - name: Emit aggregate data quality evidence
+        run: |
+          echo "QC_JSON_BLOB=$(git hash-object results/qc/data_quality.json)"
+          sed 's/^/QC_JSON: /' results/qc/data_quality.json
+          echo "QC_MD_BLOB=$(git hash-object results/qc/data_quality.md)"
+          sed 's/^/QC_MD: /' results/qc/data_quality.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-data-quality
+          path: |
+            results/qc/data_quality.json
+            results/qc/data_quality.md
           if-no-files-found: error
