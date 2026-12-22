@@ -1,0 +1,232 @@
+{
+  "adult_domain_diagnostics": {
+    "age_topcoded": 382,
+    "bp_pair_counts": {
+      "0": 279,
+      "1": 45,
+      "2": 98,
+      "3": 4843
+    },
+    "invalid_nonzero_bp_pairs": 0,
+    "medication_only_positive_without_bp": 80,
+    "missing_m2": {
+      "age": 0,
+      "education": 12,
+      "income_ratio": 697,
+      "race": 0,
+      "sex": 0
+    },
+    "missing_m3": {
+      "bmi": 90,
+      "smoking": 0
+    },
+    "partial_bp_pairs": 0,
+    "weekday_sleep_categories": {
+      "long": 597,
+      "reference": 3283,
+      "short": 1341,
+      "unknown": 44
+    },
+    "zero_diastolic_pairs": 87
+  },
+  "all_record_diagnostics": {
+    "medication_status": {
+      "negative_skip_no_advice": 192,
+      "negative_skip_no_diagnosis": 4014,
+      "observed_no": 292,
+      "observed_yes": 1650,
+      "source_absent": 3093,
+      "unknown_response": 13
+    },
+    "pregnancy_status": {
+      "indeterminate": 89,
+      "not_observed": 8144,
+      "not_pregnant": 966,
+      "pregnant": 55
+    },
+    "smoking_status": {
+      "negative_skip": 3497,
+      "observed": 2359,
+      "outside_target": 868,
+      "source_absent": 2530
+    },
+    "weekday_sleep_status": {
+      "blank": 48,
+      "exact": 6073,
+      "left_censored": 27,
+      "right_censored": 13,
+      "source_absent": 3093
+    },
+    "weekend_sleep_status": {
+      "blank": 57,
+      "exact": 6061,
+      "left_censored": 12,
+      "right_censored": 31,
+      "source_absent": 3093
+    }
+  },
+  "columns": 87,
+  "cycle": "2017-2018",
+  "domains": {
+    "adult_domain": {
+      "n": 5265,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "benchmark_domain": {
+      "n": 5169,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "continuous_domain": {
+      "n": 4285,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "design_eligible": {
+      "n": 8704,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "exclude_pregnancy_domain": {
+      "n": 4273,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "extended_complete_case": {
+      "n": 4262,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "m0_available": {
+      "n": 4932,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "m1_available": {
+      "n": 4932,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "outcome_domain": {
+      "n": 4973,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "primary_complete_case": {
+      "n": 4315,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "two_pair_domain": {
+      "n": 4273,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "weekend_complete_case": {
+      "n": 4311,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    },
+    "zero_inclusive_domain": {
+      "n": 4324,
+      "nested_psus_present": 30,
+      "observed_psus_minus_strata": 15,
+      "singleton_strata_present": 0,
+      "strata_present": 15
+    }
+  },
+  "exclusion_reasons": {
+    "age_below_20_or_unknown": 3439,
+    "included_primary": 4315,
+    "missing_m2_covariates": 617,
+    "missing_weekday_sleep": 41,
+    "no_valid_positive_bp_pair": 279,
+    "not_design_eligible": 550,
+    "unknown_medication": 13
+  },
+  "input_sha256": "a1e32d9e668d8d53fd799f3c0c64481868c6741280b3287f299bdac131eddfba",
+  "notes": [
+    "Counts are unweighted; domain membership is not clinical prevalence.",
+    "All positive-weight examined design records are retained, even outside domains.",
+    "Observed domain PSU counts are diagnostics, not final survey variance degrees of freedom.",
+    "M0\u2013M2 share primary_complete_case; M2/M3 extended comparison uses extended_complete_case.",
+    "Public pregnancy status is limited; benchmark is an approximation."
+  ],
+  "output": {
+    "bytes": 4442953,
+    "exact_roundtrip": true,
+    "sha256": "e4c8b6cb1ce62fef44b578f506eadb4cda8031069730c7b1794d4bb538d314d4"
+  },
+  "primary_flow": [
+    {
+      "excluded": 0,
+      "remaining": 9254,
+      "step": "demographic_spine"
+    },
+    {
+      "excluded": 550,
+      "remaining": 8704,
+      "step": "not_design_eligible"
+    },
+    {
+      "excluded": 3439,
+      "remaining": 5265,
+      "step": "age_below_20_or_unknown"
+    },
+    {
+      "excluded": 279,
+      "remaining": 4986,
+      "step": "no_valid_positive_bp_pair"
+    },
+    {
+      "excluded": 13,
+      "remaining": 4973,
+      "step": "unknown_medication"
+    },
+    {
+      "excluded": 41,
+      "remaining": 4932,
+      "step": "missing_weekday_sleep"
+    },
+    {
+      "excluded": 617,
+      "remaining": 4315,
+      "step": "missing_m2_covariates"
+    }
+  ],
+  "primary_sleep_categories": {
+    "long": 471,
+    "reference": 2743,
+    "short": 1101
+  },
+  "protocol": "v0.2",
+  "quality_reference_sha256": "ed3efbbedda5dd177b51d89728b33ffe985b30f553a37b33e6b48ddde7782e2a",
+  "report_version": 1,
+  "rows_retained": 9254,
+  "scope": "unweighted cohort construction; no prevalence or regression estimates"
+}
