@@ -291,8 +291,10 @@ def summarize(frame: pd.DataFrame) -> dict:
         "notes": [
             "Counts are unweighted; domain membership is not clinical prevalence.",
             "All positive-weight examined design records are retained, even outside domains.",
-            "Observed domain PSU counts are diagnostics, not final survey variance degrees of freedom.",
-            "M0–M2 share primary_complete_case; M2/M3 extended comparison uses extended_complete_case.",
+            "Observed domain PSU counts are diagnostics, "
+            "not final survey variance degrees of freedom.",
+            "M0–M2 share primary_complete_case; "
+            "M2/M3 extended comparison uses extended_complete_case.",
             "Public pregnancy status is limited; benchmark is an approximation.",
         ],
     }
@@ -321,7 +323,8 @@ def validate_codebooks(frame: pd.DataFrame) -> None:
 def render_report(report: dict) -> str:
     lines = [
         "# Phase 4 — NHANES cohort construction", "",
-        "Unweighted counts; no prevalence or association estimates. Full demographic spine retained.",
+        "Unweighted counts; no prevalence or association estimates. "
+        "Full demographic spine retained.",
         "", "## Sequential primary cohort flow", "", "```mermaid", "flowchart TD",
     ]
     flow = report["primary_flow"]
