@@ -61,3 +61,5 @@ uv run --locked nhanes-sleep quality
 This offline step verifies the frozen source snapshot and keeps all demographic records. The merged participant-level CSV remains ignored; only aggregate quality evidence is published. See [data quality documentation](docs/data_quality.md).
 
 The quality gate additionally checks CDC codebook counts for MEC examination weights and restores the exact known SAS XPT zero decoding artifact (with correction counts reported). This does not change the original source files or apply clinical recodes.
+
+Verified Phase 3 evidence ([CI run 13](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51191822935)): 9,254 unique demographic records, 32 columns (27 selected source variables including SEQN and five flags), zero lost records, duplicate keys or orphan keys. All six source records are present for 5,828 respondents; this is not the analytic sample. Read the [aggregate quality report](docs/evidence/phase3_data_quality.md) and [machine-readable evidence](docs/evidence/phase3_data_quality.json). The merged CSV is not published.
