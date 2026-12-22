@@ -158,7 +158,8 @@ def spline_plot(s: pd.DataFrame) -> str:
              '<rect width="100%" height="100%" fill="white"/>',
              '<g font-family="Arial,sans-serif" fill="#172b42">',
              '<text x="20" y="27" font-size="20" font-weight="bold">M4 natural spline</text>',
-             '<text x="20" y="48" font-size="13">Adjusted odds ratio vs 8 h; pointwise 95% CI</text>',
+             '<text x="20" y="48" font-size="13">Adjusted odds ratio vs 8 h; '
+             'pointwise 95% CI</text>',
              f'<path d="M70 {y(1):.2f} H720" stroke="#999" stroke-dasharray="4 4"/>',
              f'<polygon points="{band}" fill="#b9dbe5" opacity=".8"/>',
              f'<polyline points="{center}" fill="none" stroke="#286b82" stroke-width="2.5"/>']
