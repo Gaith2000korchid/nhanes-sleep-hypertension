@@ -66,7 +66,12 @@ def _read_json(path: Path) -> dict:
 
 
 def _official_url(url: str, source: Source) -> bool:
-    actual = urlsplit(url)
+    if not isinstance(url, str):
+        return False
+    try:
+        actual = urlsplit(url)
+    except ValueError:
+        return False
     expected = urlsplit(source.url)
     return (
         actual.scheme == "https"

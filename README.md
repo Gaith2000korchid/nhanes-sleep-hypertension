@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: data acquisition implementation (phase 2). No analytical results have been produced or validated yet.**
+**Status: official source acquisition (phase 2). No analytical results have been produced or validated yet.**
 
 ## Research question
 
@@ -44,8 +44,10 @@ The CLI validates protocol v0.2 and downloads/verifies the official raw sources;
 ## Acquire the official NHANES source files
 
 ```bash
-uv run --locked nhanes-sleep ingest
-uv run --locked nhanes-sleep ingest --offline
+uv run --locked nhanes-sleep ingest --reference-manifest docs/evidence/nhanes_2017_2018_manifest.json
+uv run --locked nhanes-sleep ingest --offline --reference-manifest docs/evidence/nhanes_2017_2018_manifest.json
 ```
 
 See the [ingestion documentation](docs/ingestion.md) for the cache, provenance, reference-manifest checks and data boundaries.
+
+First real acquisition: [CI run 6](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51177499874), six official XPT files, 9,665,440 bytes, and exact offline manifest replay. The [source snapshot](docs/evidence/nhanes_2017_2018_manifest.json) records observed source hashes and schemas. The 45,708 cumulative file rows are not distinct respondents; 9,254 demographic records precede analytic inclusion/exclusion.
