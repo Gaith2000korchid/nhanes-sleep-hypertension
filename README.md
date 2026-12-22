@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: clinical derivation and cohort domains (phase 4). No analytical results have been produced or validated yet.**
+**Status: weighted descriptive analysis validated (phase 5). Adjusted regression has not been performed.**
 
 ## Research question
 
@@ -77,3 +77,9 @@ Verified Phase 4 ([CI run 16](https://github.com/Gaith2000korchid/nhanes-sleep-h
 ## Weighted descriptive analysis (Phase 5)
 
 Install R 4.5.2 and survey 4.5; see [descriptive methods](docs/descriptive.md). After the cohort step, run `uv run --locked nhanes-sleep describe`. This produces aggregate Table 1, prevalence estimates, CDC comparison and SVG figures. R survey supplies design-based inference and Python independently validates estimates and standard errors. No regression yet.
+
+Verified Phase 5 ([CI run 19](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51197555398)): 91 aggregate estimates and Taylor standard errors independently checked against Python. Primary complete-case weighted hypertension prevalence 48.94% (95% CI 46.12–51.77); short sleep 50.40%, reference 47.36%, long 56.10%. These are unadjusted descriptive estimates, not evidence of causation or a statistically significant contrast. Approximate CDC benchmark: crude 48.26% vs 48.2% published; age-standardized 45.55% vs 45.4%. See [full Table 1 and report](docs/evidence/phase5/report.md), [aggregate estimates](docs/evidence/phase5/estimates.csv), [verification](docs/evidence/phase5/verification.json) and [R session](docs/evidence/phase5/r_session.txt).
+
+![Weighted hypertension prevalence by sleep](docs/evidence/phase5/prevalence.svg)
+
+![Comparison with CDC benchmark](docs/evidence/phase5/benchmark.svg)

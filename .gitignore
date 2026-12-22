@@ -21,3 +21,6 @@ dist/
 *.tsv
 *.rds
 *.RData
+
+# Explicitly allow the verified aggregate Phase 5 evidence, never individual data.
+!docs/evidence/phase5/estimates.csv

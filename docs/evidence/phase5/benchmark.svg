@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="261" viewBox="0 0 760 261">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#172b42">
+<text x="24" y="33" font-size="21" font-weight="bold">Comparison with NCHS Data Brief 364</text>
+<text x="24" y="58" font-size="13">NHANES 2017–2018 | MEC-weighted | 95% CI</text>
+<path d="M225.0 79 V196" stroke="#dbe4eb"/>
+<text x="225.0" y="219" text-anchor="middle" font-size="12">0%</text>
+<path d="M321.0 79 V196" stroke="#dbe4eb"/>
+<text x="321.0" y="219" text-anchor="middle" font-size="12">20%</text>
+<path d="M417.0 79 V196" stroke="#dbe4eb"/>
+<text x="417.0" y="219" text-anchor="middle" font-size="12">40%</text>
+<path d="M513.0 79 V196" stroke="#dbe4eb"/>
+<text x="513.0" y="219" text-anchor="middle" font-size="12">60%</text>
+<path d="M609.0 79 V196" stroke="#dbe4eb"/>
+<text x="609.0" y="219" text-anchor="middle" font-size="12">80%</text>
+<path d="M705.0 79 V196" stroke="#dbe4eb"/>
+<text x="705.0" y="219" text-anchor="middle" font-size="12">100%</text>
+<text x="24" y="109" font-size="14">crude (n=5169)</text>
+<path d="M443.32 105 H470.00 M443.32 100 v10 M470.00 100 v10" stroke="#286b82" stroke-width="2"/>
+<circle cx="456.63" cy="105" r="5" fill="#286b82"/>
+<text x="456.63" y="94" text-anchor="middle" font-size="12">48.3%</text>
+<path d="M456.36 96 v18" stroke="#b65c36" stroke-width="2"/>
+<text x="24" y="167" font-size="14">age standardized (n=5169)</text>
+<path d="M429.48 163 H457.92 M429.48 158 v10 M457.92 158 v10" stroke="#286b82" stroke-width="2"/>
+<circle cx="443.63" cy="163" r="5" fill="#286b82"/>
+<text x="443.63" y="152" text-anchor="middle" font-size="12">45.5%</text>
+<path d="M442.92 154 v18" stroke="#b65c36" stroke-width="2"/>
+<text x="24" y="248" font-size="12">Orange marker: CDC published value.</text>
+</g>
+</svg>

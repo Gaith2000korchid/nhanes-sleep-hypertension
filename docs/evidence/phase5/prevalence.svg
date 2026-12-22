@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="319" viewBox="0 0 760 319">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#172b42">
+<text x="24" y="33" font-size="21" font-weight="bold">Hypertension prevalence by weekday sleep</text>
+<text x="24" y="58" font-size="13">NHANES 2017–2018 | MEC-weighted | 95% CI</text>
+<path d="M225.0 79 V254" stroke="#dbe4eb"/>
+<text x="225.0" y="277" text-anchor="middle" font-size="12">0%</text>
+<path d="M321.0 79 V254" stroke="#dbe4eb"/>
+<text x="321.0" y="277" text-anchor="middle" font-size="12">20%</text>
+<path d="M417.0 79 V254" stroke="#dbe4eb"/>
+<text x="417.0" y="277" text-anchor="middle" font-size="12">40%</text>
+<path d="M513.0 79 V254" stroke="#dbe4eb"/>
+<text x="513.0" y="277" text-anchor="middle" font-size="12">60%</text>
+<path d="M609.0 79 V254" stroke="#dbe4eb"/>
+<text x="609.0" y="277" text-anchor="middle" font-size="12">80%</text>
+<path d="M705.0 79 V254" stroke="#dbe4eb"/>
+<text x="705.0" y="277" text-anchor="middle" font-size="12">100%</text>
+<text x="24" y="109" font-size="14">short (n=1101)</text>
+<path d="M446.70 105 H487.12 M446.70 100 v10 M487.12 100 v10" stroke="#286b82" stroke-width="2"/>
+<circle cx="466.92" cy="105" r="5" fill="#286b82"/>
+<text x="466.92" y="94" text-anchor="middle" font-size="12">50.4%</text>
+<text x="24" y="167" font-size="14">reference (n=2743)</text>
+<path d="M438.38 163 H466.36 M438.38 158 v10 M466.36 158 v10" stroke="#286b82" stroke-width="2"/>
+<circle cx="452.33" cy="163" r="5" fill="#286b82"/>
+<text x="452.33" y="152" text-anchor="middle" font-size="12">47.4%</text>
+<text x="24" y="225" font-size="14">long (n=471)</text>
+<path d="M451.42 221 H535.30 M451.42 216 v10 M535.30 216 v10" stroke="#286b82" stroke-width="2"/>
+<circle cx="494.27" cy="221" r="5" fill="#286b82"/>
+<text x="494.27" y="210" text-anchor="middle" font-size="12">56.1%</text>
+<text x="24" y="306" font-size="12">Unadjusted descriptive estimates; not causal effects.</text>
+</g>
+</svg>
