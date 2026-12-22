@@ -52,3 +52,12 @@
 - Reference source manifest recovered unchanged from real job logs and verified by Git blob hash 33e6e5accca7d75568a9ad28441339dad94f247b; committed in 16ad98675e2009ae69954bc604a38c2ff2ba661b. Only aggregate provenance/metadata are committed; no raw records are uploaded or tracked.
 - Restored mandatory lock check, pinned source-reference comparison on fresh download and offline replay, added HTTP failure/retry/boundary tests and malformed cached URL checks. Awaiting validation of this final configuration.
 - All three phase 2 commits before this entry verified as authored and committed by Gaith2000korchid. Local direct CDC DNS failed; real acquisition on GitHub-hosted Linux only.
+
+## 2026-12-22 — Phase 2 acceptance
+
+- Final implementation commit: e4824310a3249f2843b14488e1ae3ae1a86570e1. [CI run 9](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51178255231) completed successfully.
+- Python 3.12.16: 46 tests passed in 1.67s; Python 3.13.18: 46 tests passed in 1.42s. Both Ruff checks, locked installs, runtime-version assertions, CLI and ignore checks succeeded.
+- A second independent fresh acquisition on the GitHub-hosted runner at 21:47 UTC downloaded six files directly from CDC and matched all six committed SHA-256 digests, byte counts, row counts and ordered column names. Offline replay reused all six cached files without downloads and produced a byte-identical manifest within that run. Second-run manifest Git blob 94d81a6a448e78ec75dc6da934f35aeb22af9dcd (retrieval timestamps differ from the first run, as expected).
+- Observed file dimensions: DEMO_J 9254×46 (3412720 bytes), SLQ_J 6161×11 (470560), BPX_J 8704×21 (1466000), BPQ_J 6161×11 (544560), BMX_J 8704×21 (1466000), SMQ_J 6724×37 (2305600). Total 9665440 bytes and 45708 file rows; not distinct respondents. No clinical estimates.
+- Four preceding phase 2 commits individually verified with author and committer Gaith2000korchid; no co-author trailers. Contributors UI not directly checked. No other repository changed. Only provenance and schemas are published, not raw or participant-level data.
+- Phase 2: VALIDATED. Phase 1: VALIDATED. Phase 0: VALIDATED_PROVISIONAL. Phases 3–13 NOT_STARTED. Phase 3 will verify SEQN uniqueness, cross-file coverage, missingness and join cardinality; clinical derivations remain Phase 4. Local direct CDC network was unavailable; actual acquisition and automated tests ran on GitHub Actions. Reference hashes are project-observed, not CDC-signed checksums; concurrent cache writers unsupported.
