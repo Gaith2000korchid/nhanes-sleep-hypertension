@@ -107,7 +107,9 @@ def verify(raw: pd.DataFrame, estimates: pd.DataFrame) -> dict:
             continue
         dp, ds = abs(p - row.estimate), abs(se - row.se)
         if dp > 1e-8 or ds > 1e-8:
-            raise DescriptiveError(f"R/Python discrepancy: {row.section}/{row.group}/{row.variable}")
+            raise DescriptiveError(
+                f"R/Python discrepancy: {row.section}/{row.group}/{row.variable}"
+            )
         if not row.lower <= row.estimate <= row.upper:
             raise DescriptiveError("Invalid confidence interval")
         if row.kind != "mean" and not 0 <= row.lower <= row.upper <= 1:
