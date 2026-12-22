@@ -10,7 +10,6 @@ import pandas as pd
 from nhanes_sleep.ingestion import MAX_BYTES, _atomic_write, _json_bytes, _read_json, read_xpt
 from nhanes_sleep.sources import CYCLE, SOURCES, Source
 
-
 # pandas XPORT decoder can represent a SAS zero as exactly 2**-260.
 # For these codebook-defined NHANES variables it is not a legitimate value.
 XPT_ZERO_ARTIFACT = 2.0**-260
