@@ -53,7 +53,7 @@ def test_known_answer_join(frames):
     assert report["merge"]["all_sources_present"] == 1
     assert report["merge"]["lost_demographic_rows"] == 0
     assert report["merge"]["unique_seqn"] == 3
-    assert all(r["raw_values_preserved"] for r in report["sources"])
+    assert all(r["decoded_values_preserved"] for r in report["sources"])
 
 
 def test_missingness_separates_absent_and_blank(frames):
@@ -236,3 +236,25 @@ def test_cli_missing_raw_fails(tmp_path, capsys):
               "--report", str(tmp_path / "qc.json"), "--markdown", str(tmp_path / "qc.md")])
     assert exc.value.code == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_exact_xpt_zero_artifact_is_audited(frames):
+    artifact = quality.XPT_ZERO_ARTIFACT
+    frames["DEMO_J"].loc[0, "WTMEC2YR"] = artifact
+    frames["BPX_J"].loc[0, "BPXDI1"] = artifact
+    frames["BPX_J"].loc[1, "BPXDI1"] = 1e-70
+    merged, report = merge_sources(frames, SMALL)
+    assert merged.loc[2, "WTMEC2YR"] == 0.0
+    assert merged.loc[0, "BPXDI1"] == 0.0
+    assert merged.loc[1, "BPXDI1"] == 1e-70
+    assert frames["DEMO_J"].loc[0, "WTMEC2YR"] == artifact
+    assert report["xpt_zero_corrections"]["DEMO_J"] == {"WTMEC2YR": 1}
+    assert report["xpt_zero_corrections"]["BPX_J"] == {"BPXDI1": 1}
+    assert report["raw_diagnostics"]["mec_weight_zero"] == 1
+    assert report["raw_diagnostics"]["interview_only_nonzero_or_missing_weight"] == 0
+
+
+def test_frozen_codebook_mismatch_is_rejected(frames):
+    _, report = merge_sources(frames, SMALL)
+    with pytest.raises(QualityError, match="codebook mismatch"):
+        quality._validate_frozen_diagnostics(report)

@@ -59,3 +59,5 @@ uv run --locked nhanes-sleep quality
 ```
 
 This offline step verifies the frozen source snapshot and keeps all demographic records. The merged participant-level CSV remains ignored; only aggregate quality evidence is published. See [data quality documentation](docs/data_quality.md).
+
+The quality gate additionally checks CDC codebook counts for MEC examination weights and restores the exact known SAS XPT zero decoding artifact (with correction counts reported). This does not change the original source files or apply clinical recodes.

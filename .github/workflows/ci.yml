@@ -81,7 +81,7 @@ jobs:
           cmp /tmp/first_quality.json results/qc/data_quality.json
           cmp /tmp/first_quality.md results/qc/data_quality.md
           sha256sum --check /tmp/merged.sha256
-          python -c "import json; d=json.load(open('results/qc/data_quality.json')); assert d['merge']['merged_rows']==9254 and d['merge']['unique_seqn']==9254 and d['merge']['merged_columns']==32 and d['merge']['lost_demographic_rows']==0 and d['output']['exact_roundtrip']"
+          python -c "import json; d=json.load(open('results/qc/data_quality.json')); assert d['merge']['merged_rows']==9254 and d['merge']['unique_seqn']==9254 and d['merge']['merged_columns']==32 and d['merge']['lost_demographic_rows']==0 and d['output']['exact_roundtrip'] and d['raw_diagnostics']['mec_weight_zero']==550 and d['raw_diagnostics']['mec_weight_negative']==0 and d['raw_diagnostics']['interview_only_nonzero_or_missing_weight']==0 and d['raw_diagnostics']['examined_nonpositive_or_missing_weight']==0"
           test -z "$(git ls-files data results)"
       - name: Emit aggregate data quality evidence
         run: |

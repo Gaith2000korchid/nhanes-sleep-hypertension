@@ -11,6 +11,11 @@ from nhanes_sleep.ingestion import MAX_BYTES, _atomic_write, _json_bytes, _read_
 from nhanes_sleep.sources import CYCLE, SOURCES, Source
 
 
+# pandas XPORT decoder can represent a SAS zero as exactly 2**-260.
+# For these codebook-defined NHANES variables it is not a legitimate value.
+XPT_ZERO_ARTIFACT = 2.0**-260
+
+
 class QualityError(RuntimeError):
     """The data cannot safely pass the phase 3 quality gate."""
 
@@ -63,8 +68,8 @@ def load_verified_sources(
     return frames, hashes
 
 
-def _project(frame: pd.DataFrame, source: Source) -> pd.DataFrame:
-    """Select protocol variables without recoding raw numeric values."""
+def _project(frame: pd.DataFrame, source: Source) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Select protocol variables and correct the documented XPT zero artifact."""
     if not frame.columns.is_unique:
         raise QualityError(f"{source.name}: duplicate columns")
     missing = set(source.required_columns) - set(frame.columns)
@@ -73,6 +78,7 @@ def _project(frame: pd.DataFrame, source: Source) -> pd.DataFrame:
     if len(frame) != source.expected_rows:
         raise QualityError(f"{source.name}: unexpected row count")
     result = frame.loc[:, list(source.required_columns)].copy()
+    zero_corrections = {}
     for name in result:
         values = result[name]
         if (
@@ -84,6 +90,13 @@ def _project(frame: pd.DataFrame, source: Source) -> pd.DataFrame:
         values = values.astype("float64")
         if not values.dropna().map(math.isfinite).all():
             raise QualityError(f"{source.name}: nonfinite column {name}")
+        # Correct the exact decoder artifact only; no tolerance-based rounding.
+        if name != "SEQN":
+            mask = values.eq(XPT_ZERO_ARTIFACT)
+            count = int(mask.sum())
+            if count:
+                zero_corrections[name] = count
+                values = values.mask(mask, 0.0)
         result[name] = values
     key = result["SEQN"]
     if (
@@ -96,7 +109,7 @@ def _project(frame: pd.DataFrame, source: Source) -> pd.DataFrame:
     result["SEQN"] = key.astype("int64")
     if result["SEQN"].duplicated().any():
         raise QualityError(f"{source.name}: duplicate SEQN")
-    return result
+    return result, zero_corrections
 
 
 def _count(mask: pd.Series) -> int:
@@ -107,6 +120,8 @@ def _diagnostics(merged: pd.DataFrame, sources: tuple[Source, ...]) -> dict:
     """Report raw design/eligibility signals, not an analytic cohort."""
     age = merged["RIDAGEYR"]
     examined = merged["RIDSTATR"].eq(2)
+    interview_only = merged["RIDSTATR"].eq(1)
+    weight = merged["WTMEC2YR"]
     eligible = (
         examined & merged["WTMEC2YR"].gt(0)
         & merged["SDMVSTRA"].notna() & merged["SDMVPSU"].notna()
@@ -128,7 +143,13 @@ def _diagnostics(merged: pd.DataFrame, sources: tuple[Source, ...]) -> dict:
         "examined_raw": _count(examined),
         "exam_status_missing_or_unexpected": _count(~merged["RIDSTATR"].isin([1, 2])),
         "mec_weight_missing": _count(merged["WTMEC2YR"].isna()),
-        "mec_weight_zero_or_negative": _count(merged["WTMEC2YR"].le(0)),
+        "mec_weight_zero_or_negative": _count(weight.le(0)),
+        "mec_weight_zero": _count(weight.eq(0)),
+        "mec_weight_negative": _count(weight.lt(0)),
+        "interview_only_nonzero_or_missing_weight": _count(interview_only & ~weight.eq(0)),
+        "examined_nonpositive_or_missing_weight": _count(examined & ~weight.gt(0)),
+        "strata_count": int(merged["SDMVSTRA"].nunique()),
+        "nested_stratum_psu_count": len(merged[["SDMVSTRA", "SDMVPSU"]].drop_duplicates()),
         "stratum_missing": _count(merged["SDMVSTRA"].isna()),
         "psu_missing": _count(merged["SDMVPSU"].isna()),
         "examined_positive_weight_nonmissing_design_ids": _count(eligible),
@@ -145,7 +166,9 @@ def merge_sources(
     names = [s.name for s in sources]
     if len(set(names)) != len(names) or set(frames) != set(names):
         raise QualityError("Source set mismatch")
-    projected = {s.name: _project(frames[s.name], s) for s in sources}
+    projections = {s.name: _project(frames[s.name], s) for s in sources}
+    projected = {name: pair[0] for name, pair in projections.items()}
+    zero_corrections = {name: pair[1] for name, pair in projections.items()}
     demo = projected["DEMO_J"]
     spine_keys = set(demo["SEQN"])
     merged = demo.copy()
@@ -172,13 +195,13 @@ def merge_sources(
         matched = _count(present)
         if matched != len(frame) or len(merged) != len(demo):
             raise QualityError(f"{source.name}: join cardinality mismatch")
-        # Independent check: every projected source value agrees with the joined value.
+        # Every projected, decoder-corrected source value must agree with the joined value.
         actual = merged.loc[present, list(frame.columns)].set_index("SEQN").sort_index()
         expected = frame.set_index("SEQN").sort_index()
         try:
             pd.testing.assert_frame_equal(actual, expected, check_exact=True)
         except AssertionError as exc:
-            raise QualityError(f"{source.name}: joined raw values changed") from exc
+            raise QualityError(f"{source.name}: joined decoded values changed") from exc
         coverage.append({
             "dataset": source.name,
             "source_rows": len(frame),
@@ -191,7 +214,7 @@ def merge_sources(
             "matched_demographic_rows": matched,
             "absent_demographic_rows": len(demo) - matched,
             "coverage_fraction": matched / len(demo),
-            "raw_values_preserved": True,
+            "decoded_values_preserved": True,
         })
         for name in source.required_columns:
             if name == "SEQN":
@@ -219,10 +242,11 @@ def merge_sources(
     flags = [presence_column(s) for s in sources[1:]]
     complete = _count(merged[flags].all(axis=1))
     report = {
-        "report_version": 1,
+        "report_version": 2,
         "cycle": CYCLE,
         "status": "pass",
-        "scope": "raw demographic-spine join; no recoding, filtering or clinical derivation",
+        "scope": "raw join with XPT zero correction; no clinical recoding or filtering",
+        "xpt_zero_corrections": zero_corrections,
         "merge": {
             "strategy": "one-to-one left join on SEQN, sorted by SEQN",
             "demographic_rows": len(demo),
@@ -242,6 +266,28 @@ def merge_sources(
         "raw_diagnostics": _diagnostics(merged, sources),
     }
     return merged, report
+
+
+def _validate_frozen_diagnostics(report: dict) -> None:
+    """Compare frozen DEMO_J with published CDC codebook frequencies."""
+    diagnostics = report["raw_diagnostics"]
+    expected = {
+        "interview_only_raw": 550,
+        "examined_raw": 8704,
+        "mec_weight_missing": 0,
+        "mec_weight_zero": 550,
+        "mec_weight_negative": 0,
+        "interview_only_nonzero_or_missing_weight": 0,
+        "examined_nonpositive_or_missing_weight": 0,
+        "strata_count": 15,
+        "nested_stratum_psu_count": 30,
+    }
+    for field, value in expected.items():
+        if diagnostics[field] != value:
+            raise QualityError(f"DEMO_J codebook mismatch for {field}")
+    for source, counts in diagnostics["exam_file_coverage"].items():
+        if any(counts.values()):
+            raise QualityError(f"{source}: examination status coverage mismatch")
 
 
 def _csv_bytes(frame: pd.DataFrame) -> bytes:
@@ -299,6 +345,11 @@ def render_report(report: dict) -> str:
             f"{row['missing_when_present']:,} | {row['nonmissing_when_present']:,} | "
             f"{row['missing_total']:,} | {rate_text} |"
         )
+    lines.extend(["", "## XPT zero decoding corrections", "",
+                  "Exact 2^-260 decoder artifacts restored to zero; not clinical recoding.", ""])
+    for source, counts in report["xpt_zero_corrections"].items():
+        details = "; ".join(f"{name}={count}" for name, count in counts.items())
+        lines.append(f"- {source}: {details or 'none'}")
     lines.extend(["", "## Raw design diagnostics", ""])
     for key, value in report["raw_diagnostics"].items():
         if isinstance(value, dict):
@@ -332,6 +383,8 @@ def run_quality(
         raise QualityError("Output paths must not overwrite raw sources")
     frames, hashes = load_verified_sources(raw_dir, reference, sources)
     merged, report = merge_sources(frames, sources)
+    if sources == SOURCES:
+        _validate_frozen_diagnostics(report)
     payload = _csv_bytes(merged)
     report["source_sha256"] = hashes
     report["reference_manifest_sha256"] = _sha(reference.read_bytes())
