@@ -1,6 +1,6 @@
-# Statistical analysis plan (draft v0.1)
+# Statistical analysis plan (v0.2 — reviewed draft)
 
-Date: 2026-12-22. Written before accessing participant-level outcomes or fitting models. This is a proposed protocol, not a registered study or a report of results. Record subsequent changes, rationale and date before rerunning analyses.
+Date: 2026-12-22. Version 0.2 incorporates the targeted literature review and codebook mapping before analysis. Written before accessing participant-level outcomes or fitting models. This is a proposed protocol, not a registered study or a report of results. Record subsequent changes, rationale and date before rerunning analyses.
 
 ## 1. Objective and design
 
@@ -37,7 +37,7 @@ Medication: BPQ050A yes/no when observed. A skipped item is interpreted as no on
 
 ## 6. Covariates and models
 
-Age, sex as recorded, race/Hispanic origin categories (social/demographic descriptors, not genetic proxies), adult education, family income-to-poverty ratio, BMI, smoking (never/former/current from SMQ020 and SMQ040). Keep missing values distinct from valid categories. Treat age, income and BMI as continuous initially, inspect functional form; report age top-coding. Pre-specify reference levels before modeling.
+Age, sex as recorded, race/Hispanic origin categories (social/demographic descriptors, not genetic proxies), adult education, family income-to-poverty ratio, BMI, smoking (never/former/current from SMQ020 and SMQ040). Keep missing values distinct from valid categories. Treat age, income and BMI as continuous initially, inspect functional form; report age top-coding. Reference levels: sleep 7–9 hours, male, race/Hispanic-origin code 3, college graduate, never smoker. Collapse education into high school or below (codes 1–3), some college (4), college graduate (5); retain six RIDRETH3 categories. Income ratio is top-coded at 5.
 
 - M0: sleep categories only.
 - M1: sleep + age + sex.
@@ -45,9 +45,9 @@ Age, sex as recorded, race/Hispanic origin categories (social/demographic descri
 - M3: M2 + BMI + smoking (extended adjustment; BMI may be an intermediate or confounder).
 - M4: nonlinear continuous sleep with natural splines, prespecified 3 degrees of freedom, M2 adjustment, reference 8 hours; exploratory.
 
-Use common complete-case domains for nested comparisons, with model-specific available-case analyses as sensitivity checks. Report missingness and selection differences; complete-case estimates can be biased. No automated significance-driven variable selection. Primary inference: survey-weighted quasibinomial logistic regression in R survey. Python orchestrates and independently checks data preparation and point estimates; ordinary statsmodels estimates are labeled as non-design-based comparisons. Do not label ordinary frequency-weighted regression as complex-survey inference.
+Use the M2 complete-case domain for M0–M2; compare M2 and M3 on the M3 complete-case domain separately. Report model-specific available-case results as sensitivity checks. Report missingness and selection differences; complete-case estimates can be biased. No automated significance-driven variable selection. Primary inference: survey-weighted quasibinomial logistic regression in R survey. Python orchestrates and independently checks data preparation and point estimates; ordinary statsmodels estimates are labeled as non-design-based comparisons. Do not label ordinary frequency-weighted regression as complex-survey inference.
 
-Report ORs, 95% CIs, design-based tests, denominators, convergence and model degrees of freedom. Where feasible, standardized predicted prevalence with valid design-based uncertainty. ORs are prevalence odds ratios, not risk ratios. Secondary and sensitivity tests are exploratory. No requirement for statistical significance.
+Report ORs, 95% CIs, design-based tests, denominators, convergence and model degrees of freedom. Pre-specify t-based coefficient intervals/tests with survey design degrees of freedom (degf of the domain design); also report survey package residual-df inference when positive. A single cycle has limited PSU-level information: report model rank and flag high parameter count relative to design degrees of freedom. M3 and M4 are exploratory and may be non-estimable; do not silently simplify or claim precise inference if unstable. Where feasible, standardized predicted prevalence with valid design-based uncertainty. ORs are prevalence odds ratios, not risk ratios. Secondary and sensitivity tests are exploratory. No requirement for statistical significance.
 
 ## 7. Deliverables and validation
 
@@ -56,7 +56,7 @@ Report ORs, 95% CIs, design-based tests, denominators, convergence and model deg
 - Sensitivity estimates for alternate BP threshold, reading rule, weekend sleep, complete-case domain and extended model.
 - Reproducible HTML report and read-only Streamlit display of precomputed results.
 - Unit tests for key uniqueness, special codes, skip paths, threshold boundaries and survey-domain preservation; synthetic known-answer fixtures and independent numerical comparison.
-- Compare a compatible all-adult hypertension prevalence estimate to published NCHS estimates, explicitly distinguishing age-adjusted and crude values and any methodological differences. Never tune code to match a target without documenting the change.
+- Compare a separate age >=18 benchmark domain (exclude known pregnancies; first three valid paired readings) with NCHS Data Brief 364: crude 48.2%, age-standardized 45.4% (2000 Census standard, ages 18–39, 40–59, 60+). Public pregnancy data are limited to females aged 20–44, so exact replication of the nonpregnant sample is not guaranteed. Distinguish the benchmark from the primary domain and document any methodological differences. Never tune code to match a target without documenting the change.
 - Nextflow DSL2 one-command execution, pinned dependencies, Docker and CI. CI on synthetic data is not evidence that the actual survey analysis has run.
 - Publish aggregate outputs only, with sparse cells flagged and limitations documented.
 
@@ -76,4 +76,4 @@ Self-reported sleep interval, one examination visit, cross-sectional temporality
 - [NHANES weighting](https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx)
 - [NHANES variance estimation and domain analysis](https://wwwn.cdc.gov/nchs/nhanes/tutorials/VarianceEstimation.aspx)
 
-Literature review and detailed codebook mapping are still pending. Protocol must be reviewed before participant-level analysis.
+See [targeted literature review](literature_review.md) and [data dictionary](data_dictionary.md). BPX variable-level frequencies and data schemas require confirmation at ingestion; no participant-level analysis has begun. Protocol choices remain versioned and subject to review before modeling.
