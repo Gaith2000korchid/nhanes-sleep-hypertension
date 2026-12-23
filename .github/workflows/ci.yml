@@ -208,13 +208,13 @@ jobs:
           uv run --locked --python 3.12 python -m nhanes_sleep.sensitivity
           cp -r results/sensitivity /tmp/first_sensitivity
           uv run --locked --python 3.12 python -m nhanes_sleep.sensitivity
-          for f in sensitivity.csv diagnostics.csv nonlinearity.csv margins.csv margin_covariance.csv selection.csv verification.json report.md forest.svg; do
+          for f in sensitivity.csv diagnostics.csv nonlinearity.csv margins.csv margin_covariance.csv selection.csv verification.json report.md forest.svg margins.svg; do
             cmp "/tmp/first_sensitivity/$f" "results/sensitivity/$f"
           done
           test -z "$(git ls-files data results)"
       - name: Emit verified aggregate sensitivity evidence
         run: |
-          for f in sensitivity.csv diagnostics.csv nonlinearity.csv margins.csv margin_covariance.csv selection.csv verification.json report.md forest.svg; do
+          for f in sensitivity.csv diagnostics.csv nonlinearity.csv margins.csv margin_covariance.csv selection.csv verification.json report.md forest.svg margins.svg; do
             echo "SENS_BLOB $f $(git hash-object "results/sensitivity/$f")"
             sed "s/^/SENS_$f: /" "results/sensitivity/$f"
           done

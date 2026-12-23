@@ -12,7 +12,16 @@ import pandas as pd
 from nhanes_sleep.descriptive import load_cohort
 from nhanes_sleep.ingestion import _atomic_write, _json_bytes
 from nhanes_sleep.regression import irls, matrix
-from nhanes_sleep.statistical_audit import compare, f_p, glm_iteration, natural, sandwich
+from nhanes_sleep.statistical_audit import (
+    compare,
+    critical,
+    f_p,
+    glm_iteration,
+    inference,
+    natural,
+    sandwich,
+    t_p,
+)
 
 VARIANTS = (
     "primary", "threshold_140_90", "first_three", "two_pairs", "zero_diastolic",
@@ -74,7 +83,7 @@ def audit(raw, out):
     keys = raw[["SDMVSTRA", "SDMVPSU"]].to_numpy()
     if tuple(diagnostics.index) != VARIANTS or len(rows) != 2*len(VARIANTS):
         raise ValueError("Unexpected variant set")
-    errors, se_errors = [], []
+    errors, se_errors, inference_errors, wald_errors = [], [], [], []
     for name, mask in masks(raw).items():
         r = rows[rows.variant.eq(name)].set_index("group").loc[["short", "long"]]
         d = diagnostics.loc[name]
@@ -93,11 +102,30 @@ def audit(raw, out):
         V = sandwich(x, y, w, b, keys, mask.to_numpy(), previous_mu=previous)
         errors.append(compare(name, b[1:3], r.log_or))
         se_errors.append(compare(name+" SE", np.sqrt(np.diag(V))[1:3], r.se))
-        compare(name+" OR", np.exp(b[1:3]), r["or"])
+        bb, vv = b[1:3], V[1:3, 1:3]
+        se = np.sqrt(np.diag(vv))
+        fields = ["log_or", "se", "or", "lower", "upper", "p"]
+        inference_errors.append(compare(name+" inference", inference(bb, se, 15), r[fields]))
+        F = float(bb @ np.linalg.solve(vv, bb)/2)
+        wald_errors.append(compare(name+" Wald", [F, f_p(F, 2, 15)], [d.global_F, d.global_p]))
+        rd = int(d.residual_df)
+        residual = r[["residual_lower", "residual_upper", "residual_p"]]
+        if rd > 0:
+            compare(name+" residual inference", inference(bb, se, rd)[:, 3:], residual)
+            compare(name+" residual Wald", f_p(F, 2, rd), d.global_residual_p)
+        elif not residual.isna().all().all() or not pd.isna(d.global_residual_p):
+            raise ValueError("Invalid residual-df inference")
         if not ((r.lower <= r["or"]) & (r["or"] <= r.upper) & r.p.between(0, 1)).all():
             raise ValueError("Invalid sensitivity inference")
         if d.design_df != 15 or iterations != d.iterations:
             raise ValueError("Design or convergence discrepancy")
+    previous_primary = pd.read_csv("docs/evidence/phase6/coefficients.csv")
+    previous_primary = previous_primary.loc[
+        previous_primary.model.eq("M2")
+        & previous_primary.term.str.startswith("sleep_weekday_category")
+    ]
+    baseline = rows[rows.variant.eq("primary")]
+    baseline_error = compare("frozen M2", baseline[fields], previous_primary[fields])
     mask = raw.continuous_domain.to_numpy()
     sample = raw.loc[mask]
     hours = sample.sleep_weekday_hours.to_numpy()
@@ -111,6 +139,7 @@ def audit(raw, out):
     V = sandwich(x, y, w, b, keys, mask, previous_mu=previous)
     F = float(b[-2:] @ np.linalg.solve(V[-2:, -2:], b[-2:])/2)
     nonlinear_error = compare("nonlinear F/p", [F, f_p(F, 2, 15)], [nl.F, nl.p])
+    compare("nonlinear residual p", f_p(F, 2, int(nl.residual_df)), nl.residual_p)
     mask = raw.primary_complete_case.to_numpy()
     values, V = margin_calculation(raw.loc[mask], keys, mask)
     prevalence = pm[pm.kind.eq("prevalence")]
@@ -118,13 +147,28 @@ def audit(raw, out):
         raise ValueError("Marginal group mismatch")
     margin_error = compare("marginal prevalence", values, prevalence.estimate)
     covariance_error = compare("marginal covariance", V, cov.to_numpy())
-    compare("marginal SE", np.sqrt(np.diag(V)), prevalence.se)
+    se = np.sqrt(np.diag(V))
+    compare("marginal SE", se, prevalence.se)
+    q = critical(15)
+    logit = np.log(values/(1-values))
+    radius = q*se/(values*(1-values))
+    compare("marginal CI", np.column_stack((
+        1/(1+np.exp(-(logit-radius))), 1/(1+np.exp(-(logit+radius))),
+    )), prevalence[["lower", "upper"]])
     L = np.array([[-1, 1, 0], [-1, 0, 1]])
     differences = pm[pm.kind.eq("difference")]
     compare("marginal differences", L@values, differences.estimate)
-    compare("marginal difference SE", np.sqrt(np.diag(L@V@L.T)), differences.se)
+    ds = np.sqrt(np.diag(L@V@L.T))
+    dp = L@values
+    compare("marginal difference SE", ds, differences.se)
+    compare("marginal difference CI", np.column_stack((dp-q*ds, dp+q*ds)),
+            differences[["lower", "upper"]])
+    compare("marginal difference p", [t_p(v/s, 15) for v,s in zip(dp,ds,strict=True)],
+            differences.p)
     return {"status": "pass", "variants": len(VARIANTS), "contrasts": len(rows),
             "max_abs_log_or_error": max(errors), "max_abs_se_error": max(se_errors),
+            "max_abs_inference_error": max(inference_errors),
+            "max_abs_wald_error": max(wald_errors), "baseline_max_error": baseline_error,
             "nonlinear_max_error": nonlinear_error, "margin_max_abs_error": margin_error,
             "margin_covariance_max_error": covariance_error}
 
@@ -161,6 +205,31 @@ def forest(rows):
     return "\n".join([*parts, "</g>", "</svg>"])+"\n"
 
 
+def margin_figure(pm):
+    """Fixed 0–100% scale with 95% pointwise intervals."""
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320">',
+             '<rect width="100%" height="100%" fill="white"/>',
+             '<g font-family="Arial,sans-serif" fill="#172b42">',
+             '<text x="20" y="30" font-size="21">M2 adjusted prevalence</text>',
+             '<text x="20" y="51" font-size="12">Survey-weighted predictive margins, 95% CI</text>']
+    for tick in range(0, 101, 20):
+        x = 170+5.2*tick
+        parts.extend([f'<path d="M{x} 68 V250" stroke="#dbe4eb"/>',
+                      f'<text x="{x}" y="270" text-anchor="middle" font-size="12">{tick}%</text>'])
+    for i, r in enumerate(pm[pm.kind.eq("prevalence")].itertuples(index=False)):
+        y = 100+60*i
+        x, lo, hi = (170+520*v for v in (r.estimate, r.lower, r.upper))
+        parts.extend([
+            f'<text x="20" y="{y+4}" font-size="14">{html.escape(r.group)}</text>',
+            f'<path d="M{lo:.2f} {y} H{hi:.2f}" stroke="#286b82" stroke-width="2"/>',
+            f'<circle cx="{x:.2f}" cy="{y}" r="5" fill="#286b82"/>',
+            f'<text x="{x:.2f}" y="{y-11}" text-anchor="middle" font-size="12">'
+            f'{100*r.estimate:.1f}%</text>',
+        ])
+    parts.append('<text x="20" y="302" font-size="12">Standardized to M2 complete cases.</text>')
+    return "\n".join([*parts, "</g>", "</svg>"])+"\n"
+
+
 def report(out, checks):
     rows = pd.read_csv(out/"sensitivity.csv")
     pm = pd.read_csv(out/"margins.csv")
@@ -191,6 +260,7 @@ def report(out, checks):
     lines += [f"- {k}: {v}" for k, v in checks.items()]
     _atomic_write(out/"report.md", ("\n".join(lines)+"\n").encode())
     _atomic_write(out/"forest.svg", forest(rows).encode())
+    _atomic_write(out/"margins.svg", margin_figure(pm).encode())
 
 
 def main():

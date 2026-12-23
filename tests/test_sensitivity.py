@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from nhanes_sleep.sensitivity import VARIANTS, masks, psu_cov
+from nhanes_sleep.sensitivity import VARIANTS, margin_figure, masks, psu_cov
 
 
 def test_psu_joint_covariance():
@@ -36,3 +36,17 @@ def test_variant_domains():
     assert result["first_three"].tolist() == [True, False, False]
     assert result["zero_diastolic_common"].equals(raw.primary_complete_case)
     assert result["M2_extended"].equals(result["M3_extended"])
+
+
+def test_margin_figure_uses_prevalence_not_differences():
+    frame = pd.DataFrame({
+        "kind": ["prevalence", "prevalence", "difference"],
+        "group": ["reference", "short", "short"],
+        "estimate": [.5, .4, -.1],
+        "lower": [.45, .35, -.15],
+        "upper": [.55, .45, -.05],
+    })
+    svg = margin_figure(frame)
+    assert "50.0%" in svg and "40.0%" in svg
+    assert "-10.0%" not in svg
+    assert svg.count("<circle") == 2

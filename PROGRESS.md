@@ -140,3 +140,5 @@
 ## 2026-12-23 — Phase 8 implementation
 
 - Baseline 9bd6c7bb9361418130db00ef8b6314ab195a42ff, CI #28 succeeded. Implemented clinical and domain sensitivity models, separate nonlinear Wald test, joint Taylor predictive margins and independent Python checks. Phase 8 IMPLEMENTED, awaiting real CI. No prior evidence altered.
+
+- CI #29 succeeded (129 Python tests per interpreter, R known-answer and real sensitivity replay). All 32 contrasts, nonlinear Wald test, 3 marginal estimates and covariance passed independent checks. Added explicit CI/p/Wald and frozen M2 verification plus a marginal prevalence figure and test for final evidence. Existing results unchanged.
