@@ -1,0 +1,77 @@
+name: Resolve targeted dashboard security update
+on:
+  push:
+    paths:
+      - '.github/workflows/resolve-security.yml'
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.10.0 pip-audit==2.9.0
+      - name: Resolve compatible candidate without modifying the committed lock
+        run: |
+          cp uv.lock /tmp/old.lock
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("pyproject.toml")
+          s = p.read_text()
+          s = s.replace('dashboard = ["streamlit==1.51.0", "altair==5.5.0"]',
+                        'dashboard = ["streamlit>=1.54.0,<2", "altair==5.5.0", "pillow>=13.0.0", "pyarrow>=23.0.1"]')
+          p.write_text(s)
+          PY
+          uv lock --upgrade-package streamlit --upgrade-package pillow --upgrade-package pyarrow
+          python - <<'PY'
+          import tomllib
+          from pathlib import Path
+          old = tomllib.loads(Path("/tmp/old.lock").read_text())
+          new = tomllib.loads(Path("uv.lock").read_text())
+          a = {x["name"]: x for x in old["package"]}
+          b = {x["name"]: x for x in new["package"]}
+          for name in ("pandas", "numpy", "pyyaml", "python-dateutil", "pytz", "tzdata"):
+              assert a[name] == b[name], name
+          print("ANALYSIS_LOCK_IDENTICAL")
+          for name in sorted(set(a) | set(b)):
+              if a.get(name, {}).get("version") != b.get(name, {}).get("version"):
+                  print("VERSION_CHANGE", name, a.get(name, {}).get("version"), b.get(name, {}).get("version"))
+          p = Path("pyproject.toml")
+          s = p.read_text()
+          for name, old_spec in (("streamlit", "streamlit>=1.54.0,<2"),
+                                 ("pillow", "pillow>=13.0.0"), ("pyarrow", "pyarrow>=23.0.1")):
+              s = s.replace(old_spec, name + "==" + b[name]["version"])
+          p.write_text(s)
+          PY
+          uv lock
+          uv lock --check
+      - name: Test candidate dashboard and all synthetic tests
+        run: |
+          uv sync --locked --python 3.12
+          uv run --locked --python 3.12 ruff check .
+          uv run --locked --python 3.12 pytest -q
+      - name: Scan candidate dependency set
+        run: |
+          uv export --locked --no-dev --group dashboard --no-emit-project --no-hashes > /tmp/requirements.txt
+          rc=0
+          pip-audit --no-deps --disable-pip -r /tmp/requirements.txt --format json --output /tmp/advisories.json || rc=$?
+          python packaging/summarize_advisories.py /tmp/advisories.json "$rc" /tmp/candidate-advisories.json
+          cat /tmp/candidate-advisories.json
+      - name: Emit verified candidate blobs
+        run: |
+          for f in uv.lock pyproject.toml; do
+            echo "CANDIDATE_BLOB $f $(git hash-object "$f")"
+            sed "s/^/CANDIDATE_$f: /" "$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-security-candidate
+          path: |
+            uv.lock
+            pyproject.toml
+            /tmp/candidate-advisories.json
+          if-no-files-found: error
