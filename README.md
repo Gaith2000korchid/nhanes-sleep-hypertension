@@ -39,7 +39,7 @@ uv run --locked pytest -q
 uv run --locked ruff check .
 ```
 
-The CLI validates protocol v0.2, downloads/verifies the official raw sources and performs a checked one-to-one raw merge; it does not yet run a statistical analysis. The committed uv.lock records the resolved dependency set; CI verifies it and runs checks using explicit Python 3.12 and 3.13 targets. See [progress](PROGRESS.md) and [analysis protocol](docs/statistical_analysis_plan.md).
+The CLI validates protocol v0.2, downloads and verifies sources, constructs the cohort and runs descriptive and regression analyses. The committed uv.lock records the resolved dependency set; CI verifies it and runs checks using explicit Python 3.12 and 3.13 targets. See [progress](PROGRESS.md) and [analysis protocol](docs/statistical_analysis_plan.md).
 
 ## Acquire the official NHANES source files
 
@@ -109,3 +109,7 @@ Verified Phase 8 ([CI run 30](https://github.com/Gaith2000korchid/nhanes-sleep-h
 ![Sensitivity forest plot](docs/evidence/phase8/forest.svg)
 
 ![Adjusted prevalence](docs/evidence/phase8/margins.svg)
+
+## Scientific report (Phase 9)
+
+`uv run --locked python -m nhanes_sleep.reporting` generates a standalone English HTML report from the audited aggregate snapshot. See [reporting methods](docs/reporting.md). Use `--live` after executing the analytical pipeline.
