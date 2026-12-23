@@ -150,7 +150,9 @@ self_test <- function() {
   stopifnot(ref["or"]==1,ref["lower"]==1,ref["upper"]==1,is.na(ref["p"]))
   cat("R contrast known-answer checks passed\n")
 }
-args <- commandArgs(trailingOnly=TRUE)
-if(identical(args,"--self-test")) self_test() else {
-  stopifnot(length(args)==2); run(args[1],args[2])
+if (sys.nframe()==0L) {
+  args <- commandArgs(trailingOnly=TRUE)
+  if(identical(args,"--self-test")) self_test() else {
+    stopifnot(length(args)==2); run(args[1],args[2])
+  }
 }

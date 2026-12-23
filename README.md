@@ -93,3 +93,7 @@ Verified Phase 6 ([CI run 22](https://github.com/Gaith2000korchid/nhanes-sleep-h
 ![Forest plot of sleep contrasts](docs/evidence/phase6/forest.svg)
 
 ![M4 natural spline odds ratios relative to 8 hours](docs/evidence/phase6/spline.svg)
+
+## Independent statistical audit (Phase 7)
+
+`uv run --locked python -m nhanes_sleep.statistical_audit` checks the full survey covariance, coefficient inference, Wald tests and spline contrasts against Phase 6 evidence. See [audit methods](docs/statistical_audit.md).

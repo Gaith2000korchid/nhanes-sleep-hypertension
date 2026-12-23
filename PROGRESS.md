@@ -120,3 +120,7 @@
 - M4 natural cubic spline df=3; internal knots 7 and 8 h; boundary knots 3 and 13.5 h; 43 grid points, reference 8 h exactly OR=1. Overall sleep Wald p=0.6220257329 (residual-df p=0.6719759827). This is an overall association test, not a nonlinear-vs-linear test. Pointwise intervals widen at sparse tails (one observed participant at 13.5 h); no extrapolation or simultaneous inference. Standardized adjusted prevalence and formal nonlinear comparison not performed in Phase 6. Sensitivity analyses reserved for Phase 8.
 - Ten aggregate evidence files recovered verbatim from final CI logs and each Git blob verified. Published under docs/evidence/phase6/. Narrow ignore exceptions for the five aggregate CSVs only; participant-level outputs ignored and not uploaded. Both preceding Phase 6 commits author and committer Gaith2000korchid, no co-author trailers. No other repository changed. Contributors UI not directly inspected.
 - Phase 6 VALIDATED for implementation and real execution, independent covariance validation pending Phase 7; Phase 0 VALIDATED_PROVISIONAL; Phases 1–5 VALIDATED; Phases 7–13 NOT_STARTED. R transitive dependency lock and cross-environment reproducibility remain pending. Results generated on GitHub Actions, not the local PC.
+
+## 2026-12-23 — Phase 7 implementation
+
+- Baseline d612754e7729f6bf7ed45a19247894979f035023, CI #23 succeeded. Independent full-design Taylor sandwich, t/F distributions, natural spline basis and covariance export; synthetic known-answer tests. Phase 7 IMPLEMENTED, awaiting CI.
