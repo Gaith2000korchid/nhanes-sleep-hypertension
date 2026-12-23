@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: aggregate research dashboard validated (Phase 10); workflow packaging pending.**
+**Status: containerized scientific workflow validated on CI (Phase 11); final audit pending.**
 
 ## Research question
 
@@ -137,3 +137,5 @@ NXF_VER=25.10.1 nextflow run main.nf -profile docker --outdir results/nextflow
 ```
 
 See [workflow documentation](docs/workflow.md) for version locks, offline inputs, cache, aggregate publication and execution checks. The workflow retains individual data only in the local work directory.
+
+Verified Phase 11 ([CI run 42](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51350705188)): full Docker build, ten locked R packages, eight Nextflow processes on real official data, all eight cached on resume, and identical publication hashes after resume. See [workflow verification](docs/evidence/phase11/workflow_verification.json) and [cache verification](docs/evidence/phase11/resume.json). All 14 aggregate CSV comparisons passed; maximum absolute numeric difference 1.00e-11. 153 tests passed on each Python interpreter. Offline Nextflow execution and local WSL reproduction remain unverified.

@@ -25,6 +25,12 @@ Nextflow reference: https://www.nextflow.io/docs/latest/process.html ; cache and
 
 ## Build correction
 
-CI #39 and a local WSL build failed because the original R lock missed three installation dependencies of survey (minqa, numDeriv and RcppArmadillo). Their exact versions match the successful non-container CI installation. The replacement lock includes ten packages; resolution run 51346796646 verified all seven original archive hashes remained identical. Container execution acceptance still requires a successful full CI run.
+CI #39 and a local WSL build failed because the original R lock missed three installation dependencies of survey (minqa, numDeriv and RcppArmadillo). Their exact versions match the successful non-container CI installation. The replacement lock includes ten packages; resolution run 51346796646 verified all seven original archive hashes remained identical. Container execution was subsequently verified in CI #42.
 
 CI #41 installed all ten R packages but failed the library-location gate. R_LIBS, R_LIBS_USER and R_LIBS_SITE now prioritize the locked library; installation and verification are separate Docker layers. The verifier retains exact package versions, path and recursive dependency checks.
+
+## Verified execution
+
+CI #42 (run 51350705188, job 158645610060) completed successfully on commit 1568a0cf47f525d6819d2ee6ea2c2e96c0ec8204. Python 3.12.12, R 4.5.2, all ten locked R packages (path and dependency closure), Nextflow 25.10.1; all eight processes completed and all eight cached on resume. Six source hashes, cohort hash, 14 aggregate CSV comparisons (maximum absolute difference 1.000444171950221e-11), 38 allowlisted outputs, 22 report inputs and 39 publication file hashes on resume verified. CI artifact 17671600193 contains 42 aggregate/trace files. Offline Nextflow raw-cache mode and local WSL execution are not yet exercised; CLI offline acquisition was verified in Phase 2. No image registry release.
+
+Evidence: [workflow verification](evidence/phase11/workflow_verification.json), [resume verification](evidence/phase11/resume.json), [CI #42](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51350705188), [aggregate artifact](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51350705188/artifacts/17671600193).

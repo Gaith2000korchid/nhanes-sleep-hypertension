@@ -1,0 +1,22 @@
+{
+  "completed": [
+    "ACQUIRE",
+    "AUDIT",
+    "COHORT",
+    "DESCRIBE",
+    "QUALITY",
+    "REGRESS",
+    "REPORT",
+    "SENSITIVITY"
+  ],
+  "cached": [
+    "ACQUIRE",
+    "AUDIT",
+    "COHORT",
+    "DESCRIBE",
+    "QUALITY",
+    "REGRESS",
+    "REPORT",
+    "SENSITIVITY"
+  ]
+}
