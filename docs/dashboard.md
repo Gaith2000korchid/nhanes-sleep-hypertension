@@ -7,7 +7,7 @@ uv sync --locked --no-dev --group dashboard
 uv run --locked --no-dev --group dashboard streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit. The application uses the frozen Phase 9 aggregate snapshot; it does not require R, participant records, CDC network access, or a fresh analysis. The dashboard dependency group pins Streamlit 1.51.0 and Altair 5.5.0; the development group includes it so the standard test command runs the application tests.
+Open the loopback-only local URL printed by Streamlit. Do not expose this service publicly; the optional dashboard still has one advisory without a listed fix. The application uses the frozen Phase 9 aggregate snapshot; it does not require R, participant records, CDC network access, or a fresh analysis. Phase 10 used Streamlit 1.51.0. The Phase 12 security update pins Streamlit 1.69.0, Altair 5.5.0, Pillow 13.0.0 and PyArrow 26.0.1; the development group includes it so the standard test command runs the application tests.
 
 ## Views
 

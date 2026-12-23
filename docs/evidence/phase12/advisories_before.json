@@ -1,0 +1,376 @@
+{
+  "advisory_count": 46,
+  "findings": [
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4327",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4328",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4326",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4339",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4340",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4343",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4334",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4337",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4341",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4330",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4338",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4335",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4336",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4331",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4332",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4329",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4333",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4342",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "PYSEC-2026-4363",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-p4wg-p73j-c528",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-65qm-jvmh-6pqg",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-q45j-58j2-45rg",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-462x-pgg6-55fp",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-c6hw-5grf-ff96",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-vx6w-vv9f-6gvg",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-w889-685w-c8fh",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-j4m9-6w36-pw47",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-fc9g-5qg7-mf45",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-22hg-r758-rrw9",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-74r2-7ff9-mjj2",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-254f-3936-288h",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-jg86-v3jv-hrpm",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-f2g6-542v-9j58",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-5xm2-6676-qcp9",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-gg2r-wvfm-q9rx",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-332p-7hrc-92wf",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-24rc-8hj2-v98c",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-mrfp-p49p-3hf2",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-g7cr-3p24-7wf7",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-78g4-xqwv-q3g8",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-xcvg-w56q-r89m",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "13.0.0"
+      ],
+      "id": "GHSA-wqgw-9xfh-qf2g",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [],
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "version": "12.3.0"
+    },
+    {
+      "fix_versions": [
+        "23.0.1"
+      ],
+      "id": "PYSEC-2026-113",
+      "package": "pyarrow",
+      "version": "21.0.0"
+    },
+    {
+      "fix_versions": [
+        "1.53.1"
+      ],
+      "id": "PYSEC-2026-212",
+      "package": "streamlit",
+      "version": "1.51.0"
+    },
+    {
+      "fix_versions": [
+        "1.54.0"
+      ],
+      "id": "PYSEC-2026-2285",
+      "package": "streamlit",
+      "version": "1.51.0"
+    }
+  ],
+  "packages_checked": 37,
+  "scanner": "pip-audit 2.9.0; PyPI advisory service",
+  "scope": "locked Python runtime and dashboard, Linux Python 3.12",
+  "skipped": 0,
+  "status": "findings"
+}

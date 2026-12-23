@@ -464,21 +464,50 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install uv==0.10.0 pip-audit==2.9.0
+      - run: python -m pip install uv==0.10.0 pip-audit==2.9.0 detect-secrets==1.5.0
       - name: Verify immutable historical evidence and tracked-file boundaries
         run: |
           mkdir -p results/audit
           python packaging/audit_repository.py results/audit/repository.json
+      - name: Format-based secret scan of tracked files
+        run: |
+          detect-secrets scan --no-verify --disable-plugin HexHighEntropyString \
+            --disable-plugin Base64HighEntropyString > /tmp/secret-scan.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/secret-scan.json").read_text())
+          findings = {p: len(items) for p, items in report["results"].items() if items}
+          if findings:
+              print("SECRET_REVIEW_PATHS", json.dumps(findings, sort_keys=True))
+              raise SystemExit("Secret scan requires review")
+          result = {"status": "pass", "findings": 0, "scope": "tracked files, format-based plugins",
+                    "entropy_plugins_disabled": True, "remote_verification": False}
+          Path("results/audit/secrets.json").write_text(json.dumps(result, indent=2)+"\n")
+          PY
       - name: Scan resolved Python runtime and dashboard dependencies
         run: |
           uv lock --check
+          uv export --locked --no-dev --no-emit-project --no-hashes > /tmp/runtime.txt
+          rc=0
+          pip-audit --no-deps --disable-pip -r /tmp/runtime.txt --format json --output /tmp/runtime-advisories.json || rc=$?
+          python packaging/summarize_advisories.py /tmp/runtime-advisories.json "$rc" results/audit/runtime.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("results/audit/runtime.json")
+          d = json.loads(p.read_text())
+          d["scope"] = "locked scientific Python runtime, Linux Python 3.12"
+          p.write_text(json.dumps(d, indent=2, sort_keys=True)+"\n")
+          PY
           uv export --locked --no-dev --group dashboard --no-emit-project --no-hashes > /tmp/requirements.txt
           rc=0
           pip-audit --no-deps --disable-pip -r /tmp/requirements.txt --format json --output /tmp/advisories.json || rc=$?
           python packaging/summarize_advisories.py /tmp/advisories.json "$rc" results/audit/advisories.json
+          python packaging/advisory_policy.py results/audit/runtime.json results/audit/advisories.json results/audit/policy.json
       - name: Emit audit evidence
         run: |
-          for f in repository.json advisories.json; do
+          for f in repository.json runtime.json advisories.json policy.json secrets.json; do
             p="results/audit/$f"
             echo "P12_BLOB $f $(git hash-object "$p")"
             sed "s/^/P12_$f: /" "$p"
@@ -487,4 +516,33 @@ jobs:
         with:
           name: nhanes-integrity-audit
           path: results/audit/
+          if-no-files-found: error
+
+  combined-coverage:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, real-ingestion]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage-3.12
+          path: /tmp/unit-coverage
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-data-coverage
+          path: /tmp/real-coverage
+      - name: Combine execution coverage without double-counting
+        run: |
+          python packaging/combine_coverage.py /tmp/unit-coverage/coverage.json \
+            /tmp/real-coverage/real.json /tmp/coverage_combined.json
+          echo "P12_BLOB coverage_combined.json $(git hash-object /tmp/coverage_combined.json)"
+          sed 's/^/P12_coverage_combined.json: /' /tmp/coverage_combined.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combined-coverage
+          path: /tmp/coverage_combined.json
           if-no-files-found: error
