@@ -26,3 +26,5 @@ Nextflow reference: https://www.nextflow.io/docs/latest/process.html ; cache and
 ## Build correction
 
 CI #39 and a local WSL build failed because the original R lock missed three installation dependencies of survey (minqa, numDeriv and RcppArmadillo). Their exact versions match the successful non-container CI installation. The replacement lock includes ten packages; resolution run 51346796646 verified all seven original archive hashes remained identical. Container execution acceptance still requires a successful full CI run.
+
+CI #41 installed all ten R packages but failed the library-location gate. R_LIBS, R_LIBS_USER and R_LIBS_SITE now prioritize the locked library; installation and verification are separate Docker layers. The verifier retains exact package versions, path and recursive dependency checks.

@@ -1,9 +1,9 @@
 """Install exact checksummed R source packages and verify loaded dependency closure."""
 
+import argparse
 import hashlib
 import json
 import subprocess
-import sys
 import tempfile
 import urllib.error
 import urllib.request
@@ -40,23 +40,33 @@ def install(lock):
             path = download(entry, Path(tmp))
             subprocess.run(["R", "CMD", "INSTALL", "--library=/opt/r-library", str(path)],
                            check=True)
+
+
+def verify(lock):
     names = ",".join(json.dumps(p["package"]) for p in lock["packages"])
     versions = ",".join(json.dumps(p["version"]) for p in lock["packages"])
     script = f"""
     names <- c({names})
     versions <- c({versions})
+    print(.libPaths())
+    stopifnot(getRversion()=="4.5.2", .libPaths()[1]=="/opt/r-library")
     for (i in seq_along(names)) {{
+      actual <- find.package(names[i])
+      cat("R_PACKAGE", names[i], as.character(packageVersion(names[i])), actual, "\\n")
       stopifnot(packageVersion(names[i]) == package_version(versions[i]))
-      stopifnot(startsWith(find.package(names[i]), "/opt/r-library/"))
+      stopifnot(startsWith(actual, "/opt/r-library/"))
     }}
     library(survey)
     base <- rownames(installed.packages(priority="base"))
-    dependency_db <- installed.packages()
+    dependency_db <- installed.packages(lib.loc=c("/opt/r-library", .Library))
     required <- unique(unlist(tools::package_dependencies(
       "survey", db=dependency_db, which=c("Depends","Imports","LinkingTo"),
       recursive=TRUE)))
     extra <- setdiff(c(loadedNamespaces(),required), c("R",base,names))
     if (length(extra)) stop("Unlocked R dependencies: ",paste(extra,collapse=", "))
+    for (name in intersect(loadedNamespaces(),names)) {{
+      stopifnot(startsWith(getNamespaceInfo(asNamespace(name),"path"),"/opt/r-library/"))
+    }}
     print(sessionInfo())
     cat("R_LOCK_VERIFIED", length(names), "\\n")
     """
@@ -64,4 +74,14 @@ def install(lock):
 
 
 if __name__ == "__main__":
-    install(json.loads(Path(sys.argv[1]).read_text()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("lock", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--install-only", action="store_true")
+    mode.add_argument("--verify-only", action="store_true")
+    args = parser.parse_args()
+    lock = json.loads(args.lock.read_text())
+    if not args.verify_only:
+        install(lock)
+    if not args.install_only:
+        verify(lock)

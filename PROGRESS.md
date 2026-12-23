@@ -181,3 +181,5 @@
 ## 2026-12-23 — Phase 11 dependency correction
 
 - CI #39 container build failed at survey installation: minqa, numDeriv and RcppArmadillo were absent from the initial lock (the session namespace list did not capture all installation dependencies). Local WSL Docker build also failed at the same Dockerfile step. The non-container CI #39 real pipeline succeeded and installed minqa 1.2.8, numDeriv 2016.8-1.1 and RcppArmadillo 15.8.1-1. Added these exact versions; resolution run 51346796646 SUCCESS, all seven existing archive hashes verified unchanged. New lock blob 77dd145a451ec4dea8ca6c9be13c65eb88d0052d. Added explicit recursive dependency closure check. No scientific evidence changed. Phase 11 remains IMPLEMENTED pending full container CI and resume.
+
+- CI #41 installed all ten R packages, then failed the library-location assertion. The container now prioritizes the locked library through R_LIBS/R_LIBS_USER/R_LIBS_SITE; install and verification are split into separate Docker layers and the verifier prints resolved paths and checks loaded namespaces. No archive or scientific result changed. Container acceptance remains pending.
