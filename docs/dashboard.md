@@ -29,3 +29,7 @@ uv run --locked pytest tests/test_dashboard.py -q
 ```
 
 The Streamlit AppTest suite exercises all pages, filters, empty selections, non-estimable residual inference, tampered evidence and chart encoding. CI also starts the actual headless Streamlit server and checks its local health endpoint. AppTest checks rendered widget state, not pixel-level visual rendering. Use the local browser for visual review. The dashboard is not a clinical decision tool.
+
+## Verified execution
+
+[CI run 35](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51319710646) passed all five jobs. The full suite passed 149 tests on Python 3.12 and 3.13, the dedicated dashboard suite passed 14 tests, the real Streamlit process responded HTTP 200, and all prior analytical stages succeeded. See [verification record](evidence/phase10/verification.json). All 38 prior evidence files are unchanged. The application is intended for local use; no public deployment or browser visual review has been performed.

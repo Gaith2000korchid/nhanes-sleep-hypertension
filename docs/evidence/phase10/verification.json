@@ -1,0 +1,57 @@
+{
+  "record_type": "manual verification record based on GitHub Actions job results and logs",
+  "implementation_commit": "bf57e08409f0917a6815c126c16fb63c90b04f6c",
+  "ci_run_id": 51319710646,
+  "ci_run_number": 35,
+  "ci_status": "success",
+  "jobs": {
+    "checks_python_3_12": {
+      "id": 158539522811,
+      "tests_passed": 149,
+      "seconds": 5.34
+    },
+    "checks_python_3_13": {
+      "id": 158539523397,
+      "tests_passed": 149,
+      "seconds": 7.59
+    },
+    "reporting": {
+      "id": 158539884386,
+      "status": "success"
+    },
+    "dashboard": {
+      "id": 158539884539,
+      "tests_passed": 14,
+      "seconds": 4.37,
+      "health_endpoint_http_status": 200,
+      "root_http_status": 200,
+      "verified_aggregate_inputs": 22,
+      "server_log_artifact_id": 17657001466
+    },
+    "real_ingestion": {
+      "id": 158539884577,
+      "status": "success"
+    }
+  },
+  "versions": {
+    "streamlit": "1.51.0",
+    "altair": "5.5.0"
+  },
+  "lock_git_blob": "ef8650e924f9c9a376d5e1973e0c70303dcf93dd",
+  "lock_resolution_run_id": 51319033452,
+  "locked_packages_before": 14,
+  "locked_packages_after": 44,
+  "changed_existing_dependency": {
+    "packaging": {
+      "before": "26.4",
+      "after": "25.0"
+    }
+  },
+  "previous_evidence_blobs_preserved": 38,
+  "previous_evidence_blobs_changed": 0,
+  "tracked_participant_data_files": 0,
+  "app_views": 7,
+  "visual_browser_review": false,
+  "public_hosting": false,
+  "status": "pass"
+}

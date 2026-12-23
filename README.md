@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: integrated scientific reporting validated (Phase 9); dashboard and packaging pending.**
+**Status: aggregate research dashboard validated (Phase 10); workflow packaging pending.**
 
 ## Research question
 
@@ -126,3 +126,5 @@ uv run --locked --no-dev --group dashboard streamlit run app.py
 ```
 
 Seven views cover cohort, prevalence, Table 1, regression, spline, sensitivity, predictive margins and provenance. Filters select existing estimates, not refits. See [dashboard documentation](docs/dashboard.md). No participant records or R installation needed.
+
+Verified Phase 10 ([CI run 35](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51319710646)): 149 Python tests on both interpreters, including 14 application tests; actual Streamlit server returned HTTP 200 on its health and root endpoints. All 22 aggregate inputs and the report match the published manifest. All 38 previous evidence blobs remain unchanged. See [verification record](docs/evidence/phase10/verification.json). The app is run locally; no public hosting or pixel-level browser review has been performed.
