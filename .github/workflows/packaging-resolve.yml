@@ -1,0 +1,31 @@
+name: Resolve missing R package sources
+on:
+  push:
+    paths:
+      - '.github/workflows/packaging-resolve.yml'
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve full installation dependency list
+        run: |
+          cp packaging/r-lock.json /tmp/old-r-lock.json
+          python packaging/resolve_r.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          old = {x["package"]: x for x in json.loads(Path("/tmp/old-r-lock.json").read_text())["packages"]}
+          new = json.loads(Path("packaging/r-lock.json").read_text())["packages"]
+          assert len(new) == 10
+          for p in new:
+              if p["package"] in old:
+                  assert p["sha256"] == old[p["package"]]["sha256"]
+          PY
+          echo "PKG_BLOB r-lock.json $(git hash-object packaging/r-lock.json)"
+          sed 's/^/PKG_r-lock.json: /' packaging/r-lock.json

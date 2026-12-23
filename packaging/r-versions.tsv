@@ -5,4 +5,7 @@ survival	3.8-3
 DBI	1.4.0
 mitools	2.7
 Rcpp	1.1.2
+minqa	1.2.8
+numDeriv	2016.8-1.1
+RcppArmadillo	15.8.1-1
 survey	4.5
