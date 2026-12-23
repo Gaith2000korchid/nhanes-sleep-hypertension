@@ -1,0 +1,8 @@
+package	version
+lattice	0.22-7
+Matrix	1.7-4
+survival	3.8-3
+DBI	1.4.0
+mitools	2.7
+Rcpp	1.1.2
+survey	4.5
