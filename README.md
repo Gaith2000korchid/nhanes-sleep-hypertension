@@ -115,3 +115,14 @@ Verified Phase 8 ([CI run 30](https://github.com/Gaith2000korchid/nhanes-sleep-h
 `uv run --locked python -m nhanes_sleep.reporting` generates a standalone English HTML report from the audited aggregate snapshot. See [reporting methods](docs/reporting.md). Use `--live` after executing the analytical pipeline.
 
 Verified Phase 9 ([CI run 32](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51313851487)): [standalone scientific HTML report](docs/evidence/phase9/report.html) and [input/output fingerprint manifest](docs/evidence/phase9/report_manifest.json). Download the HTML and open it locally; GitHub's source viewer does not render arbitrary HTML. Both snapshot and live modes reproduced byte-identical reports in their respective runner. 135 Python tests passed on each interpreter. No prior statistical results changed.
+
+## Research dashboard (Phase 10)
+
+Explore only verified aggregate estimates locally:
+
+```bash
+uv sync --locked --no-dev --group dashboard
+uv run --locked --no-dev --group dashboard streamlit run app.py
+```
+
+Seven views cover cohort, prevalence, Table 1, regression, spline, sensitivity, predictive margins and provenance. Filters select existing estimates, not refits. See [dashboard documentation](docs/dashboard.md). No participant records or R installation needed.

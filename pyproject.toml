@@ -13,7 +13,8 @@ dependencies = ["PyYAML==6.0.3", "pandas==2.2.3"]
 nhanes-sleep = "nhanes_sleep.cli:main"
 
 [dependency-groups]
-dev = ["pytest==9.0.2", "ruff==0.11.13"]
+dev = ["pytest==9.0.2", "ruff==0.11.13", {include-group = "dashboard"}]
+dashboard = ["streamlit==1.51.0", "altair==5.5.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
