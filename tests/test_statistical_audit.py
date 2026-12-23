@@ -9,6 +9,7 @@ from nhanes_sleep.statistical_audit import (
     compare_replay,
     critical,
     f_p,
+    glm_iteration,
     ibeta,
     inference,
     natural,
@@ -81,3 +82,13 @@ def test_replay_roundoff_and_changed_values(tmp_path):
     pd.DataFrame({"model":["M2"],"n":[10],"value":[.124]}).to_csv(new/names[0],index=False)
     with pytest.raises(AssertionError):
         compare_replay(old,new)
+
+
+def test_glm_iteration_known_answer():
+    x = np.ones((4,1))
+    y = np.array([0.,0.,1.,1.])
+    w = np.array([1.,1.,2.,2.])
+    b,previous,iterations = glm_iteration(x,y,w)
+    assert b[0] == pytest.approx(np.log(2),abs=1e-8)
+    assert np.all((previous>0)&(previous<1))
+    assert 1<iterations<10

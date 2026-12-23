@@ -82,7 +82,31 @@ def inference(b, se, df):
     return np.column_stack((b,se,np.exp(b),np.exp(b-q*se),np.exp(b+q*se),p))
 
 
-def sandwich(x, y, w, b, full_keys, mask):
+def glm_iteration(x, y, w, epsilon=1e-10):
+    """Reconstruct R binomial initialization and deviance stopping convention."""
+    w = w/w.mean()
+    mu = (w*y+.5)/(w+1)
+
+    def dev(p):
+        return -2*float(np.sum(w*(y*np.log(p)+(1-y)*np.log1p(-p))))
+
+    old = dev(mu)
+    for i in range(1,101):
+        previous = mu.copy()
+        eta = np.log(mu/(1-mu))
+        curvature = mu*(1-mu)
+        root = np.sqrt(w*curvature)
+        z = eta+(y-mu)/curvature
+        b = np.linalg.lstsq(x*root[:,None],z*root,rcond=None)[0]
+        mu = 1/(1+np.exp(-(x@b)))
+        new = dev(mu)
+        if abs(new-old)/(.1+abs(new)) < epsilon:
+            return b,previous,i
+        old = new
+    raise ArithmeticError("GLM deviance did not converge")
+
+
+def sandwich(x, y, w, b, full_keys, mask, previous_mu=None):
     """Full design PSU sums of estimating scores; no residual-df scaling.
 
     All out-of-domain observations contribute zero. Weights can be rescaled
@@ -90,9 +114,11 @@ def sandwich(x, y, w, b, full_keys, mask):
     """
     w = w/w.mean()
     mu = 1/(1+np.exp(-(x@b)))
-    H = x.T@((w*mu*(1-mu))[:,None]*x)
+    curvature = mu*(1-mu)
+    working = curvature if previous_mu is None else previous_mu*(1-previous_mu)
+    H = x.T@((w*working)[:,None]*x)
     scores = np.zeros((len(full_keys),x.shape[1]))
-    scores[mask] = (w*(y-mu))[:,None]*x
+    scores[mask] = (w*(y-mu)*working/curvature)[:,None]*x
     meat = np.zeros_like(H)
     for stratum in np.unique(full_keys[:,0]):
         take = full_keys[:,0]==stratum
@@ -201,8 +227,13 @@ def audit(raw, reference, generated, out):
         x = X.to_numpy()
         y = sample.hypertension_130_80.to_numpy()
         w = sample.WTMEC2YR.to_numpy()
-        b = irls(x,y,w)
-        V = sandwich(x,y,w,b,keys,mask)
+        b_exact = irls(x,y,w)
+        V_exact = sandwich(x,y,w,b_exact,keys,mask)
+        b,previous,iterations = glm_iteration(x,y,w)
+        compare(model+' independent point estimate',b,b_exact)
+        if iterations != diag.loc[model,'iterations']:
+            raise ValueError('GLM iteration count mismatch')
+        V = sandwich(x,y,w,b,keys,mask,previous_mu=previous)
         if model=="M4":
             # Native coefficient mapping: X_native=X_independent @ A.
             A = np.eye(len(terms))
@@ -211,6 +242,7 @@ def audit(raw, reference, generated, out):
             inv = np.linalg.inv(A)
             b = inv@b
             V = inv@V@inv.T
+            V_exact = inv@V_exact@inv.T
         else:
             ix = [i for i,t in enumerate(terms) if t.startswith("sleep_weekday_category")]
         rc = cov.loc[cov.model.eq(model)]
@@ -244,6 +276,7 @@ def audit(raw, reference, generated, out):
         elif not pd.isna(jj.residual_p):
             raise ValueError("Invalid residual Wald")
         item = {"model":model,"n":n,"parameters":len(b),"covariance_cells":V.size,
+                "max_abs_exact_limit_covariance_difference":float(np.max(abs(V_exact-R))),
                 "max_abs_covariance_error":cov_error,"max_abs_inference_error":inf_error,
                 "max_abs_wald_error":wald_error,"residual_df":rd,
                 "covariance_rank":int(np.linalg.matrix_rank(V,tol=1e-9))}
@@ -266,6 +299,7 @@ def audit(raw, reference, generated, out):
     _atomic_write(out/"audit.json",_json_bytes(result))
     lines = ["# Phase 7 — independent statistical audit","",
              "Independent NumPy IRLS, full-design Taylor score sandwich,",
+             "R GLM stopping/working-weight convention reconstructed independently.",
              "incomplete-beta t/F probabilities and natural truncated-power spline basis.",
              "", "| Model | Parameters | Covariance cells | Max covariance error | "
              "Max inference error | Max Wald error |",
