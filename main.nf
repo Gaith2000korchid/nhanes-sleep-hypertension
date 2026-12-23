@@ -7,7 +7,7 @@ process ACQUIRE {
     path src
     path configs
     path evidence
-    path seed
+    path 'seed'
     val acquisition_mode
 
     output:
