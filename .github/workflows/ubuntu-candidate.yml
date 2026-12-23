@@ -1,4 +1,4 @@
-name: Evaluate Ubuntu security update candidate
+name: Evaluate updated and pruned Ubuntu runtime
 on:
   push:
     paths:
@@ -34,6 +34,7 @@ jobs:
           PY
           docker build --platform linux/amd64 -f /tmp/Dockerfile.candidate -t "nhanes-candidate:$GITHUB_SHA" .
           docker run --rm "nhanes-candidate:$GITHUB_SHA" python /opt/packaging/install_r.py /opt/packaging/r-lock.json --verify-only
+          docker run --rm "nhanes-candidate:$GITHUB_SHA" python -c "import pandas, numpy; print(pandas.__version__,numpy.__version__)"
       - name: Record actual package inventory
         run: |
           mkdir -p results/platform
@@ -70,6 +71,8 @@ jobs:
           test -s results/candidate/publication/workflow_verification.json
           cat results/candidate/publication/workflow_verification.json
           echo "CANDIDATE_SCIENCE_PASS"
+          echo "CANDIDATE_ONLINE_BLOB $(git hash-object results/candidate/publication/workflow_verification.json)"
+          sed 's/^/CANDIDATE_ONLINE: /' results/candidate/publication/workflow_verification.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

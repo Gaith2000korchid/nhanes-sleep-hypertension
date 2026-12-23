@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-23",
+  "candidate_run": 51378183689,
+  "artifact_id": 17682482587,
+  "snapshot": "20261223T000000Z",
+  "inventory_sha256": "192535c00d91a67464ef46056dae98e5930b06b5ad8068f4af3a1b9297b4dbd6",
+  "before": {
+    "records": 10000,
+    "distinct_advisories": 9289,
+    "affected_packages": 133,
+    "header_records": 8909,
+    "fix_available": 7105,
+    "severity": {
+      "critical": 132,
+      "high": 2093,
+      "medium": 3802,
+      "low": 3973
+    }
+  },
+  "after": {
+    "records": 2895,
+    "header_records": 2610,
+    "fix_available": 0,
+    "severity": {
+      "critical": 43,
+      "high": 595,
+      "medium": 1131,
+      "low": 1126
+    },
+    "other_severity": {
+      "medium": 273,
+      "low": 12
+    }
+  },
+  "cran_queried_versions": 22,
+  "cran_findings": 0,
+  "scientific_status": "pass",
+  "scientific_comparisons": 14,
+  "max_abs_numeric_difference": 1.000444171950221e-11,
+  "cohort_sha256": "e4c8b6cb1ce62fef44b578f506eadb4cda8031069730c7b1794d4bb538d314d4",
+  "provenance": "Downloaded and inspected CI artifact; summary, not full vulnerability database",
+  "status": "candidate_verified_not_yet_promoted"
+}

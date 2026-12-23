@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium 143.0.7499.4",
+  "external_requests_blocked": 0,
+  "file_upload_controls": 0,
+  "page_errors": 0,
+  "scope": "automated desktop browser checks; no manual visual review",
+  "screenshots": 7,
+  "status": "pass",
+  "views": [
+    "Overview",
+    "Descriptive statistics",
+    "Regression",
+    "Continuous sleep",
+    "Sensitivity analyses",
+    "Adjusted prevalence",
+    "Provenance and methods"
+  ]
+}
