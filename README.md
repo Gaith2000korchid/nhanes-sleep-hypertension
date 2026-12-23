@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: sensitivity analyses and predictive margins validated (Phase 8); integrated reporting and packaging pending.**
+**Status: integrated scientific reporting validated (Phase 9); dashboard and packaging pending.**
 
 ## Research question
 
@@ -113,3 +113,5 @@ Verified Phase 8 ([CI run 30](https://github.com/Gaith2000korchid/nhanes-sleep-h
 ## Scientific report (Phase 9)
 
 `uv run --locked python -m nhanes_sleep.reporting` generates a standalone English HTML report from the audited aggregate snapshot. See [reporting methods](docs/reporting.md). Use `--live` after executing the analytical pipeline.
+
+Verified Phase 9 ([CI run 32](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51313851487)): [standalone scientific HTML report](docs/evidence/phase9/report.html) and [input/output fingerprint manifest](docs/evidence/phase9/report_manifest.json). Download the HTML and open it locally; GitHub's source viewer does not render arbitrary HTML. Both snapshot and live modes reproduced byte-identical reports in their respective runner. 135 Python tests passed on each interpreter. No prior statistical results changed.

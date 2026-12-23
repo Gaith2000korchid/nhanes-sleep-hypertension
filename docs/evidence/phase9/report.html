@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep duration and hypertension | NHANES 2017–2018</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#172b42;
+font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;background:white;padding:clamp(20px,5vw,60px)}
+header{border-top:7px solid #17677a;padding-top:24px;margin-bottom:28px}
+.kicker{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#17677a}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;margin:.5em 0}
+h2{font-size:1.6rem;border-bottom:1px solid #dce5eb;padding-bottom:8px;margin-top:45px}
+h3{font-size:1.15rem;margin-top:26px}a{color:#075b79;text-underline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 0;border-block:1px solid #dce5eb}
+.lede{background:#edf5f6;padding:14px 18px;border-left:3px solid #17677a}
+.small,figcaption{color:#526376;font-size:.85rem}
+.table-wrap{overflow-x:auto;margin:18px 0 24px}table{border-collapse:collapse;width:100%;
+font-size:.85rem;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;
+border-bottom:1px solid #dce5eb;text-align:left;vertical-align:top}thead{background:#e8eff3}
+tbody tr:nth-child(even){background:#f8fafb}caption{text-align:left;font-weight:650;
+font-size:1rem;margin-bottom:8px}figure{margin:24px 0}figure img{max-width:100%;
+height:auto;display:block;margin:auto;border:1px solid #dce5eb}td,code{overflow-wrap:anywhere}
+pre{white-space:pre-wrap}footer{border-top:1px solid #dce5eb;margin-top:40px;padding-top:12px}
+@media print{body{background:white}main{max-width:none;padding:0}nav{display:none}
+h2,h3{break-after:avoid}figure,tr{break-inside:avoid}thead{display:table-header-group}
+.table-wrap{overflow:visible}a{color:inherit}}
+</style></head><body><main>
+<header><div class="kicker">Scientific report · NHANES 2017–2018</div>
+<h1>Sleep duration and hypertension in US adults</h1>
+<p>Cross-sectional analysis of a complex national health survey</p>
+<p class="small">Frozen CI-verified aggregate evidence · Protocol v0.2 · Reporting phase 9</p></header>
+<nav aria-label="Report contents"><a href="#abstract">Abstract</a><a href="#background">Background</a><a href="#methods">Methods</a><a href="#cohort">Cohort and data quality</a><a href="#descriptive">Descriptive results</a><a href="#regression">Regression</a><a href="#sensitivity">Sensitivity analyses</a><a href="#margins">Adjusted prevalence</a><a href="#validation">Numerical validation</a><a href="#discussion">Discussion and limitations</a><a href="#references">References</a><a href="#provenance">Reproducibility and provenance</a></nav>
+<section id="abstract"><h2>Abstract</h2>
+
+<p><strong>Objective.</strong> Assess the association between usual weekday sleep duration
+and prevalent hypertension in adults aged 20 or older.</p>
+<p><strong>Methods.</strong> Survey-weighted descriptive statistics and quasibinomial
+regression with Taylor linearization were applied to 4,315 complete cases.</p>
+<p><strong>Results.</strong> Weighted hypertension prevalence was 48.94 (46.12–51.77)%.
+The primary adjusted ORs were 0.997 (0.831–1.195) for short sleep (p=0.9706)
+and 1.153 (0.804–1.654) for long sleep (p=0.4128), versus 7–9 hours.
+The nonlinear Wald test yielded p=0.4411.</p>
+<p class="lede"><strong>Conclusion.</strong> No statistically significant weekday sleep
+association was detected in the primary model. This does not establish equivalence or
+absence of an effect. Secondary weekend results require cautious interpretation.</p>
+</section>
+<section id="background"><h2>Background</h2>
+
+<p>Sleep duration has been associated with hypertension in observational surveys.
+A large US survey analysis [1] and earlier NHANES analyses [2,3] motivate the study
+of short and long sleep. Comparisons are complicated by different sleep measures,
+blood pressure thresholds, age restrictions and covariate adjustment.</p>
+<p>The aim is a transparent and reproducible analysis of a single complete
+NHANES cycle, not a novel causal or clinical prediction claim.</p>
+</section>
+<section id="methods"><h2>Methods</h2>
+
+<h3>Population and clinical definitions</h3>
+<p>Six public-use files were joined one-to-one by SEQN, retaining the demographic spine.
+The primary domain includes examined adults aged at least 20 with positive MEC weights,
+valid sleep, valid paired blood pressure, known medication status and M2 covariates.
+Weekday sleep (SLD012) was grouped into short (&lt;7 h), reference (7–9 h inclusive)
+and long (&gt;9 h); censored endpoints were excluded only for continuous analyses.
+Hypertension was mean SBP ≥130 or mean DBP ≥80 mmHg or current antihypertensive medication.
+At least one valid positive paired reading was required; up to four attempts were used.
+Medication skip paths were interpreted only when upstream answers established a negative path.
+Unknown responses remained missing. Race/Hispanic origin categories are social descriptors,
+not genetic proxies.</p>
+<h3>Survey inference</h3>
+<p>WTMEC2YR, SDMVSTRA and nested SDMVPSU specify the design (15 strata, 30 PSUs).
+The full eligible design precedes restriction to analytical domains.
+Taylor variance [5], Student intervals with 15 design degrees of freedom, and logit-delta
+intervals for proportions are used. Residual-df alternatives are reported where positive.
+Sparse estimates are flagged; screening is not full NCHS reliability certification.
+M0 is unadjusted; M1 adjusts age and sex; M2 additionally adjusts education,
+income-to-poverty ratio and race/Hispanic origin. M3 adds BMI and smoking.
+M0–M2 share the primary domain; M2_extended and M3 share the extended domain.
+M4 uses a natural cubic spline (3 df; internal knots 7 and 8 h; reference 8 h).
+All secondary analyses are exploratory without multiplicity adjustment.</p>
+<p>Predictive margins [6] standardize predicted prevalence over the weighted M2
+complete-case covariate distribution, including joint Taylor variance of model coefficients
+and the covariate distribution. Odds ratios refer to prevalence odds, not risks.</p>
+</section>
+<section id="cohort"><h2>Cohort and data quality</h2>
+<div class="table-wrap"><table>
+<caption>Cohort flow (unweighted)</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Excluded</th><th scope="col">Remaining</th></tr></thead><tbody>
+<tr><td>demographic spine</td><td>0</td><td>9254</td></tr>
+<tr><td>not design eligible</td><td>550</td><td>8704</td></tr>
+<tr><td>age below 20 or unknown</td><td>3439</td><td>5265</td></tr>
+<tr><td>no valid positive bp pair</td><td>279</td><td>4986</td></tr>
+<tr><td>unknown medication</td><td>13</td><td>4973</td></tr>
+<tr><td>missing weekday sleep</td><td>41</td><td>4932</td></tr>
+<tr><td>missing m2 covariates</td><td>617</td><td>4315</td></tr>
+</tbody></table></div><div class="table-wrap"><table>
+<caption>Official source files</caption>
+<thead><tr><th scope="col">Dataset</th><th scope="col">Rows</th><th scope="col">Columns</th><th scope="col">SHA-256</th></tr></thead><tbody>
+<tr><td>DEMO_J</td><td>9254</td><td>46</td><td>c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec</td></tr>
+<tr><td>SLQ_J</td><td>6161</td><td>11</td><td>5486e1c51d56a959c94106d131a11b2e58bdec8ff30917ad7748917c6fa09f3a</td></tr>
+<tr><td>BPX_J</td><td>8704</td><td>21</td><td>f98f1d9a4c18173e715c749b4294f6f1525140d5ad5751316bb17cc038fb3423</td></tr>
+<tr><td>BPQ_J</td><td>6161</td><td>11</td><td>63cfe1c331a1e7d3534328ac86312a21ffee3e01aa189bc1f74d06855239e5aa</td></tr>
+<tr><td>BMX_J</td><td>8704</td><td>21</td><td>8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a</td></tr>
+<tr><td>SMQ_J</td><td>6724</td><td>37</td><td>73c3708e540cbf520a566508aa629c3e4ba53cad77dae9388ca36384646455f4</td></tr>
+</tbody></table></div><p>No demographic records were lost at merge. Individual records are not published.</p>
+</section>
+<section id="descriptive"><h2>Descriptive results</h2>
+<div class="table-wrap"><table>
+<caption>Table 1. Weighted participant characteristics</caption>
+<thead><tr><th scope="col">Characteristic</th><th scope="col">Overall</th><th scope="col">Short</th><th scope="col">7–9 h</th><th scope="col">Long</th></tr></thead><tbody>
+<tr><td>age</td><td>48.24 (46.78–49.70); n=4,315; missing=0</td><td>47.64 (46.10–49.18); n=1,101; missing=0</td><td>47.96 (46.29–49.63); n=2,743; missing=0</td><td>51.68 (48.26–55.10); n=471; missing=0</td></tr>
+<tr><td>income ratio</td><td>3.08 (2.95–3.21); n=4,315; missing=0</td><td>3.04 (2.86–3.21); n=1,101; missing=0</td><td>3.17 (3.02–3.32); n=2,743; missing=0</td><td>2.57 (2.20–2.94); n=471; missing=0</td></tr>
+<tr><td>bmi</td><td>29.84 (29.30–30.38); n=4,262; missing=53</td><td>30.52 (29.80–31.24); n=1,093; missing=8</td><td>29.68 (29.14–30.22); n=2,705; missing=38</td><td>29.23 (28.16–30.30); n=464; missing=7</td></tr>
+<tr><td>mean sbp</td><td>123.63 (122.67–124.59); n=4,315; missing=0</td><td>123.87 (122.43–125.30); n=1,101; missing=0</td><td>123.29 (122.08–124.49); n=2,743; missing=0</td><td>125.39 (123.09–127.69); n=471; missing=0</td></tr>
+<tr><td>mean dbp</td><td>72.73 (71.57–73.90); n=4,315; missing=0</td><td>73.99 (72.36–75.62); n=1,101; missing=0</td><td>72.56 (71.40–73.72); n=2,743; missing=0</td><td>70.76 (69.13–72.38); n=471; missing=0</td></tr>
+<tr><td>sex: male</td><td>48.66 (46.72–50.61) %; n=4,315; missing=0</td><td>57.28 (52.69–61.76) %; n=1,101; missing=0</td><td>46.32 (43.55–49.12) %; n=2,743; missing=0</td><td>42.85 (35.65–50.36) %; n=471; missing=0</td></tr>
+<tr><td>sex: female</td><td>51.34 (49.39–53.28) %; n=4,315; missing=0</td><td>42.72 (38.24–47.31) %; n=1,101; missing=0</td><td>53.68 (50.88–56.45) %; n=2,743; missing=0</td><td>57.15 (49.64–64.35) %; n=471; missing=0</td></tr>
+<tr><td>race: mexican american</td><td>8.38 (5.61–12.33) %; n=4,315; missing=0</td><td>7.33 (4.73–11.22) %; n=1,101; missing=0</td><td>8.73 (6.02–12.50) %; n=2,743; missing=0</td><td>8.57 (4.16–16.86) %; n=471; missing=0</td></tr>
+<tr><td>race: other hispanic</td><td>6.04 (4.76–7.63) %; n=4,315; missing=0</td><td>6.92 (4.76–9.96) %; n=1,101; missing=0</td><td>5.78 (4.45–7.48) %; n=2,743; missing=0</td><td>5.59 (3.56–8.68) %; n=471; missing=0</td></tr>
+<tr><td>race: non hispanic white</td><td>64.36 (58.36–69.94) %; n=4,315; missing=0</td><td>61.76 (55.30–67.82) %; n=1,101; missing=0</td><td>65.52 (59.04–71.47) %; n=2,743; missing=0</td><td>63.00 (53.00–71.99) %; n=471; missing=0</td></tr>
+<tr><td>race: non hispanic black</td><td>10.82 (7.82–14.78) %; n=4,315; missing=0</td><td>14.96 (10.90–20.19) %; n=1,101; missing=0</td><td>8.86 (6.15–12.60) %; n=2,743; missing=0</td><td>13.80 (9.32–19.96) %; n=471; missing=0</td></tr>
+<tr><td>race: non hispanic asian</td><td>5.48 (3.76–7.93) %; n=4,315; missing=0</td><td>4.36 (2.95–6.41) %; n=1,101; missing=0</td><td>6.05 (4.05–8.95) %; n=2,743; missing=0</td><td>4.37 (2.95–6.44) %; n=471; missing=0</td></tr>
+<tr><td>race: other multiracial</td><td>4.93 (3.68–6.56) %; n=4,315; missing=0</td><td>4.67 (3.34–6.50) %; n=1,101; missing=0</td><td>5.06 (3.56–7.13) %; n=2,743; missing=0</td><td>4.67 (2.99–7.22) %; n=471; missing=0</td></tr>
+<tr><td>education: high school or below</td><td>37.58 (33.59–41.75) %; n=4,315; missing=0</td><td>41.81 (36.33–47.49) %; n=1,101; missing=0</td><td>34.35 (29.88–39.13) %; n=2,743; missing=0</td><td>49.03 (41.21–56.91) %; n=471; missing=0</td></tr>
+<tr><td>education: some college</td><td>31.21 (28.37–34.20) %; n=4,315; missing=0</td><td>34.70 (30.50–39.14) %; n=1,101; missing=0</td><td>30.19 (26.90–33.68) %; n=2,743; missing=0</td><td>29.43 (24.16–35.32) %; n=471; missing=0</td></tr>
+<tr><td>education: college graduate</td><td>31.20 (25.77–37.22) %; n=4,315; missing=0</td><td>23.50 (18.80–28.95) %; n=1,101; missing=0</td><td>35.46 (29.24–42.21) %; n=2,743; missing=0</td><td>21.54 (12.87–33.79) %; n=471; missing=0</td></tr>
+<tr><td>smoking: never</td><td>57.24 (53.24–61.14) %; n=4,315; missing=0</td><td>51.53 (46.21–56.82) %; n=1,101; missing=0</td><td>60.30 (56.15–64.30) %; n=2,743; missing=0</td><td>50.73 (41.85–59.57) %; n=471; missing=0</td></tr>
+<tr><td>smoking: former</td><td>25.61 (22.96–28.45) %; n=4,315; missing=0</td><td>26.03 (22.09–30.39) %; n=1,101; missing=0</td><td>24.91 (21.97–28.11) %; n=2,743; missing=0</td><td>29.34 (21.93–38.03) %; n=471; missing=0</td></tr>
+<tr><td>smoking: current</td><td>17.15 (14.73–19.87) %; n=4,315; missing=0</td><td>22.44 (18.67–26.73) %; n=1,101; missing=0</td><td>14.79 (12.24–17.77) %; n=2,743; missing=0</td><td>19.93 (15.17–25.74) %; n=471; missing=0</td></tr>
+<tr><td>antihypertensive</td><td>23.73 (21.36–26.28) %; n=4,315; missing=0</td><td>25.72 (20.88–31.24) %; n=1,101; missing=0</td><td>21.56 (19.02–24.32) %; n=2,743; missing=0</td><td>33.64 (24.66–43.97) %; n=471; missing=0</td></tr>
+</tbody></table></div><div class="table-wrap"><table>
+<caption>Weighted hypertension prevalence</caption>
+<thead><tr><th scope="col">Domain</th><th scope="col">N</th><th scope="col">Cases</th><th scope="col">% (95% CI)</th></tr></thead><tbody>
+<tr><td>overall</td><td>4315</td><td>2421.0</td><td>48.94 (46.12–51.77)</td></tr>
+<tr><td>short</td><td>1101</td><td>643.0</td><td>50.40 (46.19–54.61)</td></tr>
+<tr><td>reference</td><td>2743</td><td>1504.0</td><td>47.36 (44.46–50.28)</td></tr>
+<tr><td>long</td><td>471</td><td>274.0</td><td>56.10 (47.17–64.65)</td></tr>
+<tr><td>adults20 available</td><td>4973</td><td>2808.0</td><td>49.20 (46.37–52.03)</td></tr>
+<tr><td>extended</td><td>4262</td><td>2377.0</td><td>48.64 (45.79–51.50)</td></tr>
+</tbody></table></div><figure><img alt="Prevalence by weekday sleep with 95% confidence intervals" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iMzE5IiB2aWV3Qm94PSIwIDAgNzYwIDMxOSI+CjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IndoaXRlIi8+CjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZmlsbD0iIzE3MmI0MiI+Cjx0ZXh0IHg9IjI0IiB5PSIzMyIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9ImJvbGQiPkh5cGVydGVuc2lvbiBwcmV2YWxlbmNlIGJ5IHdlZWtkYXkgc2xlZXA8L3RleHQ+Cjx0ZXh0IHg9IjI0IiB5PSI1OCIgZm9udC1zaXplPSIxMyI+TkhBTkVTIDIwMTfigJMyMDE4IHwgTUVDLXdlaWdodGVkIHwgOTUlIENJPC90ZXh0Pgo8cGF0aCBkPSJNMjI1LjAgNzkgVjI1NCIgc3Ryb2tlPSIjZGJlNGViIi8+Cjx0ZXh0IHg9IjIyNS4wIiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjAlPC90ZXh0Pgo8cGF0aCBkPSJNMzIxLjAgNzkgVjI1NCIgc3Ryb2tlPSIjZGJlNGViIi8+Cjx0ZXh0IHg9IjMyMS4wIiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjIwJTwvdGV4dD4KPHBhdGggZD0iTTQxNy4wIDc5IFYyNTQiIHN0cm9rZT0iI2RiZTRlYiIvPgo8dGV4dCB4PSI0MTcuMCIgeT0iMjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj40MCU8L3RleHQ+CjxwYXRoIGQ9Ik01MTMuMCA3OSBWMjU0IiBzdHJva2U9IiNkYmU0ZWIiLz4KPHRleHQgeD0iNTEzLjAiIHk9IjI3NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+NjAlPC90ZXh0Pgo8cGF0aCBkPSJNNjA5LjAgNzkgVjI1NCIgc3Ryb2tlPSIjZGJlNGViIi8+Cjx0ZXh0IHg9IjYwOS4wIiB5PSIyNzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjgwJTwvdGV4dD4KPHBhdGggZD0iTTcwNS4wIDc5IFYyNTQiIHN0cm9rZT0iI2RiZTRlYiIvPgo8dGV4dCB4PSI3MDUuMCIgeT0iMjc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj4xMDAlPC90ZXh0Pgo8dGV4dCB4PSIyNCIgeT0iMTA5IiBmb250LXNpemU9IjE0Ij5zaG9ydCAobj0xMTAxKTwvdGV4dD4KPHBhdGggZD0iTTQ0Ni43MCAxMDUgSDQ4Ny4xMiBNNDQ2LjcwIDEwMCB2MTAgTTQ4Ny4xMiAxMDAgdjEwIiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI0NjYuOTIiIGN5PSIxMDUiIHI9IjUiIGZpbGw9IiMyODZiODIiLz4KPHRleHQgeD0iNDY2LjkyIiB5PSI5NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+NTAuNCU8L3RleHQ+Cjx0ZXh0IHg9IjI0IiB5PSIxNjciIGZvbnQtc2l6ZT0iMTQiPnJlZmVyZW5jZSAobj0yNzQzKTwvdGV4dD4KPHBhdGggZD0iTTQzOC4zOCAxNjMgSDQ2Ni4zNiBNNDM4LjM4IDE1OCB2MTAgTTQ2Ni4zNiAxNTggdjEwIiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI0NTIuMzMiIGN5PSIxNjMiIHI9IjUiIGZpbGw9IiMyODZiODIiLz4KPHRleHQgeD0iNDUyLjMzIiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjQ3LjQlPC90ZXh0Pgo8dGV4dCB4PSIyNCIgeT0iMjI1IiBmb250LXNpemU9IjE0Ij5sb25nIChuPTQ3MSk8L3RleHQ+CjxwYXRoIGQ9Ik00NTEuNDIgMjIxIEg1MzUuMzAgTTQ1MS40MiAyMTYgdjEwIE01MzUuMzAgMjE2IHYxMCIgc3Ryb2tlPSIjMjg2YjgyIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNDk0LjI3IiBjeT0iMjIxIiByPSI1IiBmaWxsPSIjMjg2YjgyIi8+Cjx0ZXh0IHg9IjQ5NC4yNyIgeT0iMjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj41Ni4xJTwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjMwNiIgZm9udC1zaXplPSIxMiI+VW5hZGp1c3RlZCBkZXNjcmlwdGl2ZSBlc3RpbWF0ZXM7IG5vdCBjYXVzYWwgZWZmZWN0cy48L3RleHQ+CjwvZz4KPC9zdmc+Cg=="><figcaption>Figure 1. Unadjusted weighted estimates in the primary domain.</figcaption></figure><div class="table-wrap"><table>
+<caption>CDC benchmark (separate age ≥18 domain)</caption>
+<thead><tr><th scope="col">Domain</th><th scope="col">N</th><th scope="col">% (95% CI)</th><th scope="col">CDC %</th></tr></thead><tbody>
+<tr><td>crude</td><td>5169</td><td>48.26 (45.48–51.04)</td><td>48.2</td></tr>
+<tr><td>age18 39</td><td>1694</td><td>22.28 (19.90–24.86)</td><td>—</td></tr>
+<tr><td>age40 59</td><td>1571</td><td>54.90 (49.52–60.16)</td><td>—</td></tr>
+<tr><td>age60plus</td><td>1904</td><td>74.48 (70.97–77.70)</td><td>—</td></tr>
+<tr><td>age standardized</td><td>5169</td><td>45.55 (42.60–48.53)</td><td>45.4</td></tr>
+</tbody></table></div><figure><img alt="Pipeline prevalence compared with NCHS reference" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iMjYxIiB2aWV3Qm94PSIwIDAgNzYwIDI2MSI+CjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IndoaXRlIi8+CjxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZmlsbD0iIzE3MmI0MiI+Cjx0ZXh0IHg9IjI0IiB5PSIzMyIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9ImJvbGQiPkNvbXBhcmlzb24gd2l0aCBOQ0hTIERhdGEgQnJpZWYgMzY0PC90ZXh0Pgo8dGV4dCB4PSIyNCIgeT0iNTgiIGZvbnQtc2l6ZT0iMTMiPk5IQU5FUyAyMDE34oCTMjAxOCB8IE1FQy13ZWlnaHRlZCB8IDk1JSBDSTwvdGV4dD4KPHBhdGggZD0iTTIyNS4wIDc5IFYxOTYiIHN0cm9rZT0iI2RiZTRlYiIvPgo8dGV4dCB4PSIyMjUuMCIgeT0iMjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj4wJTwvdGV4dD4KPHBhdGggZD0iTTMyMS4wIDc5IFYxOTYiIHN0cm9rZT0iI2RiZTRlYiIvPgo8dGV4dCB4PSIzMjEuMCIgeT0iMjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj4yMCU8L3RleHQ+CjxwYXRoIGQ9Ik00MTcuMCA3OSBWMTk2IiBzdHJva2U9IiNkYmU0ZWIiLz4KPHRleHQgeD0iNDE3LjAiIHk9IjIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+NDAlPC90ZXh0Pgo8cGF0aCBkPSJNNTEzLjAgNzkgVjE5NiIgc3Ryb2tlPSIjZGJlNGViIi8+Cjx0ZXh0IHg9IjUxMy4wIiB5PSIyMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjYwJTwvdGV4dD4KPHBhdGggZD0iTTYwOS4wIDc5IFYxOTYiIHN0cm9rZT0iI2RiZTRlYiIvPgo8dGV4dCB4PSI2MDkuMCIgeT0iMjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj44MCU8L3RleHQ+CjxwYXRoIGQ9Ik03MDUuMCA3OSBWMTk2IiBzdHJva2U9IiNkYmU0ZWIiLz4KPHRleHQgeD0iNzA1LjAiIHk9IjIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+MTAwJTwvdGV4dD4KPHRleHQgeD0iMjQiIHk9IjEwOSIgZm9udC1zaXplPSIxNCI+Y3J1ZGUgKG49NTE2OSk8L3RleHQ+CjxwYXRoIGQ9Ik00NDMuMzIgMTA1IEg0NzAuMDAgTTQ0My4zMiAxMDAgdjEwIE00NzAuMDAgMTAwIHYxMCIgc3Ryb2tlPSIjMjg2YjgyIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNDU2LjYzIiBjeT0iMTA1IiByPSI1IiBmaWxsPSIjMjg2YjgyIi8+Cjx0ZXh0IHg9IjQ1Ni42MyIgeT0iOTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjQ4LjMlPC90ZXh0Pgo8cGF0aCBkPSJNNDU2LjM2IDk2IHYxOCIgc3Ryb2tlPSIjYjY1YzM2IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMjQiIHk9IjE2NyIgZm9udC1zaXplPSIxNCI+YWdlIHN0YW5kYXJkaXplZCAobj01MTY5KTwvdGV4dD4KPHBhdGggZD0iTTQyOS40OCAxNjMgSDQ1Ny45MiBNNDI5LjQ4IDE1OCB2MTAgTTQ1Ny45MiAxNTggdjEwIiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI0NDMuNjMiIGN5PSIxNjMiIHI9IjUiIGZpbGw9IiMyODZiODIiLz4KPHRleHQgeD0iNDQzLjYzIiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjQ1LjUlPC90ZXh0Pgo8cGF0aCBkPSJNNDQyLjkyIDE1NCB2MTgiIHN0cm9rZT0iI2I2NWMzNiIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjI0IiB5PSIyNDgiIGZvbnQtc2l6ZT0iMTIiPk9yYW5nZSBtYXJrZXI6IENEQyBwdWJsaXNoZWQgdmFsdWUuPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo="><figcaption>Figure 2. Approximate same-cycle comparison, not external replication.</figcaption></figure><p>The CDC benchmark [4] uses 5,199 adults; our domain has 5,169. Differences in eligibility and reading rules prevent exact replication. Direct age standardization uses the projected 2000 US population [7].</p>
+</section>
+<section id="regression"><h2>Regression</h2>
+<div class="table-wrap"><table>
+<caption>Sleep contrasts (reference: 7–9 hours)</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Contrast</th><th scope="col">N</th><th scope="col">OR (95% CI)</th><th scope="col">p</th><th scope="col">Residual-df p</th></tr></thead><tbody>
+<tr><td>M0</td><td>short</td><td>4315</td><td>1.129 (0.980–1.301)</td><td>0.08661</td><td>0.08968</td></tr>
+<tr><td>M0</td><td>long</td><td>4315</td><td>1.420 (0.974–2.071)</td><td>0.06613</td><td>0.06905</td></tr>
+<tr><td>M1</td><td>short</td><td>4315</td><td>1.114 (0.947–1.310)</td><td>0.1779</td><td>0.1852</td></tr>
+<tr><td>M1</td><td>long</td><td>4315</td><td>1.263 (0.902–1.770)</td><td>0.16</td><td>0.1674</td></tr>
+<tr><td>M2</td><td>short</td><td>4315</td><td>0.997 (0.831–1.195)</td><td>0.9706</td><td>0.9725</td></tr>
+<tr><td>M2</td><td>long</td><td>4315</td><td>1.153 (0.804–1.654)</td><td>0.4128</td><td>0.4614</td></tr>
+<tr><td>M2_extended</td><td>short</td><td>4262</td><td>1.000 (0.829–1.207)</td><td>0.9985</td><td>0.9986</td></tr>
+<tr><td>M2_extended</td><td>long</td><td>4262</td><td>1.157 (0.806–1.660)</td><td>0.4047</td><td>0.4542</td></tr>
+<tr><td>M3</td><td>short</td><td>4262</td><td>0.963 (0.792–1.170)</td><td>0.685</td><td>Not estimable</td></tr>
+<tr><td>M3</td><td>long</td><td>4262</td><td>1.238 (0.899–1.706)</td><td>0.1754</td><td>Not estimable</td></tr>
+</tbody></table></div><div class="table-wrap"><table>
+<caption>Global Wald tests</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">F</th><th scope="col">Numerator df</th><th scope="col">Design df</th><th scope="col">p</th><th scope="col">Residual-df p</th></tr></thead><tbody>
+<tr><td>M0</td><td>2.9079</td><td>2</td><td>15</td><td>0.08565</td><td>0.09042</td></tr>
+<tr><td>M1</td><td>1.5709</td><td>2</td><td>15</td><td>0.2402</td><td>0.2511</td></tr>
+<tr><td>M2</td><td>0.3946</td><td>2</td><td>15</td><td>0.6808</td><td>0.7045</td></tr>
+<tr><td>M2_extended</td><td>0.3887</td><td>2</td><td>15</td><td>0.6845</td><td>0.7077</td></tr>
+<tr><td>M3</td><td>1.6415</td><td>2</td><td>15</td><td>0.2266</td><td>Not estimable</td></tr>
+<tr><td>M4</td><td>0.6047</td><td>3</td><td>15</td><td>0.622</td><td>0.672</td></tr>
+</tbody></table></div><div class="table-wrap"><table>
+<caption>Model diagnostics</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">N</th><th scope="col">Parameters</th><th scope="col">Covariance rank</th><th scope="col">Residual df</th><th scope="col">Flag</th></tr></thead><tbody>
+<tr><td>M0</td><td>4315</td><td>3</td><td>3</td><td>13</td><td>ok</td></tr>
+<tr><td>M1</td><td>4315</td><td>5</td><td>5</td><td>11</td><td>ok</td></tr>
+<tr><td>M2</td><td>4315</td><td>13</td><td>13</td><td>3</td><td>low residual df</td></tr>
+<tr><td>M2_extended</td><td>4262</td><td>13</td><td>13</td><td>3</td><td>low residual df</td></tr>
+<tr><td>M3</td><td>4262</td><td>16</td><td>15</td><td>0</td><td>limited design information</td></tr>
+<tr><td>M4</td><td>4285</td><td>14</td><td>14</td><td>2</td><td>low residual df</td></tr>
+</tbody></table></div><figure><img alt="Odds ratios for short and long weekday sleep across models" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDQ0Ij4KPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0id2hpdGUiLz4KPGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiMxNzJiNDIiPgo8dGV4dCB4PSIyMCIgeT0iMjgiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSJib2xkIj5TdXJ2ZXkgbG9naXN0aWMgbW9kZWxzPC90ZXh0Pgo8dGV4dCB4PSIyMCIgeT0iNDkiIGZvbnQtc2l6ZT0iMTMiPlByZXZhbGVuY2Ugb2RkcyByYXRpb3MgfCA5NSUgcG9pbnR3aXNlIENJPC90ZXh0Pgo8cGF0aCBkPSJNNDkzLjk2IDY1IFY0MDYiIHN0cm9rZT0iIzk5OSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ii8+Cjx0ZXh0IHg9IjIwIiB5PSI4NSIgZm9udC1zaXplPSIxMiI+TTAgc2hvcnQ6IDEuMTMgWzAuOTgsIDEuMzBdPC90ZXh0Pgo8cGF0aCBkPSJNNDg3LjU3IDgxIEg1NzkuMDAiIHN0cm9rZT0iIzI4NmI4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjUzMy4yOCIgY3k9IjgxIiByPSI0IiBmaWxsPSIjMjg2YjgyIi8+Cjx0ZXh0IHg9IjIwIiB5PSIxMTkiIGZvbnQtc2l6ZT0iMTIiPk0wIGxvbmc6IDEuNDIgWzAuOTcsIDIuMDddPC90ZXh0Pgo8cGF0aCBkPSJNNDg1LjQwIDExNSBINzI5LjIxIiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI2MDcuMzAiIGN5PSIxMTUiIHI9IjQiIGZpbGw9IiMyODZiODIiLz4KPHRleHQgeD0iMjAiIHk9IjE1MyIgZm9udC1zaXplPSIxMiI+TTEgc2hvcnQ6IDEuMTEgWzAuOTUsIDEuMzFdPC90ZXh0Pgo8cGF0aCBkPSJNNDc2LjI5IDE0OSBINTgxLjE4IiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI1MjguNzQiIGN5PSIxNDkiIHI9IjQiIGZpbGw9IiMyODZiODIiLz4KPHRleHQgeD0iMjAiIHk9IjE4NyIgZm9udC1zaXplPSIxMiI+TTEgbG9uZzogMS4yNiBbMC45MCwgMS43N108L3RleHQ+CjxwYXRoIGQ9Ik00NjAuNTggMTgzIEg2NzguMzkiIHN0cm9rZT0iIzI4NmI4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjU2OS40OCIgY3k9IjE4MyIgcj0iNCIgZmlsbD0iIzI4NmI4MiIvPgo8dGV4dCB4PSIyMCIgeT0iMjIxIiBmb250LXNpemU9IjEyIj5NMiBzaG9ydDogMS4wMCBbMC44MywgMS4yMF08L3RleHQ+CjxwYXRoIGQ9Ik00MzQuMjAgMjE3IEg1NTEuNjQiIHN0cm9rZT0iIzI4NmI4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjQ5Mi45MiIgY3k9IjIxNyIgcj0iNCIgZmlsbD0iIzI4NmI4MiIvPgo8dGV4dCB4PSIyMCIgeT0iMjU1IiBmb250LXNpemU9IjEyIj5NMiBsb25nOiAxLjE1IFswLjgwLCAxLjY1XTwvdGV4dD4KPHBhdGggZD0iTTQyMy41MiAyNTEgSDY1Ni40NiIgc3Ryb2tlPSIjMjg2YjgyIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNTM5Ljk5IiBjeT0iMjUxIiByPSI0IiBmaWxsPSIjMjg2YjgyIi8+Cjx0ZXh0IHg9IjIwIiB5PSIyODkiIGZvbnQtc2l6ZT0iMTIiPk0yX2V4dGVuZGVkIHNob3J0OiAxLjAwIFswLjgzLCAxLjIxXTwvdGV4dD4KPHBhdGggZD0iTTQzMy4zNiAyODUgSDU1NC42NiIgc3Ryb2tlPSIjMjg2YjgyIiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNDk0LjAxIiBjeT0iMjg1IiByPSI0IiBmaWxsPSIjMjg2YjgyIi8+Cjx0ZXh0IHg9IjIwIiB5PSIzMjMiIGZvbnQtc2l6ZT0iMTIiPk0yX2V4dGVuZGVkIGxvbmc6IDEuMTYgWzAuODEsIDEuNjZdPC90ZXh0Pgo8cGF0aCBkPSJNNDI0LjE2IDMxOSBINjU3LjcwIiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI1NDAuOTMiIGN5PSIzMTkiIHI9IjQiIGZpbGw9IiMyODZiODIiLz4KPHRleHQgeD0iMjAiIHk9IjM1NyIgZm9udC1zaXplPSIxMiI+TTMgc2hvcnQ6IDAuOTYgWzAuNzksIDEuMTddPC90ZXh0Pgo8cGF0aCBkPSJNNDE4LjYyIDM1MyBINTQ0LjgxIiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI0ODEuNzEiIGN5PSIzNTMiIHI9IjQiIGZpbGw9IiMyODZiODIiLz4KPHRleHQgeD0iMjAiIHk9IjM5MSIgZm9udC1zaXplPSIxMiI+TTMgbG9uZzogMS4yNCBbMC45MCwgMS43MV08L3RleHQ+CjxwYXRoIGQ9Ik00NTkuNTEgMzg3IEg2NjYuNTYiIHN0cm9rZT0iIzI4NmI4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjU2My4wNCIgY3k9IjM4NyIgcj0iNCIgZmlsbD0iIzI4NmI4MiIvPgo8dGV4dCB4PSIyNzAuMDAiIHk9IjQyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+MC41PC90ZXh0Pgo8dGV4dCB4PSI0OTMuOTYiIHk9IjQyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+MTwvdGV4dD4KPHRleHQgeD0iNzE3LjkxIiB5PSI0MjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjI8L3RleHQ+CjwvZz4KPC9zdmc+Cg=="><figcaption>Figure 3. Design-based pointwise confidence intervals.</figcaption></figure><figure><img alt="Natural spline odds ratio curve relative to eight hours" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iNDAwIj4KPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0id2hpdGUiLz4KPGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiMxNzJiNDIiPgo8dGV4dCB4PSIyMCIgeT0iMjciIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSJib2xkIj5NNCBuYXR1cmFsIHNwbGluZTwvdGV4dD4KPHRleHQgeD0iMjAiIHk9IjQ4IiBmb250LXNpemU9IjEzIj5BZGp1c3RlZCBvZGRzIHJhdGlvIHZzIDggaDsgcG9pbnR3aXNlIDk1JSBDSTwvdGV4dD4KPHBhdGggZD0iTTcwIDI2MC45MyBINzIwIiBzdHJva2U9IiM5OTkiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNCIvPgo8cG9seWdvbiBwb2ludHM9IjcwLjAwLDM0MC4wMCA4NS40OCwzMzAuOTYgMTAwLjk1LDMyMi4wNyAxMTYuNDMsMzEzLjQ1IDEzMS45MCwzMDUuMjEgMTQ3LjM4LDI5Ny40NyAxNjIuODYsMjkwLjM5IDE3OC4zMywyODQuMTYgMTkzLjgxLDI3OS4wMSAyMDkuMjksMjc1LjI4IDIyNC43NiwyNzMuMzAgMjQwLjI0LDI3My4yMyAyNTUuNzEsMjc0LjY3IDI3MS4xOSwyNzYuNjkgMjg2LjY3LDI3OC4zMyAzMDIuMTQsMjc4LjkwIDMxNy42MiwyNzcuOTAgMzMzLjEwLDI3NS4xNCAzNDguNTcsMjcxLjAyIDM2NC4wNSwyNjYuMDkgMzc5LjUyLDI2MC45MyAzOTUuMDAsMjY0LjMwIDQxMC40OCwyNjYuOTcgNDI1Ljk1LDI2OS4xMCA0NDEuNDMsMjcwLjg1IDQ1Ni45MCwyNzIuMzkgNDcyLjM4LDI3My44OCA0ODcuODYsMjc1LjQzIDUwMy4zMywyNzcuMTYgNTE4LjgxLDI3OS4xMyA1MzQuMjksMjgxLjM4IDU0OS43NiwyODMuOTQgNTY1LjI0LDI4Ni44MiA1ODAuNzEsMjkwLjAwIDU5Ni4xOSwyOTMuNDcgNjExLjY3LDI5Ny4yMSA2MjcuMTQsMzAxLjE5IDY0Mi42MiwzMDUuNDAgNjU4LjEwLDMwOS43OSA2NzMuNTcsMzE0LjMzIDY4OS4wNSwzMTkuMDEgNzA0LjUyLDMyMy43OSA3MjAuMDAsMzI4LjY0IDcyMC4wMCw3NS4wMCA3MDQuNTIsODcuMjQgNjg5LjA1LDk5LjM5IDY3My41NywxMTEuMzkgNjU4LjEwLDEyMy4xOSA2NDIuNjIsMTM0LjczIDYyNy4xNCwxNDUuOTUgNjExLjY3LDE1Ni44MCA1OTYuMTksMTY3LjI0IDU4MC43MSwxNzcuMjAgNTY1LjI0LDE4Ni42NSA1NDkuNzYsMTk1LjU0IDUzNC4yOSwyMDMuODQgNTE4LjgxLDIxMS41MyA1MDMuMzMsMjE4LjYxIDQ4Ny44NiwyMjUuMDkgNDcyLjM4LDIzMS4wMyA0NTYuOTAsMjM2LjQ5IDQ0MS40MywyNDEuNTggNDI1Ljk1LDI0Ni40NCA0MTAuNDgsMjUxLjE4IDM5NS4wMCwyNTUuOTcgMzc5LjUyLDI2MC45MyAzNjQuMDUsMjU2LjgxIDM0OC41NywyNTIuMzAgMzMzLjEwLDI0Ny45MyAzMTcuNjIsMjQ0LjE5IDMwMi4xNCwyNDEuNDYgMjg2LjY3LDIzOS41NCAyNzEuMTksMjM4LjAzIDI1NS43MSwyMzYuMjQgMjQwLjI0LDIzMy4yOSAyMjQuNzYsMjI4LjI5IDIwOS4yOSwyMjAuODkgMTkzLjgxLDIxMS4yOSAxNzguMzMsMTk5LjkwIDE2Mi44NiwxODcuMDYgMTQ3LjM4LDE3My4wOSAxMzEuOTAsMTU4LjIyIDExNi40MywxNDIuNjQgMTAwLjk1LDEyNi41NCA4NS40OCwxMTAuMDggNzAuMDAsOTMuNDEiIGZpbGw9IiNiOWRiZTUiIG9wYWNpdHk9Ii44Ii8+Cjxwb2x5bGluZSBwb2ludHM9IjcwLjAwLDIxNi43MCA4NS40OCwyMjAuNTIgMTAwLjk1LDIyNC4zMSAxMTYuNDMsMjI4LjA1IDEzMS45MCwyMzEuNzEgMTQ3LjM4LDIzNS4yOCAxNjIuODYsMjM4LjczIDE3OC4zMywyNDIuMDMgMTkzLjgxLDI0NS4xNSAyMDkuMjksMjQ4LjA4IDIyNC43NiwyNTAuNzkgMjQwLjI0LDI1My4yNiAyNTUuNzEsMjU1LjQ2IDI3MS4xOSwyNTcuMzYgMjg2LjY3LDI1OC45NCAzMDIuMTQsMjYwLjE4IDMxNy42MiwyNjEuMDUgMzMzLjEwLDI2MS41MyAzNDguNTcsMjYxLjY2IDM2NC4wNSwyNjEuNDUgMzc5LjUyLDI2MC45MyAzOTUuMDAsMjYwLjE0IDQxMC40OCwyNTkuMDggNDI1Ljk1LDI1Ny43NyA0NDEuNDMsMjU2LjIyIDQ1Ni45MCwyNTQuNDQgNDcyLjM4LDI1Mi40NSA0ODcuODYsMjUwLjI2IDUwMy4zMywyNDcuODggNTE4LjgxLDI0NS4zMyA1MzQuMjksMjQyLjYxIDU0OS43NiwyMzkuNzQgNTY1LjI0LDIzNi43MyA1ODAuNzEsMjMzLjYwIDU5Ni4xOSwyMzAuMzUgNjExLjY3LDIyNy4wMSA2MjcuMTQsMjIzLjU3IDY0Mi42MiwyMjAuMDYgNjU4LjEwLDIxNi40OSA2NzMuNTcsMjEyLjg2IDY4OS4wNSwyMDkuMjAgNzA0LjUyLDIwNS41MiA3MjAuMDAsMjAxLjgyIiBmaWxsPSJub25lIiBzdHJva2U9IiMyODZiODIiIHN0cm9rZS13aWR0aD0iMi41Ii8+Cjx0ZXh0IHg9IjcwLjAwIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjM8L3RleHQ+Cjx0ZXh0IHg9IjEzMS45MCIgeT0iMzYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj40PC90ZXh0Pgo8dGV4dCB4PSIxOTMuODEiIHk9IjM2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+NTwvdGV4dD4KPHRleHQgeD0iMjU1LjcxIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjY8L3RleHQ+Cjx0ZXh0IHg9IjMxNy42MiIgeT0iMzYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj43PC90ZXh0Pgo8dGV4dCB4PSIzNzkuNTIiIHk9IjM2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+ODwvdGV4dD4KPHRleHQgeD0iNDQxLjQzIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjk8L3RleHQ+Cjx0ZXh0IHg9IjUwMy4zMyIgeT0iMzYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj4xMDwvdGV4dD4KPHRleHQgeD0iNTY1LjI0IiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjExPC90ZXh0Pgo8dGV4dCB4PSI2MjcuMTQiIHk9IjM2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+MTI8L3RleHQ+Cjx0ZXh0IHg9IjY4OS4wNSIgeT0iMzYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj4xMzwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjI2NC45MyIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMiI+MTwvdGV4dD4KPHRleHQgeD0iNjAiIHk9IjE3Mi4zMSIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1zaXplPSIxMiI+MjwvdGV4dD4KPHRleHQgeD0iNjAiIHk9Ijc5LjY4IiB0ZXh0LWFuY2hvcj0iZW5kIiBmb250LXNpemU9IjEyIj40PC90ZXh0Pgo8dGV4dCB4PSIzOTUiIHk9IjM4NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMyI+SG91cnM8L3RleHQ+CjwvZz4KPC9zdmc+Cg=="><figcaption>Figure 4. M4 conditional odds ratios; pointwise, not simultaneous intervals.</figcaption></figure><p>M3 has zero residual df; its inference is exploratory. Sparse spline tails have wide intervals. The global M4 test is not a test of nonlinearity.</p>
+</section>
+<section id="sensitivity"><h2>Sensitivity analyses</h2>
+<div class="table-wrap"><table>
+<caption>All sensitivity contrasts</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">N</th><th scope="col">Sleep</th><th scope="col">OR (95% CI)</th><th scope="col">p</th><th scope="col">Residual-df p</th></tr></thead><tbody>
+<tr><td>primary</td><td>4315</td><td>short</td><td>0.997 (0.831–1.195)</td><td>0.9706</td><td>0.9725</td></tr>
+<tr><td>primary</td><td>4315</td><td>long</td><td>1.153 (0.804–1.654)</td><td>0.4128</td><td>0.4614</td></tr>
+<tr><td>threshold 140 90</td><td>4315</td><td>short</td><td>1.230 (0.938–1.615)</td><td>0.1247</td><td>0.2024</td></tr>
+<tr><td>threshold 140 90</td><td>4315</td><td>long</td><td>1.385 (0.947–2.027)</td><td>0.08779</td><td>0.1653</td></tr>
+<tr><td>first three</td><td>4313</td><td>short</td><td>0.998 (0.826–1.205)</td><td>0.9782</td><td>0.9796</td></tr>
+<tr><td>first three</td><td>4313</td><td>long</td><td>1.147 (0.804–1.637)</td><td>0.4229</td><td>0.4704</td></tr>
+<tr><td>two pairs</td><td>4273</td><td>short</td><td>1.001 (0.834–1.201)</td><td>0.9929</td><td>0.9934</td></tr>
+<tr><td>two pairs</td><td>4273</td><td>long</td><td>1.160 (0.809–1.662)</td><td>0.3945</td><td>0.4452</td></tr>
+<tr><td>zero diastolic</td><td>4324</td><td>short</td><td>1.004 (0.835–1.206)</td><td>0.9656</td><td>0.9678</td></tr>
+<tr><td>zero diastolic</td><td>4324</td><td>long</td><td>1.159 (0.806–1.668)</td><td>0.3995</td><td>0.4496</td></tr>
+<tr><td>zero diastolic common</td><td>4315</td><td>short</td><td>1.004 (0.836–1.207)</td><td>0.9607</td><td>0.9632</td></tr>
+<tr><td>zero diastolic common</td><td>4315</td><td>long</td><td>1.161 (0.807–1.669)</td><td>0.3959</td><td>0.4464</td></tr>
+<tr><td>exclude pregnancy</td><td>4273</td><td>short</td><td>0.991 (0.825–1.190)</td><td>0.9133</td><td>0.9188</td></tr>
+<tr><td>exclude pregnancy</td><td>4273</td><td>long</td><td>1.177 (0.808–1.714)</td><td>0.3695</td><td>0.4231</td></tr>
+<tr><td>weekend</td><td>4311</td><td>short</td><td>1.261 (0.878–1.811)</td><td>0.1921</td><td>0.2654</td></tr>
+<tr><td>weekend</td><td>4311</td><td>long</td><td>1.320 (1.002–1.739)</td><td>0.0482</td><td>0.1206</td></tr>
+<tr><td>weekday common</td><td>4302</td><td>short</td><td>0.998 (0.828–1.202)</td><td>0.9804</td><td>0.9817</td></tr>
+<tr><td>weekday common</td><td>4302</td><td>long</td><td>1.127 (0.778–1.634)</td><td>0.5015</td><td>0.5405</td></tr>
+<tr><td>weekend common</td><td>4302</td><td>short</td><td>1.273 (0.884–1.833)</td><td>0.1785</td><td>0.2529</td></tr>
+<tr><td>weekend common</td><td>4302</td><td>long</td><td>1.320 (1.000–1.742)</td><td>0.04976</td><td>0.1225</td></tr>
+<tr><td>M0 complete</td><td>4315</td><td>short</td><td>1.129 (0.980–1.301)</td><td>0.08661</td><td>0.08968</td></tr>
+<tr><td>M0 complete</td><td>4315</td><td>long</td><td>1.420 (0.974–2.071)</td><td>0.06613</td><td>0.06905</td></tr>
+<tr><td>M0 available</td><td>4932</td><td>short</td><td>1.141 (0.974–1.337)</td><td>0.09626</td><td>0.09937</td></tr>
+<tr><td>M0 available</td><td>4932</td><td>long</td><td>1.376 (1.002–1.891)</td><td>0.04901</td><td>0.05171</td></tr>
+<tr><td>M1 complete</td><td>4315</td><td>short</td><td>1.114 (0.947–1.310)</td><td>0.1779</td><td>0.1852</td></tr>
+<tr><td>M1 complete</td><td>4315</td><td>long</td><td>1.263 (0.902–1.770)</td><td>0.16</td><td>0.1674</td></tr>
+<tr><td>M1 available</td><td>4932</td><td>short</td><td>1.136 (0.973–1.328)</td><td>0.1002</td><td>0.1076</td></tr>
+<tr><td>M1 available</td><td>4932</td><td>long</td><td>1.233 (0.925–1.644)</td><td>0.1419</td><td>0.1493</td></tr>
+<tr><td>M2 extended</td><td>4262</td><td>short</td><td>1.000 (0.829–1.207)</td><td>0.9985</td><td>0.9986</td></tr>
+<tr><td>M2 extended</td><td>4262</td><td>long</td><td>1.157 (0.806–1.660)</td><td>0.4047</td><td>0.4542</td></tr>
+<tr><td>M3 extended</td><td>4262</td><td>short</td><td>0.963 (0.792–1.170)</td><td>0.685</td><td>Not estimable</td></tr>
+<tr><td>M3 extended</td><td>4262</td><td>long</td><td>1.238 (0.899–1.706)</td><td>0.1754</td><td>Not estimable</td></tr>
+</tbody></table></div><figure><img alt="Forest plot of clinical and analytical sensitivity models" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MjAiIGhlaWdodD0iNTgwIj4KPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0id2hpdGUiLz4KPGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiMxNzJiNDIiPgo8dGV4dCB4PSIyMCIgeT0iMjYiIGZvbnQtc2l6ZT0iMjEiPlNlbnNpdGl2aXR5IGFuYWx5c2lzOiBzdXJ2ZXkgbG9naXN0aWMgT1JzPC90ZXh0Pgo8dGV4dCB4PSIyMCIgeT0iNDciIGZvbnQtc2l6ZT0iMTIiPkJsdWU6IHNob3J0OyBvcmFuZ2U6IGxvbmcuIDk1JSBkZXNpZ24tZGYgQ0kuPC90ZXh0Pgo8cGF0aCBkPSJNNDU1LjY3IDU5IFY1NDUiIHN0cm9rZT0iIzg4OCIgc3Ryb2tlLWRhc2hhcnJheT0iNCA0Ii8+Cjx0ZXh0IHg9IjIwIiB5PSI3MyIgZm9udC1zaXplPSIxMiI+cHJpbWFyeTwvdGV4dD4KPHBhdGggZD0iTTQwMC44MCA2NCBINTA4LjY1IiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNDU0LjczIiBjeT0iNjQiIHI9IjMiIGZpbGw9IiMyODZiODIiLz4KPHBhdGggZD0iTTM5MC45OSA3NCBINjA0LjkxIiBzdHJva2U9IiNiNjVjMzYiLz4KPGNpcmNsZSBjeD0iNDk3Ljk1IiBjeT0iNzQiIHI9IjMiIGZpbGw9IiNiNjVjMzYiLz4KPHRleHQgeD0iMjAiIHk9IjEwMyIgZm9udC1zaXplPSIxMiI+dGhyZXNob2xkXzE0MF85MDwvdGV4dD4KPHBhdGggZD0iTTQzNi41NiA5NCBINTk3LjgyIiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNTE3LjE5IiBjeT0iOTQiIHI9IjMiIGZpbGw9IiMyODZiODIiLz4KPHBhdGggZD0iTTQzOS41MSAxMDQgSDY2NS4yNSIgc3Ryb2tlPSIjYjY1YzM2Ii8+CjxjaXJjbGUgY3g9IjU1Mi4zOCIgY3k9IjEwNCIgcj0iMyIgZmlsbD0iI2I2NWMzNiIvPgo8dGV4dCB4PSIyMCIgeT0iMTMzIiBmb250LXNpemU9IjEyIj5maXJzdF90aHJlZTwvdGV4dD4KPHBhdGggZD0iTTM5OC44OSAxMjQgSDUxMC45OSIgc3Ryb2tlPSIjMjg2YjgyIi8+CjxjaXJjbGUgY3g9IjQ1NC45NCIgY3k9IjEyNCIgcj0iMyIgZmlsbD0iIzI4NmI4MiIvPgo8cGF0aCBkPSJNMzkwLjk1IDEzNCBINjAxLjk3IiBzdHJva2U9IiNiNjVjMzYiLz4KPGNpcmNsZSBjeD0iNDk2LjQ2IiBjeT0iMTM0IiByPSIzIiBmaWxsPSIjYjY1YzM2Ii8+Cjx0ZXh0IHg9IjIwIiB5PSIxNjMiIGZvbnQtc2l6ZT0iMTIiPnR3b19wYWlyczwvdGV4dD4KPHBhdGggZD0iTTQwMS43NSAxNTQgSDUxMC4wNSIgc3Ryb2tlPSIjMjg2YjgyIi8+CjxjaXJjbGUgY3g9IjQ1NS45MCIgY3k9IjE1NCIgcj0iMyIgZmlsbD0iIzI4NmI4MiIvPgo8cGF0aCBkPSJNMzkyLjc2IDE2NCBINjA2LjQ4IiBzdHJva2U9IiNiNjVjMzYiLz4KPGNpcmNsZSBjeD0iNDk5LjYyIiBjeT0iMTY0IiByPSIzIiBmaWxsPSIjYjY1YzM2Ii8+Cjx0ZXh0IHg9IjIwIiB5PSIxOTMiIGZvbnQtc2l6ZT0iMTIiPnplcm9fZGlhc3RvbGljPC90ZXh0Pgo8cGF0aCBkPSJNNDAyLjI1IDE4NCBINTExLjM0IiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNDU2LjgwIiBjeT0iMTg0IiByPSIzIiBmaWxsPSIjMjg2YjgyIi8+CjxwYXRoIGQ9Ik0zOTEuNzEgMTk0IEg2MDcuNDAiIHN0cm9rZT0iI2I2NWMzNiIvPgo8Y2lyY2xlIGN4PSI0OTkuNTUiIGN5PSIxOTQiIHI9IjMiIGZpbGw9IiNiNjVjMzYiLz4KPHRleHQgeD0iMjAiIHk9IjIyMyIgZm9udC1zaXplPSIxMiI+emVyb19kaWFzdG9saWNfY29tbW9uPC90ZXh0Pgo8cGF0aCBkPSJNNDAyLjUwIDIxNCBINTExLjQwIiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNDU2Ljk1IiBjeT0iMjE0IiByPSIzIiBmaWxsPSIjMjg2YjgyIi8+CjxwYXRoIGQ9Ik0zOTIuMDYgMjI0IEg2MDcuNzIiIHN0cm9rZT0iI2I2NWMzNiIvPgo8Y2lyY2xlIGN4PSI0OTkuODkiIGN5PSIyMjQiIHI9IjMiIGZpbGw9IiNiNjVjMzYiLz4KPHRleHQgeD0iMjAiIHk9IjI1MyIgZm9udC1zaXplPSIxMiI+ZXhjbHVkZV9wcmVnbmFuY3k8L3RleHQ+CjxwYXRoIGQ9Ik0zOTguNDYgMjQ0IEg1MDcuMjQiIHN0cm9rZT0iIzI4NmI4MiIvPgo8Y2lyY2xlIGN4PSI0NTIuODUiIGN5PSIyNDQiIHI9IjMiIGZpbGw9IiMyODZiODIiLz4KPHBhdGggZD0iTTM5Mi41NiAyNTQgSDYxNS42MSIgc3Ryb2tlPSIjYjY1YzM2Ii8+CjxjaXJjbGUgY3g9IjUwNC4wOCIgY3k9IjI1NCIgcj0iMyIgZmlsbD0iI2I2NWMzNiIvPgo8dGV4dCB4PSIyMCIgeT0iMjgzIiBmb250LXNpemU9IjEyIj53ZWVrZW5kPC90ZXh0Pgo8cGF0aCBkPSJNNDE3LjExIDI3NCBINjMxLjg2IiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNTI0LjQ4IiBjeT0iMjc0IiByPSIzIiBmaWxsPSIjMjg2YjgyIi8+CjxwYXRoIGQ9Ik00NTYuNDEgMjg0IEg2MTkuNzgiIHN0cm9rZT0iI2I2NWMzNiIvPgo8Y2lyY2xlIGN4PSI1MzguMDkiIGN5PSIyODQiIHI9IjMiIGZpbGw9IiNiNjVjMzYiLz4KPHRleHQgeD0iMjAiIHk9IjMxMyIgZm9udC1zaXplPSIxMiI+d2Vla2RheV9jb21tb248L3RleHQ+CjxwYXRoIGQ9Ik0zOTkuNzIgMzA0IEg1MTAuMzQiIHN0cm9rZT0iIzI4NmI4MiIvPgo8Y2lyY2xlIGN4PSI0NTUuMDMiIGN5PSIzMDQiIHI9IjMiIGZpbGw9IiMyODZiODIiLz4KPHBhdGggZD0iTTM4MS4xOCAzMTQgSDYwMS4yOCIgc3Ryb2tlPSIjYjY1YzM2Ii8+CjxjaXJjbGUgY3g9IjQ5MS4yMyIgY3k9IjMxNCIgcj0iMyIgZmlsbD0iI2I2NWMzNiIvPgo8dGV4dCB4PSIyMCIgeT0iMzQzIiBmb250LXNpemU9IjEyIj53ZWVrZW5kX2NvbW1vbjwvdGV4dD4KPHBhdGggZD0iTTQxOS4xMyAzMzQgSDYzNS41NCIgc3Ryb2tlPSIjMjg2YjgyIi8+CjxjaXJjbGUgY3g9IjUyNy4zNCIgY3k9IjMzNCIgcj0iMyIgZmlsbD0iIzI4NmI4MiIvPgo8cGF0aCBkPSJNNDU1Ljc3IDM0NCBINjIwLjQyIiBzdHJva2U9IiNiNjVjMzYiLz4KPGNpcmNsZSBjeD0iNTM4LjEwIiBjeT0iMzQ0IiByPSIzIiBmaWxsPSIjYjY1YzM2Ii8+Cjx0ZXh0IHg9IjIwIiB5PSIzNzMiIGZvbnQtc2l6ZT0iMTIiPk0wX2NvbXBsZXRlPC90ZXh0Pgo8cGF0aCBkPSJNNDQ5LjgxIDM2NCBINTMzLjc3IiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNDkxLjc5IiBjeT0iMzY0IiByPSIzIiBmaWxsPSIjMjg2YjgyIi8+CjxwYXRoIGQ9Ik00NDcuODEgMzc0IEg2NzEuNzIiIHN0cm9rZT0iI2I2NWMzNiIvPgo8Y2lyY2xlIGN4PSI1NTkuNzciIGN5PSIzNzQiIHI9IjMiIGZpbGw9IiNiNjVjMzYiLz4KPHRleHQgeD0iMjAiIHk9IjQwMyIgZm9udC1zaXplPSIxMiI+TTBfYXZhaWxhYmxlPC90ZXh0Pgo8cGF0aCBkPSJNNDQ3Ljc5IDM5NCBINTQxLjk1IiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNDk0Ljg3IiBjeT0iMzk0IiByPSIzIiBmaWxsPSIjMjg2YjgyIi8+CjxwYXRoIGQ9Ik00NTYuMTQgNDA0IEg2NDQuNzQiIHN0cm9rZT0iI2I2NWMzNiIvPgo8Y2lyY2xlIGN4PSI1NTAuNDQiIGN5PSI0MDQiIHI9IjMiIGZpbGw9IiNiNjVjMzYiLz4KPHRleHQgeD0iMjAiIHk9IjQzMyIgZm9udC1zaXplPSIxMiI+TTFfY29tcGxldGU8L3RleHQ+CjxwYXRoIGQ9Ik00MzkuNDUgNDI0IEg1MzUuNzgiIHN0cm9rZT0iIzI4NmI4MiIvPgo8Y2lyY2xlIGN4PSI0ODcuNjEiIGN5PSI0MjQiIHI9IjMiIGZpbGw9IiMyODZiODIiLz4KPHBhdGggZD0iTTQyNS4wMiA0MzQgSDYyNS4wNSIgc3Ryb2tlPSIjYjY1YzM2Ii8+CjxjaXJjbGUgY3g9IjUyNS4wNCIgY3k9IjQzNCIgcj0iMyIgZmlsbD0iI2I2NWMzNiIvPgo8dGV4dCB4PSIyMCIgeT0iNDYzIiBmb250LXNpemU9IjEyIj5NMV9hdmFpbGFibGU8L3RleHQ+CjxwYXRoIGQ9Ik00NDcuNDYgNDU0IEg1MzkuNzYiIHN0cm9rZT0iIzI4NmI4MiIvPgo8Y2lyY2xlIGN4PSI0OTMuNjEiIGN5PSI0NTQiIHI9IjMiIGZpbGw9IiMyODZiODIiLz4KPHBhdGggZD0iTTQzMi4zOCA0NjQgSDYwMy4yMyIgc3Ryb2tlPSIjYjY1YzM2Ii8+CjxjaXJjbGUgY3g9IjUxNy44MSIgY3k9IjQ2NCIgcj0iMyIgZmlsbD0iI2I2NWMzNiIvPgo8dGV4dCB4PSIyMCIgeT0iNDkzIiBmb250LXNpemU9IjEyIj5NMl9leHRlbmRlZDwvdGV4dD4KPHBhdGggZD0iTTQwMC4wMiA0ODQgSDUxMS40MyIgc3Ryb2tlPSIjMjg2YjgyIi8+CjxjaXJjbGUgY3g9IjQ1NS43MiIgY3k9IjQ4NCIgcj0iMyIgZmlsbD0iIzI4NmI4MiIvPgo8cGF0aCBkPSJNMzkxLjU4IDQ5NCBINjA2LjA1IiBzdHJva2U9IiNiNjVjMzYiLz4KPGNpcmNsZSBjeD0iNDk4LjgyIiBjeT0iNDk0IiByPSIzIiBmaWxsPSIjYjY1YzM2Ii8+Cjx0ZXh0IHg9IjIwIiB5PSI1MjMiIGZvbnQtc2l6ZT0iMTIiPk0zX2V4dGVuZGVkPC90ZXh0Pgo8cGF0aCBkPSJNMzg2LjQ5IDUxNCBINTAyLjM3IiBzdHJva2U9IiMyODZiODIiLz4KPGNpcmNsZSBjeD0iNDQ0LjQzIiBjeT0iNTE0IiByPSIzIiBmaWxsPSIjMjg2YjgyIi8+CjxwYXRoIGQ9Ik00MjQuMDQgNTI0IEg2MTQuMTkiIHN0cm9rZT0iI2I2NWMzNiIvPgo8Y2lyY2xlIGN4PSI1MTkuMTEiIGN5PSI1MjQiIHI9IjMiIGZpbGw9IiNiNjVjMzYiLz4KPHRleHQgeD0iMjUwLjAwIiB5PSI1NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjAuNTwvdGV4dD4KPHRleHQgeD0iMzcwLjMxIiB5PSI1NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjAuNzU8L3RleHQ+Cjx0ZXh0IHg9IjQ1NS42NyIgeT0iNTY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj4xPC90ZXh0Pgo8dGV4dCB4PSI1NzUuOTgiIHk9IjU2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+MS41PC90ZXh0Pgo8dGV4dCB4PSI2NjEuMzUiIHk9IjU2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+MjwvdGV4dD4KPC9nPgo8L3N2Zz4K"><figcaption>Figure 5. All 32 contrasts; exploratory, no multiplicity correction.</figcaption></figure><p>Nonlinear component test: F(2, 15) = 0.8648, p=0.4411; residual-df p=0.5362.</p><div class="table-wrap"><table>
+<caption>Selection diagnostics</caption>
+<thead><tr><th scope="col">Domain</th><th scope="col">N</th><th scope="col">Mean age</th><th scope="col">Hypertension (%)</th></tr></thead><tbody>
+<tr><td>available</td><td>4932</td><td>48.30</td><td>49.14</td></tr>
+<tr><td>complete</td><td>4315</td><td>48.24</td><td>48.94</td></tr>
+<tr><td>excluded</td><td>617</td><td>48.84</td><td>50.88</td></tr>
+</tbody></table></div><p>Available-case comparisons do not correct missing-not-at-random bias.</p>
+</section>
+<section id="margins"><h2>Adjusted prevalence</h2>
+<div class="table-wrap"><table>
+<caption>Standardized prevalence and differences</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Sleep</th><th scope="col">N</th><th scope="col">Estimate (95% CI)</th><th scope="col">p</th></tr></thead><tbody>
+<tr><td>prevalence</td><td>reference</td><td>4315</td><td>48.70 (46.14–51.27)</td><td>Not estimable</td></tr>
+<tr><td>prevalence</td><td>short</td><td>4315</td><td>48.64 (44.27–53.03)</td><td>Not estimable</td></tr>
+<tr><td>prevalence</td><td>long</td><td>4315</td><td>51.44 (44.21–58.62)</td><td>Not estimable</td></tr>
+<tr><td>difference</td><td>short</td><td>4315</td><td>-0.06 (-3.56–3.43)</td><td>0.9706</td></tr>
+<tr><td>difference</td><td>long</td><td>4315</td><td>2.74 (-4.18–9.66)</td><td>0.4116</td></tr>
+</tbody></table></div><figure><img alt="Adjusted prevalence by sleep category" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGhlaWdodD0iMzIwIj4KPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0id2hpdGUiLz4KPGcgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZpbGw9IiMxNzJiNDIiPgo8dGV4dCB4PSIyMCIgeT0iMzAiIGZvbnQtc2l6ZT0iMjEiPk0yIGFkanVzdGVkIHByZXZhbGVuY2U8L3RleHQ+Cjx0ZXh0IHg9IjIwIiB5PSI1MSIgZm9udC1zaXplPSIxMiI+U3VydmV5LXdlaWdodGVkIHByZWRpY3RpdmUgbWFyZ2lucywgOTUlIENJPC90ZXh0Pgo8cGF0aCBkPSJNMTcwLjAgNjggVjI1MCIgc3Ryb2tlPSIjZGJlNGViIi8+Cjx0ZXh0IHg9IjE3MC4wIiB5PSIyNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjAlPC90ZXh0Pgo8cGF0aCBkPSJNMjc0LjAgNjggVjI1MCIgc3Ryb2tlPSIjZGJlNGViIi8+Cjx0ZXh0IHg9IjI3NC4wIiB5PSIyNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjIwJTwvdGV4dD4KPHBhdGggZD0iTTM3OC4wIDY4IFYyNTAiIHN0cm9rZT0iI2RiZTRlYiIvPgo8dGV4dCB4PSIzNzguMCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj40MCU8L3RleHQ+CjxwYXRoIGQ9Ik00ODIuMCA2OCBWMjUwIiBzdHJva2U9IiNkYmU0ZWIiLz4KPHRleHQgeD0iNDgyLjAiIHk9IjI3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+NjAlPC90ZXh0Pgo8cGF0aCBkPSJNNTg2LjAgNjggVjI1MCIgc3Ryb2tlPSIjZGJlNGViIi8+Cjx0ZXh0IHg9IjU4Ni4wIiB5PSIyNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiPjgwJTwvdGV4dD4KPHBhdGggZD0iTTY5MC4wIDY4IFYyNTAiIHN0cm9rZT0iI2RiZTRlYiIvPgo8dGV4dCB4PSI2OTAuMCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj4xMDAlPC90ZXh0Pgo8dGV4dCB4PSIyMCIgeT0iMTA0IiBmb250LXNpemU9IjE0Ij5yZWZlcmVuY2U8L3RleHQ+CjxwYXRoIGQ9Ik00MDkuOTIgMTAwIEg0MzYuNjEiIHN0cm9rZT0iIzI4NmI4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjQyMy4yNSIgY3k9IjEwMCIgcj0iNSIgZmlsbD0iIzI4NmI4MiIvPgo8dGV4dCB4PSI0MjMuMjUiIHk9Ijg5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjEyIj40OC43JTwvdGV4dD4KPHRleHQgeD0iMjAiIHk9IjE2NCIgZm9udC1zaXplPSIxNCI+c2hvcnQ8L3RleHQ+CjxwYXRoIGQ9Ik00MDAuMTggMTYwIEg0NDUuNzgiIHN0cm9rZT0iIzI4NmI4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjQyMi45MyIgY3k9IjE2MCIgcj0iNSIgZmlsbD0iIzI4NmI4MiIvPgo8dGV4dCB4PSI0MjIuOTMiIHk9IjE0OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+NDguNiU8L3RleHQ+Cjx0ZXh0IHg9IjIwIiB5PSIyMjQiIGZvbnQtc2l6ZT0iMTQiPmxvbmc8L3RleHQ+CjxwYXRoIGQ9Ik0zOTkuOTAgMjIwIEg0NzQuODEiIHN0cm9rZT0iIzI4NmI4MiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjQzNy41MSIgY3k9IjIyMCIgcj0iNSIgZmlsbD0iIzI4NmI4MiIvPgo8dGV4dCB4PSI0MzcuNTEiIHk9IjIwOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMiI+NTEuNCU8L3RleHQ+Cjx0ZXh0IHg9IjIwIiB5PSIzMDIiIGZvbnQtc2l6ZT0iMTIiPlN0YW5kYXJkaXplZCB0byBNMiBjb21wbGV0ZSBjYXNlcy48L3RleHQ+CjwvZz4KPC9zdmc+Cg=="><figcaption>Figure 6. M2 predictive margins, percent and 95% confidence intervals.</figcaption></figure><p>Prevalence is expressed in percent; differences are percentage points versus reference. Standardized to the selected M2 covariate distribution, not causal effects.</p>
+</section>
+<section id="validation"><h2>Numerical validation</h2>
+
+<p>Independent Python checks confirmed 64 coefficients,
+824 covariance entries and 43 spline contrasts.
+R working-weight conventions were reconstructed independently; the covariance at the exact
+IRLS limit is separately recorded. This is a numerical audit, not clinical validation.</p><div class="table-wrap"><table>
+<caption>Maximum absolute errors by model</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Covariance</th><th scope="col">Inference</th><th scope="col">Wald</th></tr></thead><tbody>
+<tr><td>M0</td><td>6.33e-17</td><td>4e-15</td><td>8.88e-16</td></tr>
+<tr><td>M1</td><td>1.67e-16</td><td>7.77e-15</td><td>3.44e-14</td></tr>
+<tr><td>M2</td><td>3.09e-15</td><td>4.84e-14</td><td>1.18e-14</td></tr>
+<tr><td>M2_extended</td><td>2.76e-15</td><td>4.77e-14</td><td>1.19e-14</td></tr>
+<tr><td>M3</td><td>1.02e-14</td><td>3.75e-14</td><td>2.75e-14</td></tr>
+<tr><td>M4</td><td>1.88e-13</td><td>1.03e-12</td><td>1.47e-14</td></tr>
+</tbody></table></div><p>All 91 descriptive estimates and 32 sensitivity contrasts were independently checked. R session details and source hashes are included below.</p>
+</section>
+<section id="discussion"><h2>Discussion and limitations</h2>
+
+<p>Primary adjusted weekday contrasts did not reach nominal significance. Crude differences
+attenuated after adjustment; this is consistent with confounding but odds ratios are
+non-collapsible, so attenuation does not measure confounding alone. Alternative BP rules
+were broadly consistent. Long weekend sleep and available-case crude long sleep reached
+nominal significance under design-df inference, not under residual-df inference.
+These exploratory results are not corrected for multiplicity, and the difference in
+significance does not establish a weekday/weekend interaction.</p>
+<h3>Limitations</h3>
+<p>Cross-sectional timing prevents causal inference and permits reverse causation.
+Reported usual sleep intervals are imperfect proxies for sleep time, with censored tails.
+One examination cannot establish a clinical hypertension diagnosis. Residual confounding,
+selection from missing covariates, limited public pregnancy information, age/income top coding,
+and the small number of independent PSUs constrain inference. Complete cases need not
+represent all US adults despite survey weights. M3 has insufficient residual design df;
+M4 has sparse tails. No external cohort validation, imputation, equivalence testing,
+or clinical utility evaluation was performed. No full R transitive dependency lock yet.</p>
+<p>The approximate CDC benchmark supports numerical coherence, not independent replication.
+Earlier literature [1–3] differs in age, definitions and adjustment; the 2015–2018 analysis
+overlaps this cycle. Null significance here is not evidence that sleep is irrelevant.</p>
+</section>
+<section id="references"><h2>References</h2>
+<ol><li><a href="https://pubmed.ncbi.nlm.nih.gov/29852916/">Sleep Duration and Hypertension: Analysis of &gt;700,000 Adults by Age and Sex (2018)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/34360157/">Relationship between Sleep and Hypertension: NHANES 2007–2014 (2021)</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/36129105/">Sleep and risk of hypertension in general American adults: NHANES 2015–2018 (2022)</a></li><li><a href="https://www.cdc.gov/nchs/products/databriefs/db364.htm">NCHS Data Brief 364: Hypertension Prevalence Among Adults, 2017–2018 (2020)</a></li><li><a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/VarianceEstimation.aspx">CDC NHANES variance estimation tutorial</a></li><li><a href="https://doi.org/10.1111/j.0006-341X.1999.00652.x">Graubard and Korn. Predictive Margins with Survey Data (1999)</a></li><li><a href="https://www.cdc.gov/nchs/data/statnt/statnt20.pdf">Klein and Schoenborn. Age adjustment using the 2000 projected US population (2001)</a></li></ol>
+</section>
+<section id="provenance"><h2>Reproducibility and provenance</h2>
+<p>Rebuild from the repository root with <code>uv run --locked python -m nhanes_sleep.reporting</code>. Use <code>--live</code> after all analytical stages for freshly generated outputs. The report is offline-readable, with inline figures and no network resources.</p><div class="table-wrap"><table>
+<caption>Input SHA-256 fingerprints</caption>
+<thead><tr><th scope="col">Aggregate file</th><th scope="col">SHA-256</th></tr></thead><tbody>
+<tr><td>nhanes_2017_2018_manifest.json</td><td>98013e4c21dd61b82523385fd6f1e4e8a34d5bef6e620eec15d0a1efe3617721</td></tr>
+<tr><td>phase3_data_quality.json</td><td>ed3efbbedda5dd177b51d89728b33ffe985b30f553a37b33e6b48ddde7782e2a</td></tr>
+<tr><td>phase4_cohort.json</td><td>49447f39d717e505504028dc500c97652fd3991ad722f4587ecce2166046c0c8</td></tr>
+<tr><td>phase5/benchmark.svg</td><td>28480404de208ab8a7b8a90997196a8962d3d1eb81e2fa0a55296c19f9c02062</td></tr>
+<tr><td>phase5/estimates.csv</td><td>cce18a98130c0d54a0301f6e3b0e1c917a1a807b8a2916bb42d5a25be8afd8fa</td></tr>
+<tr><td>phase5/prevalence.svg</td><td>841ba379a31e30a1b4d9071bc0bd90e1e9e62a0162f86b0b8c859c1529dbea0b</td></tr>
+<tr><td>phase5/verification.json</td><td>015bacd5f9ba7d402319a66ab2a176505439f018ec1a33f444e939d9dedc3eb5</td></tr>
+<tr><td>phase6/coefficients.csv</td><td>6456080d4b3d15288a452cdd502ff8440435209988f39f124b89cee815260ecc</td></tr>
+<tr><td>phase6/diagnostics.csv</td><td>4509800257c9dbe0379d008cddcce0ddc490ac656d70e1427148e10ed71f5e99</td></tr>
+<tr><td>phase6/forest.svg</td><td>89b465e1295148cd59d6b41e4606af0881774411d6f0cafa8e8f0cf1fbed9fcb</td></tr>
+<tr><td>phase6/joint.csv</td><td>e24a6c310a806f84d64754a635a388d991f28de8e7d7b7270e550ab58f09ab7d</td></tr>
+<tr><td>phase6/r_session.txt</td><td>cc5b24fcbece670af90710435bb027e0ec478fb94f28b4c83abc99e2b54250c4</td></tr>
+<tr><td>phase6/spline.csv</td><td>58d9220a2bd6075b63166b085955616d21b81407df6aaa7b7ac3de8481c1c00d</td></tr>
+<tr><td>phase6/spline.svg</td><td>f740f4f379e11c89a13e7ee40c1d3a6a0ed42b89466ccaadd3f56c51b1be9964</td></tr>
+<tr><td>phase7/audit.json</td><td>dd586e378dd82037942e3938b1a631f83fb91384630513d48e8c1c8439b40e3b</td></tr>
+<tr><td>phase8/forest.svg</td><td>4495d00635d18a0d99452853793758c45f76688cd64a573e7c16aeb6576a4d3e</td></tr>
+<tr><td>phase8/margins.csv</td><td>38f50b4748e63cabc11a46e637c11275d1449930d027791a5835d1e19884c52a</td></tr>
+<tr><td>phase8/margins.svg</td><td>db79b5d3552bde8290e9a346548d1c1cc2d86d3aae2582c463e98e40baf5114d</td></tr>
+<tr><td>phase8/nonlinearity.csv</td><td>fc9223f4f8d1e968e0d6cb97e80b76d1bc4466b48f8e35409381c460d0056e56</td></tr>
+<tr><td>phase8/selection.csv</td><td>430c50a94930ee3a898ce69c39638b8e97eb1f6fb69f78e990e6144978c183bd</td></tr>
+<tr><td>phase8/sensitivity.csv</td><td>1f637e0f8c505026290a99ad03a7ed05d3b76c7b3d82c90685e0f074a1318ad9</td></tr>
+<tr><td>phase8/verification.json</td><td>ac6afcf9a9300b0526fe93ecb0de6dc2e1ebc86e1fd2977f26b72dad2960a6d0</td></tr>
+</tbody></table></div><h3>R session</h3><pre>R 4.5.2
+survey 4.5
+R version 4.5.2 (2025-10-31)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] grid      stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+[1] survey_4.5     survival_3.8-3 Matrix_1.7-4  
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.2 tools_4.5.2    DBI_1.4.0      Rcpp_1.1.2     splines_4.5.2 
+[6] lattice_0.22-7 mitools_2.7   
+</pre>
+</section>
+<footer>NHANES secondary analysis · Scientific methods and limitations documented in the repository.</footer></main></body></html>

@@ -1,0 +1,31 @@
+{
+  "figures": 6,
+  "inputs": {
+    "nhanes_2017_2018_manifest.json": "98013e4c21dd61b82523385fd6f1e4e8a34d5bef6e620eec15d0a1efe3617721",
+    "phase3_data_quality.json": "ed3efbbedda5dd177b51d89728b33ffe985b30f553a37b33e6b48ddde7782e2a",
+    "phase4_cohort.json": "49447f39d717e505504028dc500c97652fd3991ad722f4587ecce2166046c0c8",
+    "phase5/benchmark.svg": "28480404de208ab8a7b8a90997196a8962d3d1eb81e2fa0a55296c19f9c02062",
+    "phase5/estimates.csv": "cce18a98130c0d54a0301f6e3b0e1c917a1a807b8a2916bb42d5a25be8afd8fa",
+    "phase5/prevalence.svg": "841ba379a31e30a1b4d9071bc0bd90e1e9e62a0162f86b0b8c859c1529dbea0b",
+    "phase5/verification.json": "015bacd5f9ba7d402319a66ab2a176505439f018ec1a33f444e939d9dedc3eb5",
+    "phase6/coefficients.csv": "6456080d4b3d15288a452cdd502ff8440435209988f39f124b89cee815260ecc",
+    "phase6/diagnostics.csv": "4509800257c9dbe0379d008cddcce0ddc490ac656d70e1427148e10ed71f5e99",
+    "phase6/forest.svg": "89b465e1295148cd59d6b41e4606af0881774411d6f0cafa8e8f0cf1fbed9fcb",
+    "phase6/joint.csv": "e24a6c310a806f84d64754a635a388d991f28de8e7d7b7270e550ab58f09ab7d",
+    "phase6/r_session.txt": "cc5b24fcbece670af90710435bb027e0ec478fb94f28b4c83abc99e2b54250c4",
+    "phase6/spline.csv": "58d9220a2bd6075b63166b085955616d21b81407df6aaa7b7ac3de8481c1c00d",
+    "phase6/spline.svg": "f740f4f379e11c89a13e7ee40c1d3a6a0ed42b89466ccaadd3f56c51b1be9964",
+    "phase7/audit.json": "dd586e378dd82037942e3938b1a631f83fb91384630513d48e8c1c8439b40e3b",
+    "phase8/forest.svg": "4495d00635d18a0d99452853793758c45f76688cd64a573e7c16aeb6576a4d3e",
+    "phase8/margins.csv": "38f50b4748e63cabc11a46e637c11275d1449930d027791a5835d1e19884c52a",
+    "phase8/margins.svg": "db79b5d3552bde8290e9a346548d1c1cc2d86d3aae2582c463e98e40baf5114d",
+    "phase8/nonlinearity.csv": "fc9223f4f8d1e968e0d6cb97e80b76d1bc4466b48f8e35409381c460d0056e56",
+    "phase8/selection.csv": "430c50a94930ee3a898ce69c39638b8e97eb1f6fb69f78e990e6144978c183bd",
+    "phase8/sensitivity.csv": "1f637e0f8c505026290a99ad03a7ed05d3b76c7b3d82c90685e0f074a1318ad9",
+    "phase8/verification.json": "ac6afcf9a9300b0526fe93ecb0de6dc2e1ebc86e1fd2977f26b72dad2960a6d0"
+  },
+  "mode": "published",
+  "report_sha256": "acb01abe2f0496fb38ce61d2efd0362fdce1657a864c28da23790f858d321273",
+  "sections": 12,
+  "table1_estimates": 80
+}
