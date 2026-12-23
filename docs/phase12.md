@@ -28,3 +28,7 @@ Phase 12 technical gates passed across CI #50 (container workflow) and CI #51 (c
 - [Initial advisory scan](evidence/phase12/advisories_before.json), [updated scan](evidence/phase12/advisories.json), [runtime-only scan](evidence/phase12/runtime.json), [advisory policy](evidence/phase12/policy.json), [secret-scan scope and result](evidence/phase12/secrets.json).
 
 Historical evidence is preserved byte for byte. The full optional dashboard lock changed deliberately for remediation, but the scientific dependency closure and R/base image locks did not. The residual advisory is explicitly not resolved; the policy fails on new findings or a listed fix. No public dashboard deployment is authorized or recommended. Coverage is Python only and not scientific validity; R known-answer and real-data replay checks remain separate. No claim of zero vulnerabilities, complete secret detection, history scan or clinical validation.
+
+## Subsequent confirmation — Phase 13
+
+CI #51 and #52 subsequently completed all eight jobs successfully. CI #52 reproduced the offline verification, negative cases, effective container controls, combined coverage and security/repository evidence blobs exactly. The residual optional Pillow advisory remains open; technical success is not a clean security verdict. See [final audit](final_audit.md).

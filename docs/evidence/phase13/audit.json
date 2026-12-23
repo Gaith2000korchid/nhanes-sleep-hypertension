@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-23",
+  "baseline_commit": "8d21a29f162c00f3b4d2e25c9e8c4e042e54e881",
+  "baseline_tree": "f7ba5eaf864a7bdce9aa373da76a0990ed30ffc9",
+  "scope": "Repository, published aggregate outputs, CI logs and owner-supplied local evidence; not external peer review",
+  "status": "FINALIZED_PORTFOLIO_WITH_RESERVES",
+  "visibility": "public (unchanged)",
+  "ci": [
+    {
+      "number": 51,
+      "run_id": 51363035717,
+      "success": 8,
+      "total": 8
+    },
+    {
+      "number": 52,
+      "run_id": 51364076658,
+      "success": 8,
+      "total": 8
+    }
+  ],
+  "tests_per_interpreter": 169,
+  "coverage": {
+    "test_only": 66.86674669867948,
+    "real_data": 72.66906762705082,
+    "combined": 90.67627050820329
+  },
+  "scientific": {
+    "initial_records": 9254,
+    "design_eligible": 8704,
+    "primary_complete_case": 4315,
+    "strata": 15,
+    "psus": 30,
+    "design_df": 15,
+    "m2_residual_df": 3,
+    "m3_residual_df": 0,
+    "primary_global_p": 0.6807689484,
+    "primary_short_or": 0.997,
+    "primary_long_or": 1.153,
+    "independent_covariance_cells": 824,
+    "sensitivity_contrasts": 32
+  },
+  "reproducibility": {
+    "online_processes": 8,
+    "cache_hits": 8,
+    "offline_processes": 8,
+    "offline_downloads": 0,
+    "negative_cache_tests": 2,
+    "local_evidence_provenance": "owner-supplied terminal output",
+    "local_duration_seconds": 64,
+    "local_publication_hashes_preserved": 39,
+    "ci52_online_blob": "9e86598bc3c16b2e578875f0668a2a273f052cc8"
+  },
+  "attribution": {
+    "baseline_main_commits": 60,
+    "author_logins": [
+      "Gaith2000korchid"
+    ],
+    "committer_logins": [
+      "Gaith2000korchid"
+    ],
+    "coauthor_trailers": 0,
+    "merges": 0,
+    "contributors_endpoint": "not accessible through connector; main history inspected",
+    "assistance": "AI-assisted personal portfolio project; Git attribution does not establish independent human authorship."
+  },
+  "security": {
+    "scientific_python_advisories_detected": 0,
+    "optional_dashboard_advisories": 1,
+    "unpatched_advisory": "GHSA-rr9w-vmjp-9cg9",
+    "public_deployment": false,
+    "format_secret_scan_findings": 0,
+    "system_and_r_advisory_scan": "not performed",
+    "history_secret_scan": "not performed"
+  },
+  "documentation": {
+    "license": "not selected",
+    "notebooks": "not implemented",
+    "browser_visual_review": "not independently performed"
+  },
+  "historical_evidence_count": 52,
+  "historical_evidence_git_blobs": {
+    "docs/evidence/nhanes_2017_2018_manifest.json": "33e6e5accca7d75568a9ad28441339dad94f247b",
+    "docs/evidence/phase10/verification.json": "8333daf127cd6576a01fe470ed5f137962b6dc84",
+    "docs/evidence/phase11/local_wsl.json": "2f0c6ceb0f8b0881ef74dd3828d2565958430986",
+    "docs/evidence/phase11/resume.json": "d8e55a415737b15d807dd1c8ac0cb4ecf83e9c6f",
+    "docs/evidence/phase11/workflow_verification.json": "d8c42eacb331c75c9743a9ef50dac04d2ba2d889",
+    "docs/evidence/phase12/advisories.json": "e87610dfca16c9c6e689c158d1f044f67e12ca3a",
+    "docs/evidence/phase12/advisories_before.json": "4d77f5320e48a50b31a3ce15444f2d9f334a80d1",
+    "docs/evidence/phase12/container_controls.json": "f27d0b216c08b861a9876c225b579344f30d11ed",
+    "docs/evidence/phase12/coverage_combined.json": "50ea477e507e211a22edce7fa2e69881ac0cc474",
+    "docs/evidence/phase12/negative.json": "67932fabcffa37e656dc885599990f485a0a1bd8",
+    "docs/evidence/phase12/offline_verification.json": "b742b07905cc59d0524e416fb908b4974b9408cf",
+    "docs/evidence/phase12/policy.json": "cc871b536a94a6aa1bb367ba17662f615b38ada3",
+    "docs/evidence/phase12/repository.json": "d4da4df5c9163d1fa62af29a4caf52116a001177",
+    "docs/evidence/phase12/runtime.json": "39cbe19404a88ef4257dfe8ba8b652d46159b4b7",
+    "docs/evidence/phase12/secrets.json": "909eb07c27d7e0fec020ca7849a9ff79089e4479",
+    "docs/evidence/phase3_data_quality.json": "b8f0447ba3b455ac4028fa28bdec1c0c21470b1f",
+    "docs/evidence/phase3_data_quality.md": "43c3abd7c9848285583895819e752d4e1a82236a",
+    "docs/evidence/phase4_cohort.json": "d3507aad8416d665ed2ee1eb19600b56b8b37f28",
+    "docs/evidence/phase4_cohort.md": "b5ece331ff3ba7b195c038630338226160c12bb4",
+    "docs/evidence/phase5/benchmark.svg": "88816c364075236a9ab83bcba94e4ff538312488",
+    "docs/evidence/phase5/estimates.csv": "c9142b6ff81e2654b68f94265b5b9f6912e52305",
+    "docs/evidence/phase5/prevalence.svg": "ca62b9508662b0af98eb7058bacc12db98546eb9",
+    "docs/evidence/phase5/r_session.txt": "f63f7e949444a1a16d45165057b7e4993a5ffd9a",
+    "docs/evidence/phase5/report.md": "4a52eef7372649b5fff1de95f194184fb16e395c",
+    "docs/evidence/phase5/verification.json": "1ac58dcdc83eb5500d9cc622ca1660fe2777f7e6",
+    "docs/evidence/phase6/coefficients.csv": "684affe15f433a5732e846bf08d32cf8fef51e9f",
+    "docs/evidence/phase6/diagnostics.csv": "368aba4d785dcfe24f3aefcf9dde261e5ade5d57",
+    "docs/evidence/phase6/forest.svg": "cb5e6b1888762e09d93dfd0929bba64dc1d451f5",
+    "docs/evidence/phase6/joint.csv": "e30b7c23f3492b42f19e8c7fbf6c58018a8eaae8",
+    "docs/evidence/phase6/r_session.txt": "e1cbd5237a5b6b8bd1c34709ee8e928d7f993a56",
+    "docs/evidence/phase6/report.md": "2d8cc1e14603c992d6e7e5c5e30e1ecc773797ab",
+    "docs/evidence/phase6/spline.csv": "bcabca8055453ba7d3820f9a7ff9458af3edc7e9",
+    "docs/evidence/phase6/spline.svg": "6c2701dc99f04944905f681acd3e1f3392cfc5d6",
+    "docs/evidence/phase6/spline_info.csv": "8f4762b9be32b27aa6ffb38ab7640b8e7f3e5c1a",
+    "docs/evidence/phase6/verification.json": "f786eb1400735357c38f18f57c25778650ffdcfa",
+    "docs/evidence/phase7/audit.json": "377de043b050322141b6460cdc0766a64f19e04e",
+    "docs/evidence/phase7/audit.md": "7e294e3883d951165ecb1cf2d6f5c47ac93c1920",
+    "docs/evidence/phase7/r_basis.csv": "d2a003ad29d4038420617cd2600e3ff124445e71",
+    "docs/evidence/phase7/r_covariance.csv": "d18b12eb7da2616d1d8878637596462fae1e5236",
+    "docs/evidence/phase7/replay.json": "7419b3d0e23e968ec50a2a0e89acf749a7943038",
+    "docs/evidence/phase8/diagnostics.csv": "5e3be54abb03b122dbb3ca6e7a2d6937033140e9",
+    "docs/evidence/phase8/forest.svg": "0fa0a2e331e4c5a627046c788c8c8955675b12d6",
+    "docs/evidence/phase8/margin_covariance.csv": "07b08a9cf73edc3acfc37b5046765a91d1e16252",
+    "docs/evidence/phase8/margins.csv": "d75d7b8092a430f3c6d6ba65e34f339262342e39",
+    "docs/evidence/phase8/margins.svg": "107780e50ada893ddea8a9d3906eaab92fd4cc83",
+    "docs/evidence/phase8/nonlinearity.csv": "4ced0bca2931fd5ff4ec5b81f50f82adce0851a6",
+    "docs/evidence/phase8/report.md": "469a6ce02aeae7009c19f0160812dbf94c273076",
+    "docs/evidence/phase8/selection.csv": "074e1ef1f24225690480935650366d5c2049702d",
+    "docs/evidence/phase8/sensitivity.csv": "b1cd31ae53fe59918562b7e5ffa6c6151d2178e3",
+    "docs/evidence/phase8/verification.json": "31044e2a2f29dc4473e1210d48180d88bf3b8564",
+    "docs/evidence/phase9/report.html": "c114ba21959e92e4f3e98c391918e3a53c55ec09",
+    "docs/evidence/phase9/report_manifest.json": "e28b8415dbee0187e06886a456cd94e17b251539"
+  }
+}

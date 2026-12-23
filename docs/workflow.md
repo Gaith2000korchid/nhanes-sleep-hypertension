@@ -51,3 +51,7 @@ NXF_OFFLINE=true NXF_VER=25.10.1 nextflow run main.nf -profile docker_offline \\
 ```
 
 The offline profile disables networking for the task containers and retains non-root UID, capability dropping and no-new-privileges. The seed must contain exactly six XPT files and six metadata sidecars. CI verified a fresh eight-task offline run, identical source manifest and cohort hash, all 14 CSV comparisons and rejection of missing/corrupt cache without publication. See [offline evidence](evidence/phase12/offline_verification.json), [negative checks](evidence/phase12/negative.json), [container controls](evidence/phase12/container_controls.json) and [Phase 12](phase12.md). The host and initial image build still require previously obtained software; offline workflow execution is not an offline build.
+
+## Final audit confirmation
+
+CI #51 and #52 both passed all eight jobs, including the complete connected execution, cache replay, network-disabled fresh offline execution, and rejection of missing/corrupt cache. Use a new image tag for the final revision as shown in the README. The owner-supplied local record remains Phase 11 evidence, not a local replay of Phase 12. See [final audit](final_audit.md).
