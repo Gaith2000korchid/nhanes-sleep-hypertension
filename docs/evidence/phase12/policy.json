@@ -1,0 +1,7 @@
+{
+  "dashboard_advisories": 1,
+  "policy": "Local aggregate dashboard only; no external deployment; new findings or published fixes fail the gate.",
+  "runtime_advisories": 0,
+  "status": "review_required",
+  "unpatched_dashboard_only": true
+}

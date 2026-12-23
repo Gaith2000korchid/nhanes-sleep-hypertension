@@ -1,0 +1,21 @@
+{
+  "aggregate_csv_comparisons": 14,
+  "cached_sources": 6,
+  "cohort_sha256": "e4c8b6cb1ce62fef44b578f506eadb4cda8031069730c7b1794d4bb538d314d4",
+  "completed": [
+    "ACQUIRE",
+    "AUDIT",
+    "COHORT",
+    "DESCRIBE",
+    "QUALITY",
+    "REGRESS",
+    "REPORT",
+    "SENSITIVITY"
+  ],
+  "downloaded_sources": 0,
+  "manifest_byte_identical": true,
+  "max_abs_numeric_difference": 1.000444171950221e-11,
+  "network_disabled_tasks": 8,
+  "publication_files": 38,
+  "status": "pass"
+}

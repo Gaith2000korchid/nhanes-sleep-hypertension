@@ -11,7 +11,7 @@ NXF_VER=25.10.1 nextflow run main.nf -profile docker \
   -work-dir work/nextflow -with-trace results/nextflow/trace.tsv
 ```
 
-Create results/nextflow before requesting a trace there. For changed code/dependency images use a new image tag; do not reuse a mutable image tag with a stale cache. Resume the same command with -resume, retaining .nextflow and work/nextflow. Use --raw_cache /absolute/path/to/validated/cache to read the six XPT files and their metadata sidecars without CDC access; online is default. Input hashes must match the frozen cycle. The offline option does not download data; building the container still needs package access.
+Create results/nextflow before requesting a trace there. For changed code/dependency images use a new image tag; do not reuse a mutable image tag with a stale cache. Resume the same command with -resume, retaining .nextflow and work/nextflow. Use -profile docker_offline with --raw_cache /absolute/path/to/validated/cache to read exactly the six XPT files and six metadata sidecars without CDC access; online is default. Input hashes must match the frozen cycle. The offline option does not download data; building the container still needs package access.
 
 ## DAG
 
@@ -38,3 +38,16 @@ Evidence: [workflow verification](evidence/phase11/workflow_verification.json), 
 ## Local WSL reproduction (owner-supplied logs)
 
 [Local reproduction record](evidence/phase11/local_wsl.json): on 23 December 2026 the owner built the image, executed eight processes in 64 seconds, resumed with eight cache hits and verified all 39 publication hashes. All 14 numerical comparisons passed and the cohort hash matches CI. HTML hashes differ across environments. The record is a transcription of supplied terminal evidence, not a copy of independently retrieved local files.
+
+## Phase 12 offline acceptance
+
+After building the image and obtaining the verified six-source cache, run a fresh offline workflow (do not resume the online run):
+
+```bash
+mkdir -p results/offline
+NXF_OFFLINE=true NXF_VER=25.10.1 nextflow run main.nf -profile docker_offline \\
+  --image nhanes-sleep:phase11 --raw_cache /absolute/path/to/validated/cache \\
+  --outdir results/offline -work-dir work/offline -with-trace results/offline/trace.tsv
+```
+
+The offline profile disables networking for the task containers and retains non-root UID, capability dropping and no-new-privileges. The seed must contain exactly six XPT files and six metadata sidecars. CI verified a fresh eight-task offline run, identical source manifest and cohort hash, all 14 CSV comparisons and rejection of missing/corrupt cache without publication. See [offline evidence](evidence/phase12/offline_verification.json), [negative checks](evidence/phase12/negative.json), [container controls](evidence/phase12/container_controls.json) and [Phase 12](phase12.md). The host and initial image build still require previously obtained software; offline workflow execution is not an offline build.

@@ -1,0 +1,147 @@
+{
+  "combined": {
+    "covered_branches": 473,
+    "covered_lines": 1793,
+    "excluded_lines": 0,
+    "missing_branches": 107,
+    "missing_lines": 126,
+    "num_branches": 580,
+    "num_partial_branches": 105,
+    "num_statements": 1919,
+    "percent_covered": 90.67627050820329,
+    "percent_covered_display": "91"
+  },
+  "method": "coverage.py native data combination",
+  "modules": {
+    "src/nhanes_sleep/__init__.py": {
+      "covered_branches": 0,
+      "covered_lines": 1,
+      "num_branches": 0,
+      "num_statements": 1,
+      "percent_covered": 100.0
+    },
+    "src/nhanes_sleep/cache_guard.py": {
+      "covered_branches": 6,
+      "covered_lines": 14,
+      "num_branches": 8,
+      "num_statements": 19,
+      "percent_covered": 74.07407407407408
+    },
+    "src/nhanes_sleep/cli.py": {
+      "covered_branches": 12,
+      "covered_lines": 71,
+      "num_branches": 12,
+      "num_statements": 71,
+      "percent_covered": 100.0
+    },
+    "src/nhanes_sleep/cohort.py": {
+      "covered_branches": 37,
+      "covered_lines": 226,
+      "num_branches": 46,
+      "num_statements": 235,
+      "percent_covered": 93.59430604982207
+    },
+    "src/nhanes_sleep/config.py": {
+      "covered_branches": 16,
+      "covered_lines": 36,
+      "num_branches": 16,
+      "num_statements": 36,
+      "percent_covered": 100.0
+    },
+    "src/nhanes_sleep/dashboard.py": {
+      "covered_branches": 24,
+      "covered_lines": 212,
+      "num_branches": 28,
+      "num_statements": 217,
+      "percent_covered": 96.3265306122449
+    },
+    "src/nhanes_sleep/descriptive.py": {
+      "covered_branches": 45,
+      "covered_lines": 139,
+      "num_branches": 58,
+      "num_statements": 151,
+      "percent_covered": 88.03827751196172
+    },
+    "src/nhanes_sleep/ingestion.py": {
+      "covered_branches": 54,
+      "covered_lines": 153,
+      "num_branches": 64,
+      "num_statements": 170,
+      "percent_covered": 88.46153846153847
+    },
+    "src/nhanes_sleep/quality.py": {
+      "covered_branches": 80,
+      "covered_lines": 190,
+      "num_branches": 90,
+      "num_statements": 204,
+      "percent_covered": 91.83673469387755
+    },
+    "src/nhanes_sleep/regression.py": {
+      "covered_branches": 45,
+      "covered_lines": 121,
+      "num_branches": 58,
+      "num_statements": 134,
+      "percent_covered": 86.45833333333333
+    },
+    "src/nhanes_sleep/reporting.py": {
+      "covered_branches": 42,
+      "covered_lines": 144,
+      "num_branches": 58,
+      "num_statements": 160,
+      "percent_covered": 85.3211009174312
+    },
+    "src/nhanes_sleep/sensitivity.py": {
+      "covered_branches": 36,
+      "covered_lines": 177,
+      "num_branches": 44,
+      "num_statements": 185,
+      "percent_covered": 93.01310043668123
+    },
+    "src/nhanes_sleep/sources.py": {
+      "covered_branches": 0,
+      "covered_lines": 18,
+      "num_branches": 0,
+      "num_statements": 18,
+      "percent_covered": 100.0
+    },
+    "src/nhanes_sleep/statistical_audit.py": {
+      "covered_branches": 56,
+      "covered_lines": 235,
+      "num_branches": 74,
+      "num_statements": 253,
+      "percent_covered": 88.9908256880734
+    },
+    "src/nhanes_sleep/workflow_verify.py": {
+      "covered_branches": 20,
+      "covered_lines": 56,
+      "num_branches": 24,
+      "num_statements": 65,
+      "percent_covered": 85.3932584269663
+    }
+  },
+  "real_totals": {
+    "covered_branches": 369,
+    "covered_lines": 1447,
+    "excluded_lines": 0,
+    "missing_branches": 211,
+    "missing_lines": 472,
+    "num_branches": 580,
+    "num_partial_branches": 145,
+    "num_statements": 1919,
+    "percent_covered": 72.66906762705082,
+    "percent_covered_display": "73"
+  },
+  "status": "pass",
+  "unit_totals": {
+    "covered_branches": 335,
+    "covered_lines": 1336,
+    "excluded_lines": 0,
+    "missing_branches": 245,
+    "missing_lines": 583,
+    "num_branches": 580,
+    "num_partial_branches": 85,
+    "num_statements": 1919,
+    "percent_covered": 66.86674669867948,
+    "percent_covered_display": "67"
+  }
+}

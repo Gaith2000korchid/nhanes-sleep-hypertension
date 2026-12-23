@@ -1,0 +1,9 @@
+{
+  "advisory_count": 0,
+  "findings": [],
+  "packages_checked": 6,
+  "scanner": "pip-audit 2.9.0; PyPI advisory service",
+  "scope": "locked scientific Python runtime, Linux Python 3.12",
+  "skipped": 0,
+  "status": "pass"
+}

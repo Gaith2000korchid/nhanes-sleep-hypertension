@@ -1,0 +1,16 @@
+{
+  "baseline": "c1285266a125595a7a7f2aedfea8c50df80efb57",
+  "forbidden_tracked_paths": 0,
+  "preserved_evidence_files": 42,
+  "protected_paths": 50,
+  "scientific_lock_entries_preserved": [
+    "numpy",
+    "pandas",
+    "python-dateutil",
+    "pytz",
+    "pyyaml",
+    "tzdata"
+  ],
+  "status": "pass",
+  "tracked_symlinks": 0
+}

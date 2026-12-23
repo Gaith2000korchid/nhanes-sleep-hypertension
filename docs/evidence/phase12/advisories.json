@@ -1,0 +1,16 @@
+{
+  "advisory_count": 1,
+  "findings": [
+    {
+      "fix_versions": [],
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "version": "13.0.0"
+    }
+  ],
+  "packages_checked": 36,
+  "scanner": "pip-audit 2.9.0; PyPI advisory service",
+  "scope": "locked Python runtime and dashboard, Linux Python 3.12",
+  "skipped": 0,
+  "status": "findings"
+}

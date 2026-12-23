@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: containerized scientific workflow validated on CI (Phase 11); final audit pending.**
+**Status: Phase 12 technical gates validated; optional dashboard security reserve and final audit pending.**
 
 ## Research question
 
@@ -138,4 +138,8 @@ NXF_VER=25.10.1 nextflow run main.nf -profile docker --outdir results/nextflow
 
 See [workflow documentation](docs/workflow.md) for version locks, offline inputs, cache, aggregate publication and execution checks. The workflow retains individual data only in the local work directory.
 
-Verified Phase 11 ([CI run 42](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51350705188)): full Docker build, ten locked R packages, eight Nextflow processes on real official data, all eight cached on resume, and identical publication hashes after resume. See [workflow verification](docs/evidence/phase11/workflow_verification.json) and [cache verification](docs/evidence/phase11/resume.json). All 14 aggregate CSV comparisons passed; maximum absolute numeric difference 1.00e-11. 153 tests passed on each Python interpreter. Owner-supplied [local WSL reproduction record](docs/evidence/phase11/local_wsl.json) confirms all eight processes, eight cache hits and 39 unchanged publication hashes; the optional offline Nextflow path remains to be tested.
+Verified Phase 11 ([CI run 42](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51350705188)): full Docker build, ten locked R packages, eight Nextflow processes on real official data, all eight cached on resume, and identical publication hashes after resume. See [workflow verification](docs/evidence/phase11/workflow_verification.json) and [cache verification](docs/evidence/phase11/resume.json). All 14 aggregate CSV comparisons passed; maximum absolute numeric difference 1.00e-11. 153 tests passed on each Python interpreter. Owner-supplied [local WSL reproduction record](docs/evidence/phase11/local_wsl.json) confirms all eight processes, eight cache hits and 39 unchanged publication hashes; the offline Nextflow path was verified in Phase 12.
+
+## Tests, offline execution and security (Phase 12)
+
+169 tests passed on Python 3.12 and 3.13. Test-only coverage 66.87%; real-data execution coverage 72.67%; combined statement/branch coverage 90.68% using native coverage.py data combination. The online workflow, resume, fresh network-disabled offline workflow and missing/corrupt cache rejection passed. All 42 previous evidence files and six scientific Python runtime lock entries are unchanged. The optional dashboard was updated after the advisory scan (46 to one remaining unpatched Pillow advisory; no known advisories detected in the six scientific Python runtime packages). Do not expose the dashboard publicly. See [Phase 12 methods and evidence](docs/phase12.md), [coverage](docs/evidence/phase12/coverage_combined.json), [offline verification](docs/evidence/phase12/offline_verification.json), and [CI #51](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51363035717). These checks do not constitute a comprehensive security certification or clinical validation.
