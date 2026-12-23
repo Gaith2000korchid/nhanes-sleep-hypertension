@@ -31,11 +31,14 @@ jobs:
           .venv/bin/python -m coverage report --fail-under=65
           mkdir -p results/coverage
           .venv/bin/python -m coverage json -o results/coverage/coverage.json
+          cp .coverage results/coverage/unit.coverage
           python -c "import json; d=json.load(open('results/coverage/coverage.json')); print('COVERAGE_TOTAL', json.dumps(d['totals'], sort_keys=True))"
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-${{ matrix.python }}
-          path: results/coverage/coverage.json
+          path: |
+            results/coverage/coverage.json
+            results/coverage/unit.coverage
           if-no-files-found: error
       - run: uv run --locked --python "${{ matrix.python }}" nhanes-sleep validate-config
       - name: Check ignored data paths
@@ -255,11 +258,14 @@ jobs:
           mkdir -p results/coverage
           .venv/bin/python -m coverage report
           .venv/bin/python -m coverage json -o results/coverage/real.json
+          cp .coverage results/coverage/real.coverage
           python -c "import json; d=json.load(open('results/coverage/real.json')); print('REAL_COVERAGE_TOTAL', json.dumps(d['totals'], sort_keys=True))"
       - uses: actions/upload-artifact@v4
         with:
           name: real-data-coverage
-          path: results/coverage/real.json
+          path: |
+            results/coverage/real.json
+            results/coverage/real.coverage
           if-no-files-found: error
 
   reporting:
@@ -537,8 +543,14 @@ jobs:
           path: /tmp/real-coverage
       - name: Combine execution coverage without double-counting
         run: |
+          python -m pip install coverage==7.10.7
+          cp /tmp/unit-coverage/unit.coverage .coverage.unit
+          cp /tmp/real-coverage/real.coverage .coverage.real
+          python -m coverage combine --keep
+          python -m coverage report --fail-under=80
+          python -m coverage json -o /tmp/native-combined.json
           python packaging/combine_coverage.py /tmp/unit-coverage/coverage.json \
-            /tmp/real-coverage/real.json /tmp/coverage_combined.json
+            /tmp/real-coverage/real.json /tmp/native-combined.json /tmp/coverage_combined.json
           echo "P12_BLOB coverage_combined.json $(git hash-object /tmp/coverage_combined.json)"
           sed 's/^/P12_coverage_combined.json: /' /tmp/coverage_combined.json
       - uses: actions/upload-artifact@v4
