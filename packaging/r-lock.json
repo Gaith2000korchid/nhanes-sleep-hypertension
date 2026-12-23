@@ -44,6 +44,27 @@
       "bytes": 1892159
     },
     {
+      "package": "minqa",
+      "version": "1.2.8",
+      "url": "https://cran.r-project.org/src/contrib/minqa_1.2.8.tar.gz",
+      "sha256": "5941e4b9b01978fc6d9fe24e6ca60cca66883fe9fa6ff3cbfa32aa1ac9db5467",
+      "bytes": 54644
+    },
+    {
+      "package": "numDeriv",
+      "version": "2016.8-1.1",
+      "url": "https://cran.r-project.org/src/contrib/numDeriv_2016.8-1.1.tar.gz",
+      "sha256": "d8c4d19ff9aeb31b0c628bd4a16378e51c1c9a3813b525469a31fe89af00b345",
+      "bytes": 76053
+    },
+    {
+      "package": "RcppArmadillo",
+      "version": "15.8.1-1",
+      "url": "https://cran.r-project.org/src/contrib/RcppArmadillo_15.8.1-1.tar.gz",
+      "sha256": "f813f89858a39a73b18410c73e9679408d584490d8a2335d51bb5c6f380f5a2d",
+      "bytes": 1102525
+    },
+    {
       "package": "survey",
       "version": "4.5",
       "url": "https://cran.r-project.org/src/contrib/survey_4.5.tar.gz",

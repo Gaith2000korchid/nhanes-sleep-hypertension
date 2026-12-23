@@ -2,7 +2,7 @@
 
 ## Requirements and reproducible execution
 
-Linux/amd64 (on Windows, use WSL2 and Docker Desktop with WSL integration), Docker, Java 17+ and Nextflow 25.10.1. The analysis runtime contains Python 3.12.12, uv 0.10.0, R 4.5.2 and seven checksummed CRAN source packages. Both Docker bases are pinned by digest in the Dockerfile and packaging/base-images.json. Python runtime dependencies come from uv.lock, without dashboard or test dependencies. R packages are installed from the exact archive bytes in packaging/r-lock.json and loaded namespace closure is checked. R base/system libraries are inherited from the immutable Rocker image; the built image is not claimed to be bit-identical across builds.
+Linux/amd64 (on Windows, use WSL2 and Docker Desktop with WSL integration), Docker, Java 17+ and Nextflow 25.10.1. The analysis runtime contains Python 3.12.12, uv 0.10.0, R 4.5.2 and ten checksummed CRAN source packages. Both Docker bases are pinned by digest in the Dockerfile and packaging/base-images.json. Python runtime dependencies come from uv.lock, without dashboard or test dependencies. R packages are installed from the exact archive bytes in packaging/r-lock.json and loaded namespace and recursive installation dependency closure are checked. R base/system libraries are inherited from the immutable Rocker image; the built image is not claimed to be bit-identical across builds.
 
 ```bash
 docker build --platform linux/amd64 -t nhanes-sleep:phase11 .
@@ -22,3 +22,7 @@ Each stage receives source, relevant configuration, references, and upstream fil
 CI builds the pinned image, executes all eight tasks on official data, verifies the aggregate publication, reruns with -resume, checks eight CACHED statuses and identical publication hashes. No image push, registry release, or public deployment. Streamlit stays a separate optional Python group.
 
 Nextflow reference: https://www.nextflow.io/docs/latest/process.html ; cache and resume: https://www.nextflow.io/docs/latest/cache-and-resume.html .
+
+## Build correction
+
+CI #39 and a local WSL build failed because the original R lock missed three installation dependencies of survey (minqa, numDeriv and RcppArmadillo). Their exact versions match the successful non-container CI installation. The replacement lock includes ten packages; resolution run 51346796646 verified all seven original archive hashes remained identical. Container execution acceptance still requires a successful full CI run.

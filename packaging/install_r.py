@@ -51,8 +51,12 @@ def install(lock):
     }}
     library(survey)
     base <- rownames(installed.packages(priority="base"))
-    extra <- setdiff(loadedNamespaces(), c(base,names))
-    stopifnot(length(extra)==0)
+    dependency_db <- installed.packages()
+    required <- unique(unlist(tools::package_dependencies(
+      "survey", db=dependency_db, which=c("Depends","Imports","LinkingTo"),
+      recursive=TRUE)))
+    extra <- setdiff(c(loadedNamespaces(),required), c("R",base,names))
+    if (length(extra)) stop("Unlocked R dependencies: ",paste(extra,collapse=", "))
     print(sessionInfo())
     cat("R_LOCK_VERIFIED", length(names), "\\n")
     """

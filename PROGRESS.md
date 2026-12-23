@@ -177,3 +177,7 @@
 ## 2026-12-23 — Phase 11 implementation
 
 - Baseline 754f939e5fc7625494ff2a732a8c0eb1a8d146e8, CI #36 SUCCESS. Resolver d3146d56fe01f11fcd06b76291b3ecd5e7e6c933, run 51320992992 succeeded; seven exact CRAN source SHA-256s and immutable base image digests resolved, Git blobs verified. Added Docker analysis runtime, Nextflow DSL2 eight stages, aggregate-only publication, comparison against frozen results, cache trace check and CI. Phase 11 IMPLEMENTED, awaiting container execution. No prior evidence changed.
+
+## 2026-12-23 — Phase 11 dependency correction
+
+- CI #39 container build failed at survey installation: minqa, numDeriv and RcppArmadillo were absent from the initial lock (the session namespace list did not capture all installation dependencies). Local WSL Docker build also failed at the same Dockerfile step. The non-container CI #39 real pipeline succeeded and installed minqa 1.2.8, numDeriv 2016.8-1.1 and RcppArmadillo 15.8.1-1. Added these exact versions; resolution run 51346796646 SUCCESS, all seven existing archive hashes verified unchanged. New lock blob 77dd145a451ec4dea8ca6c9be13c65eb88d0052d. Added explicit recursive dependency closure check. No scientific evidence changed. Phase 11 remains IMPLEMENTED pending full container CI and resume.
