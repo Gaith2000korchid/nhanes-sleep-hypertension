@@ -99,3 +99,7 @@ Verified Phase 6 ([CI run 22](https://github.com/Gaith2000korchid/nhanes-sleep-h
 `uv run --locked python -m nhanes_sleep.statistical_audit` checks the full survey covariance, coefficient inference, Wald tests and spline contrasts against Phase 6 evidence. See [audit methods](docs/statistical_audit.md).
 
 Verified Phase 7 ([CI run 26](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51304200536)): six models, 64 coefficients, 824 covariance matrix entries and 43 spline contrasts passed the independent Python audit. Maximum absolute differences: covariance 1.88e-13, coefficient inference 1.03e-12, joint Wald tests 3.44e-14, spline inference 2.41e-13. Python independently reconstructs the GLM stored working-weight convention; exact-limit covariance discrepancy is separately recorded, at most 2.96e-7. The published Phase 6 estimates are unchanged. See [audit report](docs/evidence/phase7/audit.md), [machine-readable audit](docs/evidence/phase7/audit.json), and [cross-run replay](docs/evidence/phase7/replay.json). M3 remains exploratory with zero residual df; numerical agreement does not establish a causal or externally validated association.
+
+## Sensitivity and marginal prevalence (Phase 8)
+
+Run `uv run --locked python -m nhanes_sleep.sensitivity` after cohort construction. See [methods](docs/sensitivity.md).

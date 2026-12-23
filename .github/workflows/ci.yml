@@ -39,7 +39,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: checks
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -199,4 +199,27 @@ jobs:
         with:
           name: nhanes-statistical-audit
           path: results/statistical_audit/
+          if-no-files-found: error
+
+      - name: R sensitivity known-answer checks
+        run: Rscript analysis/survey_sensitivity.R --self-test
+      - name: Real sensitivity analysis and deterministic replay
+        run: |
+          uv run --locked --python 3.12 python -m nhanes_sleep.sensitivity
+          cp -r results/sensitivity /tmp/first_sensitivity
+          uv run --locked --python 3.12 python -m nhanes_sleep.sensitivity
+          for f in sensitivity.csv diagnostics.csv nonlinearity.csv margins.csv margin_covariance.csv selection.csv verification.json report.md forest.svg; do
+            cmp "/tmp/first_sensitivity/$f" "results/sensitivity/$f"
+          done
+          test -z "$(git ls-files data results)"
+      - name: Emit verified aggregate sensitivity evidence
+        run: |
+          for f in sensitivity.csv diagnostics.csv nonlinearity.csv margins.csv margin_covariance.csv selection.csv verification.json report.md forest.svg; do
+            echo "SENS_BLOB $f $(git hash-object "results/sensitivity/$f")"
+            sed "s/^/SENS_$f: /" "results/sensitivity/$f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-sensitivity
+          path: results/sensitivity/
           if-no-files-found: error
