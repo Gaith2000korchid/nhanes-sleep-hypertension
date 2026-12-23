@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/platform-audit.yml'
       - 'packaging/audit_platform.py'
+      - 'packaging/ubuntu_security_update.sh'
       - 'Dockerfile'
       - 'packaging/r-lock.json'
       - 'uv.lock'

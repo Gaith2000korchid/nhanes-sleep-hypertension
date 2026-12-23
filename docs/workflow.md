@@ -59,3 +59,5 @@ CI #51 and #52 both passed all eight jobs, including the complete connected exec
 ## Additional runtime security update
 
 The default Dockerfile now applies the verified signed Ubuntu snapshot update after compilation, with an exact package-inventory SHA-256 gate. Candidate run 51378183689 reproduced all 14 aggregate CSV comparisons and the cohort hash with the original Python/R versions. Rebuild under a new image tag. The original base-image digests and historical scientific records remain unchanged; the latest full main CI for the updated default is pending. The separate pruned-image candidate is not yet adopted. See [security review](security_review.md).
+
+The pruned candidate was subsequently verified twice and promoted to the default Dockerfile. The scientific runtime versions and all reference outputs remain unchanged. The final package inventory is pinned by SHA-256. See the [security review](security_review.md) for the residual advisory risk and CI evidence.

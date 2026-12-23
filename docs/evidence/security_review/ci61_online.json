@@ -1,0 +1,68 @@
+{
+  "absolute_tolerance": 1e-08,
+  "aggregate_csv_comparisons": {
+    "descriptive/estimates.csv": {
+      "max_abs_numeric_difference": 0.0,
+      "rows": 91
+    },
+    "regression/coefficients.csv": {
+      "max_abs_numeric_difference": 9.947598300641403e-14,
+      "rows": 64
+    },
+    "regression/diagnostics.csv": {
+      "max_abs_numeric_difference": 1.000444171950221e-11,
+      "rows": 6
+    },
+    "regression/joint.csv": {
+      "max_abs_numeric_difference": 1.9984014443252818e-15,
+      "rows": 6
+    },
+    "regression/spline.csv": {
+      "max_abs_numeric_difference": 9.992007221626409e-15,
+      "rows": 43
+    },
+    "regression/spline_info.csv": {
+      "max_abs_numeric_difference": 0.0,
+      "rows": 1
+    },
+    "sensitivity/diagnostics.csv": {
+      "max_abs_numeric_difference": 1.021405182655144e-14,
+      "rows": 16
+    },
+    "sensitivity/margin_covariance.csv": {
+      "max_abs_numeric_difference": 0.0,
+      "rows": 3
+    },
+    "sensitivity/margins.csv": {
+      "max_abs_numeric_difference": 0.0,
+      "rows": 5
+    },
+    "sensitivity/nonlinearity.csv": {
+      "max_abs_numeric_difference": 3.9968028886505635e-15,
+      "rows": 1
+    },
+    "sensitivity/selection.csv": {
+      "max_abs_numeric_difference": 0.0,
+      "rows": 3
+    },
+    "sensitivity/sensitivity.csv": {
+      "max_abs_numeric_difference": 9.992007221626409e-15,
+      "rows": 32
+    },
+    "statistical_audit/r_basis.csv": {
+      "max_abs_numeric_difference": 9.992007221626409e-16,
+      "rows": 43
+    },
+    "statistical_audit/r_covariance.csv": {
+      "max_abs_numeric_difference": 9.992007221626409e-16,
+      "rows": 824
+    }
+  },
+  "cohort_sha256": "e4c8b6cb1ce62fef44b578f506eadb4cda8031069730c7b1794d4bb538d314d4",
+  "publication_files": 38,
+  "relative_tolerance": 1e-06,
+  "report_inputs": 22,
+  "report_sha256": "a639bd085daf3aa61c4f5dcdb3cd56085c6eb38629d83c33ba1679910df772f0",
+  "source_count": 6,
+  "status": "pass"
+}

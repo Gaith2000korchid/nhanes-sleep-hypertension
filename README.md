@@ -54,7 +54,7 @@ Nextflow DSL2 orchestrates the eight tasks using an isolated Docker runtime. Pyt
 
 ## Reproduce the analysis
 
-Requirements: Linux/amd64 or Windows WSL2 with Docker integration, Java 17+ (CI uses 21), Nextflow **25.10.1**. The image pins Python 3.12.12, R 4.5.2, ten checksummed CRAN packages and base image digests. The build requires network access. The security review adds a signed Ubuntu snapshot (20261223T000000Z) and exact package-inventory hash, verified in a scientific reproduction candidate. See [security review](docs/security_review.md).
+Requirements: Linux/amd64 or Windows WSL2 with Docker integration, Java 17+ (CI uses 21), Nextflow **25.10.1**. The image pins Python 3.12.12, R 4.5.2, ten checksummed CRAN packages and base image digests. The build requires network access. The security review adds a signed Ubuntu snapshot (20261223T000000Z), removes unused kernel headers after compilation and verifies both package-inventory hashes. Two independent pruned candidates passed scientific reproduction. See [security review](docs/security_review.md).
 
 From the repository root:
 

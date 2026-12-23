@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-23",
+  "status": "pruned_candidate_verified_twice",
+  "runs": [
+    {
+      "run": 51379732410,
+      "job": 158746025755,
+      "blob": "15a53e1e0aa130e56ba4f46a9102ac8e4b1aa1e1",
+      "status": "pass",
+      "comparisons": 14,
+      "max": 1.000444171950221e-11,
+      "cohort": "e4c8b6cb1ce62fef44b578f506eadb4cda8031069730c7b1794d4bb538d314d4"
+    },
+    {
+      "run": 51380454698,
+      "job": 158748526078,
+      "blob": "08dde756cca62c577b2af1c636325303047f4a4e",
+      "status": "pass",
+      "comparisons": 14,
+      "max": 1.000444171950221e-11,
+      "cohort": "e4c8b6cb1ce62fef44b578f506eadb4cda8031069730c7b1794d4bb538d314d4"
+    },
+    {
+      "run": 51380454872,
+      "job": 158748935054,
+      "blob": "96cf28bbeecba1b73bbf81ec7bd1c7eb80dd9ceb",
+      "status": "pass",
+      "comparisons": 14,
+      "max": 1.000444171950221e-11,
+      "cohort": "e4c8b6cb1ce62fef44b578f506eadb4cda8031069730c7b1794d4bb538d314d4"
+    }
+  ],
+  "inventory_sha256": "af56e55e88defe4293fc57c9692a7f4dd54c2d138d1b19ccc31f77962c962672",
+  "inventory_git_blob": "b86e13e36a9f2d1f36cd58dbd620c0e3b92c18a8",
+  "linux": {
+    "packages_scanned": 261,
+    "records": 255,
+    "critical": 0,
+    "high": 0,
+    "medium": 244,
+    "low": 11,
+    "fix_available": 0
+  },
+  "cran": {
+    "queried_nonbase_versions": 22,
+    "findings": 0
+  },
+  "optional_dashboard_advisories": 1,
+  "scope": "transcription of CI summaries; exact numerical records separately preserved; advisory coverage limited"
+}
