@@ -1,0 +1,64 @@
+name: Platform security audit
+on:
+  push:
+    paths:
+      - '.github/workflows/platform-audit.yml'
+      - 'packaging/audit_platform.py'
+      - 'Dockerfile'
+      - 'packaging/r-lock.json'
+      - 'uv.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact scientific image
+        run: docker build --platform linux/amd64 -t nhanes-audit:$GITHUB_SHA .
+      - name: Scan actual Ubuntu package inventory
+        run: |
+          set -euo pipefail
+          mkdir -p results/platform /tmp/trivy-cache /tmp/image-scan
+          docker save "nhanes-audit:$GITHUB_SHA" -o /tmp/image-scan/image.tar
+          docker pull aquasec/trivy:0.77.0
+          scanner=$(docker image inspect aquasec/trivy:0.77.0 --format '{{index .RepoDigests 0}}')
+          docker run --rm "$scanner" --version
+          docker run --rm -v /tmp/image-scan:/scan:ro -v /tmp/trivy-cache:/root/.cache \
+            "$scanner" image --input /scan/image.tar --scanners vuln --pkg-types os \
+            --list-all-pkgs --format json --exit-code 0 > /tmp/trivy-report.json
+          python -c 'import json; d=json.load(open("/tmp/trivy-report.json")); print("TRIVY_OS", d.get("Metadata",{}).get("OS"))'
+          printf '%s\n' "$scanner" > results/platform/scanner.txt
+      - name: Query CRAN and summarize Ubuntu findings
+        run: python packaging/audit_platform.py "nhanes-audit:$GITHUB_SHA" /tmp/trivy-report.json results/platform
+      - name: Emit platform audit summaries and exact evidence hashes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ("linux", "cran"):
+              d=json.loads(Path(f"results/platform/{name}.json").read_text())
+              print("PLATFORM_SUMMARY", name, json.dumps({k:v for k,v in d.items() if k not in ("findings","inventory")}))
+          PY
+          for f in linux.json cran.json scanner.txt; do
+            echo "PLATFORM_BLOB $f $(git hash-object "results/platform/$f")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platform-security-audit
+          path: |
+            results/platform/
+            /tmp/trivy-report.json
+          if-no-files-found: error
+      - name: Fail on unresolved platform findings
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ("linux", "cran"):
+              d=json.loads(Path(f"results/platform/{name}.json").read_text())
+              if d["status"] != "pass":
+                  raise SystemExit(f"{name}: unresolved advisory findings; review required")
+          PY

@@ -479,6 +479,7 @@ jobs:
         run: |
           detect-secrets scan --no-verify --disable-plugin HexHighEntropyString \
             --disable-plugin Base64HighEntropyString > /tmp/secret-scan.json
+          python packaging/diagnose_secret_scan.py /tmp/secret-scan.json
           python - <<'PY'
           import json
           from pathlib import Path

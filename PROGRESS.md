@@ -216,3 +216,7 @@
 - Reviewed protocol, R survey design and model diagnostics, Python audit and sensitivity evidence, official CDC sources, attribution and data boundaries. Main baseline history: 60 commits, all author and committer logins Gaith2000korchid, no co-author trailers. Contributors endpoint unavailable. All 52 pre-Phase-13 evidence blobs preserved. No statistical code, configuration, dependencies or scientific outputs modified.
 - Replaced planned-language README with final research question/results, architecture, quickstart, evidence, limitations and responsible use. Final audit and baseline inventory published; no visibility, license, registry or release-tag change. Jupyter was not implemented. Local WSL proof applies to Phase 11; offline execution is verified in CI. Security reserve remains: one optional unpatched advisory, no OS/R or full secret/history scan.
 - Phase 13 FINALIZED_PORTFOLIO_WITH_RESERVES; Phase 0 provisional; Phase 12 technical acceptance with security reserve; not external scientific peer review or clinical validation. Final documentation commit CI must be checked separately.
+
+## Additional final security review
+
+CI #53/#54 reported one format-based scanner hit in immutable phase13/audit.json. Added sanitized diagnostic without suppressing the finding, and a separate actual-image Ubuntu/CRAN advisory audit with fail-on-findings gate. Pillow official advisory still has no listed fixed release. No evidence, scientific code, runtime lock, or visibility changed. Pending CI results.
