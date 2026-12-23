@@ -46,3 +46,7 @@ dist/
 
 # Nextflow execution metadata (local only).
 .nextflow.log*
+
+.coverage
+.coverage.*
+htmlcov/

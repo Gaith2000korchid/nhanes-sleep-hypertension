@@ -24,7 +24,19 @@ jobs:
       - name: Verify selected Python
         run: uv run --locked --python "${{ matrix.python }}" python -c "import sys; assert '.'.join(map(str, sys.version_info[:2])) == '${{ matrix.python }}'; print(sys.version)"
       - run: uv run --locked --python "${{ matrix.python }}" ruff check .
-      - run: uv run --locked --python "${{ matrix.python }}" pytest -q
+      - name: Measure Python statement and branch coverage
+        run: |
+          uv pip install --python .venv/bin/python --no-deps coverage==7.10.7
+          .venv/bin/python -m coverage run --branch --source=nhanes_sleep -m pytest -q
+          .venv/bin/python -m coverage report --fail-under=60
+          mkdir -p results/coverage
+          .venv/bin/python -m coverage json -o results/coverage/coverage.json
+          python -c "import json; d=json.load(open('results/coverage/coverage.json')); print('COVERAGE_TOTAL', json.dumps(d['totals'], sort_keys=True))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.python }}
+          path: results/coverage/coverage.json
+          if-no-files-found: error
       - run: uv run --locked --python "${{ matrix.python }}" nhanes-sleep validate-config
       - name: Check ignored data paths
         run: git check-ignore data/raw/demo.xpt data/raw/2017-2018/DEMO_J.metadata.json data/processed/cohort.parquet data/processed/merged_raw.csv results/qc/data_quality.json results/tables/table.csv .env
@@ -348,6 +360,61 @@ jobs:
           sha256sum --check /tmp/first-publication.sha256
           python packaging/verify_trace.py results/nextflow/trace-first.tsv results/nextflow/trace-resume.tsv results/nextflow/resume.json
           test -z "$(git ls-files data results work)"
+      - name: Execute fresh offline workflow with network disabled
+        run: |
+          mkdir -p results/offline
+          python - <<'PY'
+          import csv
+          import shutil
+          from pathlib import Path
+          with open("results/nextflow/trace-first.tsv") as handle:
+              task = next(r for r in csv.DictReader(handle, delimiter="\t") if r["name"] == "ACQUIRE")
+          matches = list(Path("work/nextflow").glob(task["hash"] + "*/raw"))
+          assert len(matches) == 1
+          shutil.copytree(matches[0], "work/offline-seed")
+          PY
+          NXF_OFFLINE=true nextflow run main.nf -profile docker_offline --image "nhanes-sleep:$GITHUB_SHA" \
+            --raw_cache "$PWD/work/offline-seed" --outdir results/offline \
+            -work-dir work/offline -with-trace results/offline/trace.tsv
+          python packaging/verify_offline.py work/offline results/offline/trace.tsv \
+            results/offline/publication results/nextflow/publication results/offline/verification.json
+      - name: Reject incomplete and corrupt offline data
+        run: |
+          set -euo pipefail
+          for kind in missing corrupt; do
+            cp -a work/offline-seed "work/negative-$kind"
+            if [ "$kind" = missing ]; then
+              rm "work/negative-$kind/DEMO_J.metadata.json"
+              expected="Offline seed file set mismatch"
+            else
+              printf 'invalid synthetic content' > "work/negative-$kind/DEMO_J.xpt"
+              expected="cache integrity mismatch"
+            fi
+            if NXF_OFFLINE=true nextflow run main.nf -profile docker_offline --image "nhanes-sleep:$GITHUB_SHA" \
+              --raw_cache "$PWD/work/negative-$kind" --outdir "results/negative-$kind" \
+              -work-dir "work/failed-$kind" > "/tmp/negative-$kind.log" 2>&1; then
+              echo "Unexpected success for $kind"; exit 1
+            fi
+            grep -q "$expected" "/tmp/negative-$kind.log"
+            test ! -e "results/negative-$kind/publication"
+            echo "OFFLINE_REJECTED $kind"
+          done
+          echo '{"status":"pass","rejected":["missing","corrupt"],"published_on_failure":false}' > results/offline/negative.json
+      - name: Emit phase 12 offline evidence
+        run: |
+          for f in verification.json negative.json; do
+            p="results/offline/$f"
+            echo "P12_BLOB $f $(git hash-object "$p")"
+            sed "s/^/P12_$f: /" "$p"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-offline-verification
+          path: |
+            results/offline/verification.json
+            results/offline/negative.json
+            results/offline/trace.tsv
+          if-no-files-found: error
       - name: Emit verified workflow evidence
         run: |
           for f in workflow_verification.json resume.json; do

@@ -10,6 +10,7 @@ import pytest
 
 from nhanes_sleep import quality
 from nhanes_sleep.cli import main
+from nhanes_sleep.cohort import derive, summarize
 from nhanes_sleep.quality import QualityError, merge_sources, run_quality
 from nhanes_sleep.sources import SOURCES
 
@@ -258,3 +259,30 @@ def test_frozen_codebook_mismatch_is_rejected(frames):
     _, report = merge_sources(frames, SMALL)
     with pytest.raises(QualityError, match="codebook mismatch"):
         quality._validate_frozen_diagnostics(report)
+
+def test_synthetic_merge_to_cohort_integration(frames):
+    """Known-answer join-to-derivation flow; no real records or production count bypass."""
+    frames["DEMO_J"]["SDMVPSU"] = [1., 1., 2.]
+    frames["DEMO_J"]["RIDEXPRG"] = float("nan")
+    frames["SLQ_J"]["SLD012"] = [6.5, 8.]
+    frames["SLQ_J"]["SLD013"] = [8., 8.]
+    frames["BPQ_J"]["BPQ020"] = 2.
+    frames["BPQ_J"]["BPQ040A"] = float("nan")
+    frames["BPQ_J"]["BPQ050A"] = float("nan")
+    frames["SMQ_J"]["SMQ020"] = 2.
+    frames["SMQ_J"]["SMQ040"] = float("nan")
+    frames["BMX_J"]["BMXBMI"] = 25.
+    for i in range(1, 5):
+        frames["BPX_J"][f"BPXSY{i}"] = float("nan")
+        frames["BPX_J"][f"BPXDI{i}"] = float("nan")
+    frames["BPX_J"]["BPXSY1"] = [130., 120.]
+    frames["BPX_J"]["BPXDI1"] = [70., 70.]
+    merged, qc = merge_sources(frames, SMALL)
+    cohort = derive(merged)
+    summary = summarize(cohort)
+    assert qc["merge"]["unique_seqn"] == summary["rows_retained"] == 3
+    assert cohort["SEQN"].tolist() == [1, 2, 3]
+    assert cohort["primary_complete_case"].tolist() == [True, False, False]
+    assert cohort.loc[0, "hypertension_130_80"] == 1
+    assert cohort.loc[0, "sleep_weekday_category"] == "short"
+    assert summary["domains"]["primary_complete_case"]["n"] == 1

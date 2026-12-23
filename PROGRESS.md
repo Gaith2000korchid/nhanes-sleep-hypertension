@@ -192,3 +192,7 @@
 ## 2026-12-23 — Phase 11 local reproduction
 
 - Owner supplied WSL terminal logs: Docker build successful, R_LOCK_VERIFIED 10, Python 3.12.12 and pandas 2.2.3; Nextflow 25.10.1 completed all eight tasks in 64 seconds. All 14 CSV comparisons passed, cohort hash identical to CI #42, maximum absolute difference 1.000444171950221e-11. Resume: eight cached tasks, NEXTFLOW_RESUME_PASS 8; all 39 publication hashes OK. Record is a transcription of owner-supplied logs, not independently retrieved local files. HTML hash differs across machines; no claim of byte-identical cross-machine report. See docs/evidence/phase11/local_wsl.json. CI #43 also succeeded. Phase 12 started; no scientific evidence altered.
+
+## 2026-12-23 — Phase 12 implementation
+
+- Added test-only coverage measurement with an initial 60% combined branch/statement floor; synthetic merge-to-cohort integration, strict offline seed layout, task-identity and exit-status checks, isolated network-disabled Nextflow execution and two negative offline runs. All prior statistical tolerances and evidence unchanged. Phase 12 IMPLEMENTED, pending CI.

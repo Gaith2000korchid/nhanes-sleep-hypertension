@@ -16,7 +16,7 @@ process ACQUIRE {
 
     script:
     def acquire = acquisition_mode == 'offline' ?
-        'cp -a seed/. raw/; offline=--offline' : 'offline=""'
+        'python -m nhanes_sleep.cache_guard seed; cp -a seed/. raw/; offline=--offline' : 'offline=""'
     """
     export PYTHONPATH="\$PWD/src"
     mkdir -p raw
