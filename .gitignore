@@ -31,3 +31,7 @@ dist/
 !docs/evidence/phase6/joint.csv
 !docs/evidence/phase6/spline.csv
 !docs/evidence/phase6/spline_info.csv
+
+# Verified aggregate Phase 7 covariance and public spline-grid evidence only.
+!docs/evidence/phase7/r_covariance.csv
+!docs/evidence/phase7/r_basis.csv

@@ -1,0 +1,85 @@
+{
+  "absolute_tolerance": 1e-08,
+  "coefficient_count": 64,
+  "covariance_cells": 824,
+  "design_df": 15,
+  "models": [
+    {
+      "covariance_cells": 9,
+      "covariance_rank": 3,
+      "max_abs_covariance_error": 6.331740687315346e-17,
+      "max_abs_exact_limit_covariance_difference": 6.765421556309548e-17,
+      "max_abs_inference_error": 3.9968028886505635e-15,
+      "max_abs_wald_error": 8.881784197001252e-16,
+      "model": "M0",
+      "n": 4315,
+      "parameters": 3,
+      "residual_df": 13
+    },
+    {
+      "covariance_cells": 25,
+      "covariance_rank": 5,
+      "max_abs_covariance_error": 1.6653345369377348e-16,
+      "max_abs_exact_limit_covariance_difference": 2.0855340836668096e-08,
+      "max_abs_inference_error": 7.771561172376096e-15,
+      "max_abs_wald_error": 3.441691376337985e-14,
+      "model": "M1",
+      "n": 4315,
+      "parameters": 5,
+      "residual_df": 11
+    },
+    {
+      "covariance_cells": 169,
+      "covariance_rank": 13,
+      "max_abs_covariance_error": 3.0912772341906702e-15,
+      "max_abs_exact_limit_covariance_difference": 7.495708770344223e-08,
+      "max_abs_inference_error": 4.8405723873656825e-14,
+      "max_abs_wald_error": 1.1823875212257917e-14,
+      "model": "M2",
+      "n": 4315,
+      "parameters": 13,
+      "residual_df": 3
+    },
+    {
+      "covariance_cells": 169,
+      "covariance_rank": 13,
+      "max_abs_covariance_error": 2.7634144972310537e-15,
+      "max_abs_exact_limit_covariance_difference": 7.579895382192614e-08,
+      "max_abs_inference_error": 4.7684078907650473e-14,
+      "max_abs_wald_error": 1.1934897514720433e-14,
+      "model": "M2_extended",
+      "n": 4262,
+      "parameters": 13,
+      "residual_df": 3
+    },
+    {
+      "covariance_cells": 256,
+      "covariance_rank": 15,
+      "max_abs_covariance_error": 1.021405182655144e-14,
+      "max_abs_exact_limit_covariance_difference": 4.4851774072540707e-08,
+      "max_abs_inference_error": 3.752553823233029e-14,
+      "max_abs_wald_error": 2.7533531010703882e-14,
+      "model": "M3",
+      "n": 4262,
+      "parameters": 16,
+      "residual_df": 0
+    },
+    {
+      "covariance_cells": 196,
+      "covariance_rank": 14,
+      "max_abs_basis_error": 1.582067810090848e-15,
+      "max_abs_covariance_error": 1.8829382497642655e-13,
+      "max_abs_exact_limit_covariance_difference": 2.963438530678708e-07,
+      "max_abs_inference_error": 1.0267342531733448e-12,
+      "max_abs_spline_error": 2.4069635173873394e-13,
+      "max_abs_wald_error": 1.4654943925052066e-14,
+      "model": "M4",
+      "n": 4285,
+      "parameters": 14,
+      "residual_df": 2,
+      "spline_grid_points": 43
+    }
+  ],
+  "relative_tolerance": 1e-06,
+  "status": "pass"
+}
