@@ -25,6 +25,11 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           original=Path("Dockerfile").read_text()
+          # Remove the already-promoted update when building the separate prune candidate.
+          start=original.find("COPY packaging/ubuntu_security_update.sh /opt/packaging/")
+          if start >= 0:
+              end=original.index("WORKDIR /workspace", start)
+              original=original[:start]+original[end:]
           needle="WORKDIR /workspace"
           assert original.count(needle)==1
           replacement="COPY packaging/ubuntu_security_overlay.sh /opt/packaging/\nRUN sh /opt/packaging/ubuntu_security_overlay.sh\n"+needle

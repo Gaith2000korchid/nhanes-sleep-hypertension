@@ -4,7 +4,7 @@
 
 A personal research portfolio project using the public NHANES 2017–2018 survey. It combines a transparent epidemiological analysis with a reproducible Python/R workflow, from official source files to audited aggregate results.
 
-**Status (23 December 2026): portfolio finalized; technical acceptance passed, with a documented security reserve for the optional local dashboard.** This is not a peer-reviewed study, a clinical tool or a predictive model.
+**Status (23 December 2026): scientific portfolio finalized; security review remains open for the optional local dashboard and unpatched Linux advisories.** This is not a peer-reviewed study, a clinical tool or a predictive model.
 
 [Scientific report (HTML)](docs/evidence/phase9/report.html) · [Final audit](docs/final_audit.md) · [Analysis protocol](docs/statistical_analysis_plan.md) · [Execution guide](docs/workflow.md) · [CI #52](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51364076658)
 
@@ -54,7 +54,7 @@ Nextflow DSL2 orchestrates the eight tasks using an isolated Docker runtime. Pyt
 
 ## Reproduce the analysis
 
-Requirements: Linux/amd64 or Windows WSL2 with Docker integration, Java 17+ (CI uses 21), Nextflow **25.10.1**. The image pins Python 3.12.12, R 4.5.2, ten checksummed CRAN packages and base image digests. The build requires network access.
+Requirements: Linux/amd64 or Windows WSL2 with Docker integration, Java 17+ (CI uses 21), Nextflow **25.10.1**. The image pins Python 3.12.12, R 4.5.2, ten checksummed CRAN packages and base image digests. The build requires network access. The security review adds a signed Ubuntu snapshot (20261223T000000Z) and exact package-inventory hash, verified in a scientific reproduction candidate. See [security review](docs/security_review.md).
 
 From the repository root:
 
@@ -106,7 +106,7 @@ Seven views provide descriptive estimates, regression, splines, sensitivity anal
 | Local WSL | Owner-supplied logs: 64 s, eight tasks, eight cache hits, 39 unchanged publication hashes |
 | CI | [Run 51](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51363035717) and [run 52](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51364076658): 8/8 jobs each |
 
-Coverage is not scientific validity and is limited to the instrumented Python package. Numerical agreement is not a claim of byte-identical HTML across machines. The one unresolved dashboard advisory and the limits of the security scans are recorded in [Phase 12](docs/phase12.md).
+Coverage is not scientific validity and is limited to the instrumented Python package. Numerical agreement is not a claim of byte-identical HTML across machines. The remaining dashboard and Linux advisories, secret-scan review and mitigation limits are recorded in [security review](docs/security_review.md).
 
 ## Repository guide
 

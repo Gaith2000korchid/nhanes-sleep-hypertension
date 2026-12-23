@@ -55,3 +55,7 @@ The offline profile disables networking for the task containers and retains non-
 ## Final audit confirmation
 
 CI #51 and #52 both passed all eight jobs, including the complete connected execution, cache replay, network-disabled fresh offline execution, and rejection of missing/corrupt cache. Use a new image tag for the final revision as shown in the README. The owner-supplied local record remains Phase 11 evidence, not a local replay of Phase 12. See [final audit](final_audit.md).
+
+## Additional runtime security update
+
+The default Dockerfile now applies the verified signed Ubuntu snapshot update after compilation, with an exact package-inventory SHA-256 gate. Candidate run 51378183689 reproduced all 14 aggregate CSV comparisons and the cohort hash with the original Python/R versions. Rebuild under a new image tag. The original base-image digests and historical scientific records remain unchanged; the latest full main CI for the updated default is pending. The separate pruned-image candidate is not yet adopted. See [security review](security_review.md).

@@ -17,5 +17,8 @@ COPY packaging/r-lock.json packaging/install_r.py /opt/packaging/
 RUN mkdir -p /opt/r-library && python /opt/packaging/install_r.py /opt/packaging/r-lock.json --install-only
 RUN python /opt/packaging/install_r.py /opt/packaging/r-lock.json --verify-only && \
     python -c "import sys, pandas; assert sys.version_info[:3] == (3,12,12); print(pandas.__version__)"
+COPY packaging/ubuntu_security_update.sh /opt/packaging/
+RUN sh /opt/packaging/ubuntu_security_update.sh && \
+    python /opt/packaging/install_r.py /opt/packaging/r-lock.json --verify-only
 WORKDIR /workspace
 CMD ["python", "--version"]
