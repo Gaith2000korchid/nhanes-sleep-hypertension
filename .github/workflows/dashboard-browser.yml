@@ -1,0 +1,44 @@
+name: Dashboard browser acceptance
+on:
+  push:
+    paths:
+      - '.github/workflows/dashboard-browser.yml'
+      - 'packaging/browser_smoke.py'
+      - 'src/nhanes_sleep/dashboard.py'
+      - 'app.py'
+      - 'uv.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.10.0 playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: uv sync --locked --no-dev --group dashboard --python 3.12
+      - name: Run actual local dashboard and browser checks
+        run: |
+          set -euo pipefail
+          uv run --locked --no-dev --group dashboard streamlit run app.py --server.address 127.0.0.1 --server.port 8501 > /tmp/streamlit.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8501/_stcore/health
+          python packaging/browser_smoke.py
+          echo "BROWSER_BLOB browser.json $(git hash-object results/browser/browser.json)"
+          sed 's/^/BROWSER_JSON: /' results/browser/browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhanes-dashboard-browser
+          path: results/browser/
+          if-no-files-found: warn
