@@ -1,10 +1,12 @@
 """Known-answer inference and design variance checks."""
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from nhanes_sleep.statistical_audit import (
     compare,
+    compare_replay,
     critical,
     f_p,
     ibeta,
@@ -64,3 +66,18 @@ def test_reference_and_failed_comparison():
     assert np.isnan(values[0,5])
     with pytest.raises(AssertionError):
         compare("changed covariance",[.1],[.2])
+
+
+def test_replay_roundoff_and_changed_values(tmp_path):
+    old = tmp_path/"old"
+    new = tmp_path/"new"
+    old.mkdir()
+    new.mkdir()
+    names = ("coefficients.csv","diagnostics.csv","joint.csv","spline.csv","spline_info.csv")
+    for name in names:
+        pd.DataFrame({"model":["M2"],"n":[10],"value":[.123]}).to_csv(old/name,index=False)
+        pd.DataFrame({"model":["M2"],"n":[10],"value":[.123+1e-13]}).to_csv(new/name,index=False)
+    assert max(compare_replay(old,new).values()) < 1e-10
+    pd.DataFrame({"model":["M2"],"n":[10],"value":[.124]}).to_csv(new/names[0],index=False)
+    with pytest.raises(AssertionError):
+        compare_replay(old,new)

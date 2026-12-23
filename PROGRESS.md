@@ -124,3 +124,5 @@
 ## 2026-12-23 — Phase 7 implementation
 
 - Baseline d612754e7729f6bf7ed45a19247894979f035023, CI #23 succeeded. Independent full-design Taylor sandwich, t/F distributions, natural spline basis and covariance export; synthetic known-answer tests. Phase 7 IMPLEMENTED, awaiting CI.
+
+- CI #24: Python 124 tests passed both interpreters; real regression replay passed within runner. Cross-run byte comparison failed before independent audit because floating point formatting differed. Log comparison showed max numeric differences coefficients 9.95e-14, diagnostics 1.01e-11, joint 3.00e-15, spline 1.07e-14, knots exact; all labels identical. Replaced only cross-run comparison with strict 1e-10 absolute/relative tolerance for floats, exact schema/integer/label checks and regression test. Within-run replay and audit tolerances unchanged. No Phase 6 evidence changed.

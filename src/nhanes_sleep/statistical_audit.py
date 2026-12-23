@@ -132,6 +132,24 @@ def compare(label, actual, expected, *, atol=ATOL, rtol=RTOL):
     return float(np.nanmax(delta)) if np.isfinite(delta).any() else 0.
 
 
+def compare_replay(reference, replay):
+    """Exact schema and labels; tolerant floating-point comparison across runners."""
+    errors = {}
+    for name in ("coefficients.csv","diagnostics.csv","joint.csv","spline.csv","spline_info.csv"):
+        old = pd.read_csv(reference/name)
+        new = pd.read_csv(replay/name)
+        if list(old.columns)!=list(new.columns) or old.shape!=new.shape:
+            raise ValueError(f"{name}: replay schema mismatch")
+        errors[name] = 0.
+        for col in old:
+            if pd.api.types.is_float_dtype(old[col]):
+                delta = compare(name+"/"+col,new[col],old[col],atol=1e-10,rtol=1e-10)
+                errors[name] = max(errors[name],delta)
+            else:
+                pd.testing.assert_series_equal(old[col],new[col],check_exact=True)
+    return errors
+
+
 def audit(raw, reference, generated, out):
     c = pd.read_csv(reference/"coefficients.csv")
     j = pd.read_csv(reference/"joint.csv").set_index("model")
@@ -268,12 +286,15 @@ def main():
     parser.add_argument("--input",type=Path,default=Path("data/processed/cohort.csv"))
     parser.add_argument("--reference",type=Path,default=Path("docs/evidence/phase6"))
     parser.add_argument("--out",type=Path,default=Path("results/statistical_audit"))
+    parser.add_argument("--replay",type=Path,default=Path("results/regression"))
     args = parser.parse_args()
+    replay_errors = compare_replay(args.reference,args.replay)
     raw = load_cohort(args.input,Path("docs/evidence/phase4_cohort.json"))
     args.out.mkdir(parents=True,exist_ok=True)
     subprocess.run(["Rscript","analysis/survey_covariance.R",str(args.input),str(args.out)],
                    check=True)
     result = audit(raw,args.reference,args.out,args.out)
+    _atomic_write(args.out/"replay.json",_json_bytes(replay_errors))
     print(f"Audited {result['coefficient_count']} coefficients, "
           f"{result['covariance_cells']} covariance cells")
 

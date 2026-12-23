@@ -182,19 +182,16 @@ jobs:
 
       - name: Independent full statistical audit and replay
         run: |
-          for f in coefficients.csv diagnostics.csv joint.csv spline.csv spline_info.csv; do
-            cmp "results/regression/$f" "docs/evidence/phase6/$f"
-          done
           uv run --locked --python 3.12 python -m nhanes_sleep.statistical_audit
           cp -r results/statistical_audit /tmp/first_audit
           uv run --locked --python 3.12 python -m nhanes_sleep.statistical_audit
-          for f in audit.json audit.md r_covariance.csv r_basis.csv; do
+          for f in audit.json audit.md r_covariance.csv r_basis.csv replay.json; do
             cmp "/tmp/first_audit/$f" "results/statistical_audit/$f"
           done
           test -z "$(git ls-files data results)"
       - name: Emit verified aggregate statistical audit
         run: |
-          for f in audit.json audit.md r_covariance.csv r_basis.csv; do
+          for f in audit.json audit.md r_covariance.csv r_basis.csv replay.json; do
             echo "AUDIT_BLOB $f $(git hash-object "results/statistical_audit/$f")"
             sed "s/^/AUDIT_$f: /" "results/statistical_audit/$f"
           done
