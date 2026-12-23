@@ -273,12 +273,8 @@ dashboard = [
     { name = "streamlit" },
 ]
 dev = [
-    { name = "altair" },
-    { name = "pillow" },
-    { name = "pyarrow" },
     { name = "pytest" },
     { name = "ruff" },
-    { name = "streamlit" },
 ]
 
 [package.metadata]
@@ -295,12 +291,8 @@ dashboard = [
     { name = "streamlit", specifier = "==1.69.0" },
 ]
 dev = [
-    { name = "altair", specifier = "==5.5.0" },
-    { name = "pillow", specifier = "==13.0.0" },
-    { name = "pyarrow", specifier = "==26.0.1" },
     { name = "pytest", specifier = "==9.0.2" },
     { name = "ruff", specifier = "==0.11.13" },
-    { name = "streamlit", specifier = "==1.69.0" },
 ]
 
 [[package]]

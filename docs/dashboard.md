@@ -7,7 +7,7 @@ uv sync --locked --no-dev --group dashboard
 uv run --locked --no-dev --group dashboard streamlit run app.py
 ```
 
-Open the loopback-only local URL printed by Streamlit. Do not expose this service publicly; the optional dashboard still has one advisory without a listed fix. The application uses the frozen Phase 9 aggregate snapshot; it does not require R, participant records, CDC network access, or a fresh analysis. Phase 10 used Streamlit 1.51.0. The Phase 12 security update pins Streamlit 1.69.0, Altair 5.5.0, Pillow 13.0.0 and PyArrow 26.0.1; the development group includes it so the standard test command runs the application tests.
+Open the loopback-only local URL printed by Streamlit. Do not expose this service publicly; the optional dashboard still has one advisory without a listed fix. The application uses the frozen Phase 9 aggregate snapshot; it does not require R, participant records, CDC network access, or a fresh analysis. Phase 10 used Streamlit 1.51.0. The Phase 12 security update pins Streamlit 1.69.0, Altair 5.5.0, Pillow 13.0.0 and PyArrow 26.0.1; the Phase 12 development group included it. The final security review separates the dashboard from the default developer environment; explicitly select --group dashboard for dashboard tests.
 
 ## Views
 
@@ -24,8 +24,8 @@ All displayed results are precomputed; filters do not redefine domains or fit mo
 ## Validation
 
 ```bash
-uv sync --locked
-uv run --locked pytest tests/test_dashboard.py -q
+uv sync --locked --group dashboard
+uv run --locked --group dashboard pytest tests/test_dashboard.py -q
 ```
 
 The Streamlit AppTest suite exercises all pages, filters, empty selections, non-estimable residual inference, tampered evidence and chart encoding. CI also starts the actual headless Streamlit server and checks its local health endpoint. AppTest checks rendered widget state, not pixel-level visual rendering. Use the local browser for visual review. The dashboard is not a clinical decision tool.

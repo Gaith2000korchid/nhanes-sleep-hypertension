@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-23",
+  "run_id": 51376659974,
+  "artifact_id": 17679659429,
+  "linux": {
+    "status": "findings",
+    "packages_scanned": 273,
+    "reported_package_advisory_records": 10000,
+    "fix_available_count": 7105,
+    "severity_counts": {
+      "CRITICAL": 132,
+      "HIGH": 2093,
+      "MEDIUM": 3802,
+      "LOW": 3973
+    },
+    "report_blob": "aaf2987e7f83224bd64e0aa3548dff3716acf4f5"
+  },
+  "cran": {
+    "status": "pass",
+    "queried_nonbase_versions": 22,
+    "installed_package_entries": 39,
+    "locked_packages": 10,
+    "findings": 0,
+    "r_core": "4.5.2",
+    "report_blob": "7c4280c567d9db0d51ff324f08f2839d84500acf"
+  },
+  "scope": "transcription of CI summaries; complete reports in referenced artifact; R core and source-built binaries outside comprehensive coverage"
+}

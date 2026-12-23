@@ -91,7 +91,7 @@ uv sync --locked --no-dev --group dashboard
 uv run --locked --no-dev --group dashboard streamlit run app.py
 ```
 
-Seven views provide descriptive estimates, regression, splines, sensitivity analyses, margins and provenance. Use trusted aggregate files only and keep the service on loopback. One advisory remains in optional Pillow with no listed fix in the recorded scan; do not deploy publicly.
+Seven views provide descriptive estimates, regression, splines, sensitivity analyses, margins and provenance. Use trusted aggregate files only and keep the service on loopback. One advisory remains in optional Pillow with no listed fix in the recorded scan; do not deploy publicly. The default scientific/developer installation does not include Pillow or Streamlit; install the dashboard group only when needed.
 
 ## Validation and evidence
 
@@ -126,6 +126,9 @@ uv sync --locked
 uv run --locked nhanes-sleep validate-config
 uv run --locked pytest -q
 uv run --locked ruff check .
+# Full suite, including the optional dashboard:
+uv sync --locked --group dashboard
+uv run --locked --group dashboard pytest -q
 ```
 
 ## Limitations and responsible reuse

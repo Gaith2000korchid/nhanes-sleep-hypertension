@@ -4,9 +4,11 @@ import shutil
 from pathlib import Path
 
 import pytest
-from streamlit.testing.v1 import AppTest
 
-from nhanes_sleep.dashboard import (
+pytest.importorskip("streamlit")
+from streamlit.testing.v1 import AppTest  # noqa: E402
+
+from nhanes_sleep.dashboard import (  # noqa: E402, I001
     PAGES,
     contrast_frame,
     forest_chart,

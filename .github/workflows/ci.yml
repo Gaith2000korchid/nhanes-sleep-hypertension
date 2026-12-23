@@ -20,10 +20,18 @@ jobs:
         run: python -m pip install uv==0.10.0
       - name: Verify committed lock
         run: uv lock --check
-      - run: uv sync --locked --python "${{ matrix.python }}"
+      - run: uv sync --locked --group dashboard --python "${{ matrix.python }}"
+      - name: Check isolated default developer environment
+        if: matrix.python == '3.12'
+        env:
+          UV_PROJECT_ENVIRONMENT: /tmp/nhanes-core-env
+        run: |
+          uv sync --locked --python 3.12
+          uv run --locked python -c "import importlib.util as u; assert u.find_spec('PIL') is None and u.find_spec('streamlit') is None; print('CORE_ENV_NO_PILLOW')"
+          uv run --locked pytest -q --ignore=tests/test_dashboard.py
       - name: Verify selected Python
-        run: uv run --locked --python "${{ matrix.python }}" python -c "import sys; assert '.'.join(map(str, sys.version_info[:2])) == '${{ matrix.python }}'; print(sys.version)"
-      - run: uv run --locked --python "${{ matrix.python }}" ruff check .
+        run: uv run --locked --group dashboard --python "${{ matrix.python }}" python -c "import sys; assert '.'.join(map(str, sys.version_info[:2])) == '${{ matrix.python }}'; print(sys.version)"
+      - run: uv run --locked --group dashboard --python "${{ matrix.python }}" ruff check .
       - name: Measure Python statement and branch coverage
         run: |
           uv pip install --python .venv/bin/python --no-deps coverage==7.10.7
@@ -40,7 +48,7 @@ jobs:
             results/coverage/coverage.json
             results/coverage/unit.coverage
           if-no-files-found: error
-      - run: uv run --locked --python "${{ matrix.python }}" nhanes-sleep validate-config
+      - run: uv run --locked --group dashboard --python "${{ matrix.python }}" nhanes-sleep validate-config
       - name: Check ignored data paths
         run: git check-ignore data/raw/demo.xpt data/raw/2017-2018/DEMO_J.metadata.json data/processed/cohort.parquet data/processed/merged_raw.csv results/qc/data_quality.json results/tables/table.csv .env
       - uses: actions/upload-artifact@v4
@@ -302,13 +310,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install uv==0.10.0
-      - run: uv sync --locked --python 3.12
+      - run: uv sync --locked --group dashboard --python 3.12
       - name: Dashboard interaction tests
-        run: uv run --locked --python 3.12 pytest tests/test_dashboard.py -q
+        run: uv run --locked --group dashboard --python 3.12 pytest tests/test_dashboard.py -q
       - name: Start actual Streamlit server and check health
         run: |
           set -euo pipefail
-          uv run --locked --python 3.12 streamlit run app.py --server.address 127.0.0.1 --server.port 8501 > /tmp/streamlit.log 2>&1 &
+          uv run --locked --group dashboard --python 3.12 streamlit run app.py --server.address 127.0.0.1 --server.port 8501 > /tmp/streamlit.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           python - <<'PY'
@@ -329,7 +337,7 @@ jobs:
           PY
       - name: Verify preserved report and aggregate evidence
         run: |
-          uv run --locked --python 3.12 python -c "from pathlib import Path; from nhanes_sleep.dashboard import load_snapshot; d,h,r,m=load_snapshot(Path('docs/evidence')); print('DASHBOARD_INPUTS_VERIFIED', len(h))"
+          uv run --locked --group dashboard --python 3.12 python -c "from pathlib import Path; from nhanes_sleep.dashboard import load_snapshot; d,h,r,m=load_snapshot(Path('docs/evidence')); print('DASHBOARD_INPUTS_VERIFIED', len(h))"
           test -z "$(git ls-files data results)"
       - uses: actions/upload-artifact@v4
         if: always()
