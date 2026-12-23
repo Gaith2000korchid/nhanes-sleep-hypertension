@@ -28,7 +28,7 @@ jobs:
         run: |
           uv pip install --python .venv/bin/python --no-deps coverage==7.10.7
           .venv/bin/python -m coverage run --branch --source=nhanes_sleep -m pytest -q
-          .venv/bin/python -m coverage report --fail-under=60
+          .venv/bin/python -m coverage report --fail-under=65
           mkdir -p results/coverage
           .venv/bin/python -m coverage json -o results/coverage/coverage.json
           python -c "import json; d=json.load(open('results/coverage/coverage.json')); print('COVERAGE_TOTAL', json.dumps(d['totals'], sort_keys=True))"
@@ -62,15 +62,16 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install uv==0.10.0
       - run: uv lock --check
-      - run: uv sync --locked --python 3.12
+      - run: uv sync --locked --no-dev --python 3.12
+      - run: uv pip install --python .venv/bin/python --no-deps coverage==7.10.7
       - name: Download official XPT files
         run: |
-          uv run --locked --python 3.12 nhanes-sleep ingest --reference-manifest docs/evidence/nhanes_2017_2018_manifest.json | tee /tmp/acquisition.json
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli ingest --reference-manifest docs/evidence/nhanes_2017_2018_manifest.json | tee /tmp/acquisition.json
           python -c "import json; d=json.load(open('/tmp/acquisition.json')); assert d['download']==6 and d['cache']==0"
           cp results/qc/source_manifest.json /tmp/first_manifest.json
       - name: Offline cache replay and byte comparison
         run: |
-          uv run --locked --python 3.12 nhanes-sleep ingest --offline --reference-manifest docs/evidence/nhanes_2017_2018_manifest.json | tee /tmp/replay.json
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli ingest --offline --reference-manifest docs/evidence/nhanes_2017_2018_manifest.json | tee /tmp/replay.json
           python -c "import json; d=json.load(open('/tmp/replay.json')); assert d['download']==0 and d['cache']==6"
           cmp /tmp/first_manifest.json results/qc/source_manifest.json
       - name: Emit aggregate manifest evidence
@@ -85,11 +86,11 @@ jobs:
 
       - name: Real six-source quality merge and deterministic replay
         run: |
-          uv run --locked --python 3.12 nhanes-sleep quality
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli quality
           cp results/qc/data_quality.json /tmp/first_quality.json
           cp results/qc/data_quality.md /tmp/first_quality.md
           sha256sum data/processed/merged_raw.csv > /tmp/merged.sha256
-          uv run --locked --python 3.12 nhanes-sleep quality
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli quality
           cmp /tmp/first_quality.json results/qc/data_quality.json
           cmp /tmp/first_quality.md results/qc/data_quality.md
           sha256sum --check /tmp/merged.sha256
@@ -112,11 +113,11 @@ jobs:
       - name: Real cohort construction and deterministic replay
         run: |
           cmp results/qc/data_quality.json docs/evidence/phase3_data_quality.json
-          uv run --locked --python 3.12 nhanes-sleep cohort
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli cohort
           cp results/qc/cohort.json /tmp/first_cohort.json
           cp results/qc/cohort.md /tmp/first_cohort.md
           sha256sum data/processed/cohort.csv > /tmp/cohort.sha256
-          uv run --locked --python 3.12 nhanes-sleep cohort
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli cohort
           cmp /tmp/first_cohort.json results/qc/cohort.json
           cmp /tmp/first_cohort.md results/qc/cohort.md
           sha256sum --check /tmp/cohort.sha256
@@ -149,9 +150,9 @@ jobs:
       - name: Real weighted descriptive analysis and replay
         run: |
           cmp results/qc/cohort.json docs/evidence/phase4_cohort.json
-          uv run --locked --python 3.12 nhanes-sleep describe
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli describe
           cp -r results/descriptive /tmp/first_descriptive
-          uv run --locked --python 3.12 nhanes-sleep describe
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli describe
           for f in estimates.csv verification.json report.md prevalence.svg benchmark.svg; do
             cmp "/tmp/first_descriptive/$f" "results/descriptive/$f"
           done
@@ -173,9 +174,9 @@ jobs:
       - name: Real survey regression and deterministic replay
         run: |
           cmp results/descriptive/estimates.csv docs/evidence/phase5/estimates.csv
-          uv run --locked --python 3.12 nhanes-sleep regress
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli regress
           cp -r results/regression /tmp/first_regression
-          uv run --locked --python 3.12 nhanes-sleep regress
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.cli regress
           for f in coefficients.csv diagnostics.csv joint.csv spline.csv spline_info.csv verification.json forest.svg spline.svg report.md; do
             cmp "/tmp/first_regression/$f" "results/regression/$f"
           done
@@ -194,9 +195,9 @@ jobs:
 
       - name: Independent full statistical audit and replay
         run: |
-          uv run --locked --python 3.12 python -m nhanes_sleep.statistical_audit
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.statistical_audit
           cp -r results/statistical_audit /tmp/first_audit
-          uv run --locked --python 3.12 python -m nhanes_sleep.statistical_audit
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.statistical_audit
           for f in audit.json audit.md r_covariance.csv r_basis.csv replay.json; do
             cmp "/tmp/first_audit/$f" "results/statistical_audit/$f"
           done
@@ -217,9 +218,9 @@ jobs:
         run: Rscript analysis/survey_sensitivity.R --self-test
       - name: Real sensitivity analysis and deterministic replay
         run: |
-          uv run --locked --python 3.12 python -m nhanes_sleep.sensitivity
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.sensitivity
           cp -r results/sensitivity /tmp/first_sensitivity
-          uv run --locked --python 3.12 python -m nhanes_sleep.sensitivity
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.sensitivity
           for f in sensitivity.csv diagnostics.csv nonlinearity.csv margins.csv margin_covariance.csv selection.csv verification.json report.md forest.svg margins.svg; do
             cmp "/tmp/first_sensitivity/$f" "results/sensitivity/$f"
           done
@@ -238,15 +239,27 @@ jobs:
 
       - name: Render live scientific report
         run: |
-          uv run --locked --python 3.12 python -m nhanes_sleep.reporting --live
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.reporting --live
           cp -r results/report /tmp/first_report
-          uv run --locked --python 3.12 python -m nhanes_sleep.reporting --live
+          .venv/bin/python -m coverage run --append --branch --source=nhanes_sleep -m nhanes_sleep.reporting --live
           cmp /tmp/first_report/report.html results/report/report.html
           cmp /tmp/first_report/report_manifest.json results/report/report_manifest.json
       - uses: actions/upload-artifact@v4
         with:
           name: nhanes-live-report
           path: results/report/
+          if-no-files-found: error
+
+      - name: Record real-data Python execution coverage separately
+        run: |
+          mkdir -p results/coverage
+          .venv/bin/python -m coverage report
+          .venv/bin/python -m coverage json -o results/coverage/real.json
+          python -c "import json; d=json.load(open('results/coverage/real.json')); print('REAL_COVERAGE_TOTAL', json.dumps(d['totals'], sort_keys=True))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-data-coverage
+          path: results/coverage/real.json
           if-no-files-found: error
 
   reporting:

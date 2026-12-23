@@ -1,4 +1,4 @@
-name: Resolve targeted dashboard security update
+name: Resolve targeted dashboard security update and compatibility
 on:
   push:
     paths:

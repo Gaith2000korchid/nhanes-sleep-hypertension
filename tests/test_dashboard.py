@@ -18,7 +18,8 @@ ROOT = Path("docs/evidence")
 
 
 def app(page="Overview"):
-    at = AppTest.from_file("app.py", default_timeout=30).run()
+    script = Path(__file__).resolve().parents[1] / "app.py"
+    at = AppTest.from_file(str(script), default_timeout=30).run()
     if page != "Overview":
         at.sidebar.radio(key="view").set_value(page).run()
     assert not at.exception
