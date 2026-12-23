@@ -196,3 +196,5 @@
 ## 2026-12-23 — Phase 12 implementation
 
 - Added test-only coverage measurement with an initial 60% combined branch/statement floor; synthetic merge-to-cohort integration, strict offline seed layout, task-identity and exit-status checks, isolated network-disabled Nextflow execution and two negative offline runs. All prior statistical tolerances and evidence unchanged. Phase 12 IMPLEMENTED, pending CI.
+
+- Added immutable evidence and tracked-file policy, effective container restriction probe and separate Python runtime/dashboard dependency advisory scan. A scanner success is not a clean vulnerability verdict; findings must be reported. R/system CVE scan and content-based secret scanning remain outside this check.

@@ -7,3 +7,5 @@ Offline execution uses a complete cache directory with exactly the six XPT files
 Negative tests modify disposable cache copies only. Never commit or upload those copies or raw work logs. Scientific hashes and tolerances are unchanged.
 
 Status: implementation pending CI evidence.
+
+Repository audit checks preserved Git blobs against the phase 11 local-documentation commit, including scientific R scripts, configuration and uv.lock; forbids tracked participant-data paths and credential-type filenames. This is a path policy, not a content-based secret scan. A runtime probe verifies non-root UID, zero effective capabilities, no-new-privileges and loopback-only network. Python runtime and dashboard packages are scanned by pinned pip-audit against the advisory service; findings are reported rather than silently ignored. An incomplete scan fails CI. Findings require review and may block security sign-off even if the scanner job completes. R packages and the system image are not covered by this Python advisory scan; no comprehensive penetration-test claim.

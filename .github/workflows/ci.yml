@@ -344,6 +344,13 @@ jobs:
           docker image inspect "nhanes-sleep:$GITHUB_SHA" --format '{{.Id}}'
           docker run --rm "nhanes-sleep:$GITHUB_SHA" python --version
           docker run --rm "nhanes-sleep:$GITHUB_SHA" Rscript -e 'library(survey); print(sessionInfo())'
+      - name: Verify effective offline container restrictions
+        run: |
+          mkdir -p results/offline
+          docker run --rm -i --network none --cap-drop=ALL --security-opt=no-new-privileges \
+            -u "$(id -u):$(id -g)" -e HOME=/tmp "nhanes-sleep:$GITHUB_SHA" python - \
+            < packaging/probe_container.py > results/offline/container_controls.json
+          cat results/offline/container_controls.json
       - name: Execute full containerized NHANES workflow
         run: |
           mkdir -p results/nextflow
@@ -402,7 +409,7 @@ jobs:
           echo '{"status":"pass","rejected":["missing","corrupt"],"published_on_failure":false}' > results/offline/negative.json
       - name: Emit phase 12 offline evidence
         run: |
-          for f in verification.json negative.json; do
+          for f in verification.json negative.json container_controls.json; do
             p="results/offline/$f"
             echo "P12_BLOB $f $(git hash-object "$p")"
             sed "s/^/P12_$f: /" "$p"
@@ -413,6 +420,7 @@ jobs:
           path: |
             results/offline/verification.json
             results/offline/negative.json
+            results/offline/container_controls.json
             results/offline/trace.tsv
           if-no-files-found: error
       - name: Emit verified workflow evidence
@@ -431,4 +439,39 @@ jobs:
             results/nextflow/trace-first.tsv
             results/nextflow/trace-resume.tsv
             results/nextflow/resume.json
+          if-no-files-found: error
+
+  integrity-and-dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.10.0 pip-audit==2.9.0
+      - name: Verify immutable historical evidence and tracked-file boundaries
+        run: |
+          mkdir -p results/audit
+          python packaging/audit_repository.py results/audit/repository.json
+      - name: Scan resolved Python runtime and dashboard dependencies
+        run: |
+          uv lock --check
+          uv export --locked --no-dev --group dashboard --no-emit-project --no-hashes > /tmp/requirements.txt
+          rc=0
+          pip-audit --no-deps --disable-pip -r /tmp/requirements.txt --format json --output /tmp/advisories.json || rc=$?
+          python packaging/summarize_advisories.py /tmp/advisories.json "$rc" results/audit/advisories.json
+      - name: Emit audit evidence
+        run: |
+          for f in repository.json advisories.json; do
+            p="results/audit/$f"
+            echo "P12_BLOB $f $(git hash-object "$p")"
+            sed "s/^/P12_$f: /" "$p"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhanes-integrity-audit
+          path: results/audit/
           if-no-files-found: error
