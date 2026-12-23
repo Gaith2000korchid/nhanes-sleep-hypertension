@@ -45,8 +45,8 @@ After building the image and obtaining the verified six-source cache, run a fres
 
 ```bash
 mkdir -p results/offline
-NXF_OFFLINE=true NXF_VER=25.10.1 nextflow run main.nf -profile docker_offline \\
-  --image nhanes-sleep:phase11 --raw_cache /absolute/path/to/validated/cache \\
+NXF_OFFLINE=true NXF_VER=25.10.1 nextflow run main.nf -profile docker_offline \
+  --image nhanes-sleep:phase11 --raw_cache /absolute/path/to/validated/cache \
   --outdir results/offline -work-dir work/offline -with-trace results/offline/trace.tsv
 ```
 

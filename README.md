@@ -2,7 +2,7 @@
 
 **Reproducible epidemiology · Complex survey inference · Scientific data engineering**
 
-A personal, AI-assisted research portfolio project using the public NHANES 2017–2018 survey. It combines a transparent epidemiological analysis with a reproducible Python/R workflow, from official source files to audited aggregate results.
+A personal research portfolio project using the public NHANES 2017–2018 survey. It combines a transparent epidemiological analysis with a reproducible Python/R workflow, from official source files to audited aggregate results.
 
 **Status (23 December 2026): portfolio finalized; technical acceptance passed, with a documented security reserve for the optional local dashboard.** This is not a peer-reviewed study, a clinical tool or a predictive model.
 
@@ -61,8 +61,8 @@ From the repository root:
 ```bash
 docker build --platform linux/amd64 -t nhanes-sleep:phase13 .
 mkdir -p results/final-online
-NXF_VER=25.10.1 nextflow run main.nf -profile docker \\
-  --image nhanes-sleep:phase13 --outdir results/final-online \\
+NXF_VER=25.10.1 nextflow run main.nf -profile docker \
+  --image nhanes-sleep:phase13 --outdir results/final-online \
   -work-dir work/final-online -with-trace results/final-online/trace-first.tsv
 ```
 
@@ -72,9 +72,9 @@ For a fresh, network-disabled run, provide a verified cache directory containing
 
 ```bash
 mkdir -p results/final-offline
-NXF_OFFLINE=true NXF_VER=25.10.1 nextflow run main.nf -profile docker_offline \\
-  --image nhanes-sleep:phase13 --raw_cache /absolute/path/to/validated/cache \\
-  --outdir results/final-offline -work-dir work/final-offline \\
+NXF_OFFLINE=true NXF_VER=25.10.1 nextflow run main.nf -profile docker_offline \
+  --image nhanes-sleep:phase13 --raw_cache /absolute/path/to/validated/cache \
+  --outdir results/final-offline -work-dir work/final-offline \
   -with-trace results/final-offline/trace.tsv
 ```
 
@@ -134,7 +134,7 @@ Single cross-sectional cycle; self-reported sleep interval, one BP examination v
 
 Only aggregate artifacts are tracked and published. Public-use respondent-level source and derived data stay in ignored local work/data directories; no claim of anonymization beyond the source release or comprehensive security certification. No software license has been selected; do not assume an open-source license. Jupyter notebooks were not delivered; the CLI, report and dashboard are the implemented interfaces.
 
-Maintainer: **Gaith Korchid**. Personal portfolio work with AI-assisted development and documented execution checks.
+Maintainer: **Gaith Korchid**. Methods, results, limitations and reproducibility checks are documented in the repository.
 
 ### Sources
 
