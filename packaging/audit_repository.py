@@ -80,7 +80,8 @@ def audit():
     evidence = sum(p.startswith("docs/evidence/") for p in baseline)
     return {"status": "pass", "baseline": BASELINE, "protected_paths": len(baseline),
             "preserved_evidence_files": evidence, "forbidden_tracked_paths": 0,
-            "tracked_symlinks": 0, "scientific_lock_entries_preserved": sorted(old_runtime["packages"])}
+            "tracked_symlinks": 0,
+            "scientific_lock_entries_preserved": sorted(old_runtime["packages"])}
 
 
 if __name__ == "__main__":
