@@ -1,0 +1,81 @@
+name: Evaluate Ubuntu security update candidate
+on:
+  push:
+    paths:
+      - '.github/workflows/ubuntu-candidate.yml'
+      - 'packaging/ubuntu_security_overlay.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NXF_VER: '25.10.1'
+      NXF_ANSI_LOG: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Generate candidate Dockerfile without changing the historical runtime
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          original=Path("Dockerfile").read_text()
+          needle="WORKDIR /workspace"
+          assert original.count(needle)==1
+          replacement="COPY packaging/ubuntu_security_overlay.sh /opt/packaging/\nRUN sh /opt/packaging/ubuntu_security_overlay.sh\n"+needle
+          Path("/tmp/Dockerfile.candidate").write_text(original.replace(needle,replacement))
+          ignore=Path(".dockerignore")
+          ignore.write_text(ignore.read_text()+"\n!packaging/ubuntu_security_overlay.sh\n")
+          PY
+          docker build --platform linux/amd64 -f /tmp/Dockerfile.candidate -t "nhanes-candidate:$GITHUB_SHA" .
+          docker run --rm "nhanes-candidate:$GITHUB_SHA" python /opt/packaging/install_r.py /opt/packaging/r-lock.json --verify-only
+      - name: Record actual package inventory
+        run: |
+          mkdir -p results/platform
+          docker run --rm "nhanes-candidate:$GITHUB_SHA" cat /opt/packaging/ubuntu-packages.tsv > results/platform/ubuntu-packages.tsv
+          echo "UBUNTU_INVENTORY_SHA256 $(sha256sum results/platform/ubuntu-packages.tsv | cut -d' ' -f1)"
+          echo "UBUNTU_INVENTORY_BLOB $(git hash-object results/platform/ubuntu-packages.tsv)"
+      - name: Scan updated Ubuntu and R packages
+        run: |
+          mkdir -p /tmp/trivy-cache /tmp/image-scan
+          docker save "nhanes-candidate:$GITHUB_SHA" -o /tmp/image-scan/image.tar
+          docker pull aquasec/trivy:0.77.0
+          scanner=$(docker image inspect aquasec/trivy:0.77.0 --format '{{index .RepoDigests 0}}')
+          docker run --rm -v /tmp/image-scan:/scan:ro -v /tmp/trivy-cache:/root/.cache \
+            "$scanner" image --input /scan/image.tar --scanners vuln --pkg-types os \
+            --list-all-pkgs --format json --exit-code 0 > /tmp/trivy-report.json
+          python packaging/audit_platform.py "nhanes-candidate:$GITHUB_SHA" /tmp/trivy-report.json results/platform
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ("linux","cran"):
+              d=json.loads(Path(f"results/platform/{name}.json").read_text())
+              print("CANDIDATE_PLATFORM_SUMMARY", name, json.dumps({k:v for k,v in d.items() if k not in ("findings","inventory")}))
+          PY
+      - name: Install pinned Nextflow
+        run: |
+          curl -fsSL https://github.com/nextflow-io/nextflow/releases/download/v25.10.1/nextflow -o /tmp/nextflow
+          chmod +x /tmp/nextflow
+          echo /tmp >> "$GITHUB_PATH"
+      - name: Reproduce actual scientific results in candidate
+        run: |
+          mkdir -p results/candidate
+          nextflow run main.nf -profile docker --image "nhanes-candidate:$GITHUB_SHA" \
+            --outdir results/candidate -work-dir work/candidate -with-trace results/candidate/trace.tsv
+          test -s results/candidate/publication/workflow_verification.json
+          cat results/candidate/publication/workflow_verification.json
+          echo "CANDIDATE_SCIENCE_PASS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ubuntu-security-candidate
+          path: |
+            results/platform/
+            results/candidate/publication/workflow_verification.json
+            /tmp/trivy-report.json
+          if-no-files-found: warn
