@@ -220,3 +220,5 @@
 ## Additional final security review
 
 CI #53/#54 reported one format-based scanner hit in immutable phase13/audit.json. Added sanitized diagnostic without suppressing the finding, and a separate actual-image Ubuntu/CRAN advisory audit with fail-on-findings gate. Pillow official advisory still has no listed fixed release. No evidence, scientific code, runtime lock, or visibility changed. Pending CI results.
+
+- CI #55 diagnosis isolated a Secret Keyword hit on the public history-scan status in phase13/audit.json, line 74. Added an exact immutable-blob/fingerprint review gate and a redacted full reachable-history scan; added preservation gate for all 54 pre-review evidence blobs. No blanket exclusions or evidence edits.

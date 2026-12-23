@@ -9,3 +9,5 @@ A separate platform CI workflow builds the unchanged pinned analysis image and s
 Sources: https://github.com/advisories/GHSA-rr9w-vmjp-9cg9 ; https://pypi.org/project/pillow/ ; https://google.github.io/osv.dev/data/ ; https://trivy.dev/docs/latest/guide/scanner/vulnerability/ .
 
 Status: new platform scan and secret diagnosis pending execution.
+
+Diagnostic CI #55 identifies Secret Keyword at line 74 of the frozen Phase 13 audit record. This line records a public history-scan status, not a credential. The new gate verifies the exact immutable blob, detector, line and scanner fingerprint against the literal status before counting it as a reviewed false positive. All other findings still fail. Added a redacted Gitleaks v8.30.1 scan of reachable Git history, and protection of all 54 pre-review evidence blobs. Results pending.

@@ -7,6 +7,7 @@ import tomllib
 from pathlib import Path, PurePosixPath
 
 BASELINE = "c1285266a125595a7a7f2aedfea8c50df80efb57"
+FINAL_EVIDENCE_BASELINE = "19119f20bd70b8abcaa88cd4e988e91e3dfeebcf"
 
 
 def git(*args):
@@ -65,6 +66,10 @@ def runtime_projection(lock):
 def audit():
     baseline = {p: v for p, v in tree(BASELINE).items() if protected(p)}
     current = tree("HEAD")
+    final_evidence = {p: v for p, v in tree(FINAL_EVIDENCE_BASELINE).items()
+                      if p.startswith("docs/evidence/")}
+    if any(current.get(p) != v for p, v in final_evidence.items()):
+        raise ValueError("Final audit evidence changed")
     if any(current.get(p) != v for p, v in baseline.items()):
         raise ValueError("Protected historical evidence, code or lock changed")
     original_lock = tomllib.loads(git("show", BASELINE + ":uv.lock").decode())
@@ -80,6 +85,7 @@ def audit():
     evidence = sum(p.startswith("docs/evidence/") for p in baseline)
     return {"status": "pass", "baseline": BASELINE, "protected_paths": len(baseline),
             "preserved_evidence_files": evidence, "forbidden_tracked_paths": 0,
+            "final_evidence_files_preserved": len(final_evidence),
             "tracked_symlinks": 0,
             "scientific_lock_entries_preserved": sorted(old_runtime["packages"])}
 

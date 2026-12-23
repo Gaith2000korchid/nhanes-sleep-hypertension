@@ -467,6 +467,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -479,18 +480,37 @@ jobs:
         run: |
           detect-secrets scan --no-verify --disable-plugin HexHighEntropyString \
             --disable-plugin Base64HighEntropyString > /tmp/secret-scan.json
-          python packaging/diagnose_secret_scan.py /tmp/secret-scan.json
-          python - <<'PY'
+          python packaging/review_secret_scan.py /tmp/secret-scan.json results/audit/secrets.json
+      - name: Scan reachable Git history with redaction
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/history-scan
+          docker pull ghcr.io/gitleaks/gitleaks:v8.30.1
+          scanner=$(docker image inspect ghcr.io/gitleaks/gitleaks:v8.30.1 --format '{{index .RepoDigests 0}}')
+          rc=0
+          docker run --rm --network none -v "$PWD:/repo:ro" -v /tmp/history-scan:/out \
+            "$scanner" git --redact=100 --no-banner --log-opts=--all --report-format json \
+            --report-path /out/report.json /repo > /tmp/gitleaks.log 2>&1 || rc=$?
+          python - "$rc" "$scanner" <<'PY'
           import json
+          import subprocess
+          import sys
           from pathlib import Path
-          report = json.loads(Path("/tmp/secret-scan.json").read_text())
-          findings = {p: len(items) for p, items in report["results"].items() if items}
-          if findings:
-              print("SECRET_REVIEW_PATHS", json.dumps(findings, sort_keys=True))
-              raise SystemExit("Secret scan requires review")
-          result = {"status": "pass", "findings": 0, "scope": "tracked files, format-based plugins",
-                    "entropy_plugins_disabled": True, "remote_verification": False}
-          Path("results/audit/secrets.json").write_text(json.dumps(result, indent=2)+"\n")
+          rc = int(sys.argv[1])
+          report = Path("/tmp/history-scan/report.json")
+          if rc not in (0,1) or not report.is_file():
+              raise SystemExit("History scanner did not complete")
+          findings = json.loads(report.read_text()) or []
+          if findings or rc != 0:
+              print("HISTORY_REVIEW_PATHS", json.dumps([
+                  {"file":x["File"], "rule":x["RuleID"], "commit":x["Commit"]}
+                  for x in findings]))
+              raise SystemExit("History finding requires review")
+          result = {"status":"pass","findings":0,"scanner":sys.argv[2],
+                    "reachable_commits":int(subprocess.check_output(["git","rev-list","--all","--count"])),
+                    "scope":"reachable Git history in full CI checkout; default Gitleaks rules"}
+          Path("results/audit/history.json").write_text(json.dumps(result, indent=2)+"\n")
+          print("HISTORY_SCAN_PASS", result["reachable_commits"])
           PY
       - name: Scan resolved Python runtime and dashboard dependencies
         run: |
@@ -514,7 +534,7 @@ jobs:
           python packaging/advisory_policy.py results/audit/runtime.json results/audit/advisories.json results/audit/policy.json
       - name: Emit audit evidence
         run: |
-          for f in repository.json runtime.json advisories.json policy.json secrets.json; do
+          for f in repository.json runtime.json advisories.json policy.json secrets.json history.json; do
             p="results/audit/$f"
             echo "P12_BLOB $f $(git hash-object "$p")"
             sed "s/^/P12_$f: /" "$p"
