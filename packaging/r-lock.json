@@ -1,0 +1,54 @@
+{
+  "r_version": "4.5.2",
+  "packages": [
+    {
+      "package": "lattice",
+      "version": "0.22-7",
+      "url": "https://cran.r-project.org/src/contrib/Archive/lattice/lattice_0.22-7.tar.gz",
+      "sha256": "400fa62b95e90410d52a36cee2ddeb025dd49695e55fe3db709fe60886bff9f7",
+      "bytes": 598622
+    },
+    {
+      "package": "Matrix",
+      "version": "1.7-4",
+      "url": "https://cran.r-project.org/src/contrib/Archive/Matrix/Matrix_1.7-4.tar.gz",
+      "sha256": "7b131ecb6a21ff09a33691dac7bf8a7bc2eab9fd1dd09ef14856d74346eb4779",
+      "bytes": 2485182
+    },
+    {
+      "package": "survival",
+      "version": "3.8-3",
+      "url": "https://cran.r-project.org/src/contrib/Archive/survival/survival_3.8-3.tar.gz",
+      "sha256": "dcab05a57d37a561c7426f6213d49852dc4f462180dd28b5325ff4b6a5e59915",
+      "bytes": 9537074
+    },
+    {
+      "package": "DBI",
+      "version": "1.4.0",
+      "url": "https://cran.r-project.org/src/contrib/DBI_1.4.0.tar.gz",
+      "sha256": "c7ecd8c0e14fa8aa6db2973d5a6068a58bb45f0a5a4cb8c8fcbbbba6d0c62791",
+      "bytes": 752708
+    },
+    {
+      "package": "mitools",
+      "version": "2.7",
+      "url": "https://cran.r-project.org/src/contrib/mitools_2.7.tar.gz",
+      "sha256": "805584eae67e1e9c5af8a707d5d7c8f75a4453cbc0206cf9eaad0b3cf8596deb",
+      "bytes": 294986
+    },
+    {
+      "package": "Rcpp",
+      "version": "1.1.2",
+      "url": "https://cran.r-project.org/src/contrib/Rcpp_1.1.2.tar.gz",
+      "sha256": "2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3",
+      "bytes": 1892159
+    },
+    {
+      "package": "survey",
+      "version": "4.5",
+      "url": "https://cran.r-project.org/src/contrib/survey_4.5.tar.gz",
+      "sha256": "8a2ab01759f9acf6000274255edf00e342dfbf320a39fb76d42594e4d262b519",
+      "bytes": 2417046
+    }
+  ]
+}

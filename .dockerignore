@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!packaging/
+!packaging/r-lock.json
+!packaging/install_r.py

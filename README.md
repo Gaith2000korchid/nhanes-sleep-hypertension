@@ -128,3 +128,12 @@ uv run --locked --no-dev --group dashboard streamlit run app.py
 Seven views cover cohort, prevalence, Table 1, regression, spline, sensitivity, predictive margins and provenance. Filters select existing estimates, not refits. See [dashboard documentation](docs/dashboard.md). No participant records or R installation needed.
 
 Verified Phase 10 ([CI run 35](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51319710646)): 149 Python tests on both interpreters, including 14 application tests; actual Streamlit server returned HTTP 200 on its health and root endpoints. All 22 aggregate inputs and the report match the published manifest. All 38 previous evidence blobs remain unchanged. See [verification record](docs/evidence/phase10/verification.json). The app is run locally; no public hosting or pixel-level browser review has been performed.
+
+## Containerized workflow (Phase 11)
+
+```bash
+docker build --platform linux/amd64 -t nhanes-sleep:phase11 .
+NXF_VER=25.10.1 nextflow run main.nf -profile docker --outdir results/nextflow
+```
+
+See [workflow documentation](docs/workflow.md) for version locks, offline inputs, cache, aggregate publication and execution checks. The workflow retains individual data only in the local work directory.

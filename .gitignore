@@ -43,3 +43,6 @@ dist/
 !docs/evidence/phase8/margins.csv
 !docs/evidence/phase8/margin_covariance.csv
 !docs/evidence/phase8/selection.csv
+
+# Nextflow execution metadata (local only).
+.nextflow.log*
