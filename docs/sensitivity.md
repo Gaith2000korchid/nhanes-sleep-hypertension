@@ -12,3 +12,7 @@ Predictive margins (M2): set each respondent's sleep category in turn, retain th
 Only aggregate outputs published. No new dependencies. Within-run deterministic replay. Independently check all sleep coefficient and SE contrasts, nonlinear test, and margin covariance. Full Phase 7 covariance audit still applies to frozen primary models.
 
 Additional independent checks compare Student intervals, p-values, joint Wald tests, residual-df alternatives and the frozen M2 estimate. A second SVG displays the marginal prevalence with uncertainty.
+
+## Verified execution
+
+[CI run 30](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51311088787) succeeded. [Full report](evidence/phase8/report.md), [all estimates](evidence/phase8/sensitivity.csv), [diagnostics](evidence/phase8/diagnostics.csv), [nonlinear test](evidence/phase8/nonlinearity.csv), [predictive margins](evidence/phase8/margins.csv), [joint margin covariance](evidence/phase8/margin_covariance.csv), [selection](evidence/phase8/selection.csv), [verification](evidence/phase8/verification.json), [forest](evidence/phase8/forest.svg), [marginal prevalence figure](evidence/phase8/margins.svg). Nominal weekend and M0 available-case findings are exploratory, sensitive to residual-df convention, and not adjusted for multiple testing. The weekday primary result is unchanged; differences in nominal significance are not direct evidence of a difference between effects.

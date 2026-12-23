@@ -35,3 +35,11 @@ dist/
 # Verified aggregate Phase 7 covariance and public spline-grid evidence only.
 !docs/evidence/phase7/r_covariance.csv
 !docs/evidence/phase7/r_basis.csv
+
+# Verified aggregate Phase 8 evidence only.
+!docs/evidence/phase8/sensitivity.csv
+!docs/evidence/phase8/diagnostics.csv
+!docs/evidence/phase8/nonlinearity.csv
+!docs/evidence/phase8/margins.csv
+!docs/evidence/phase8/margin_covariance.csv
+!docs/evidence/phase8/selection.csv

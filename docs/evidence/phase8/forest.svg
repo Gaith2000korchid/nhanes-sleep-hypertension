@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="580">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172b42">
+<text x="20" y="26" font-size="21">Sensitivity analysis: survey logistic ORs</text>
+<text x="20" y="47" font-size="12">Blue: short; orange: long. 95% design-df CI.</text>
+<path d="M455.67 59 V545" stroke="#888" stroke-dasharray="4 4"/>
+<text x="20" y="73" font-size="12">primary</text>
+<path d="M400.80 64 H508.65" stroke="#286b82"/>
+<circle cx="454.73" cy="64" r="3" fill="#286b82"/>
+<path d="M390.99 74 H604.91" stroke="#b65c36"/>
+<circle cx="497.95" cy="74" r="3" fill="#b65c36"/>
+<text x="20" y="103" font-size="12">threshold_140_90</text>
+<path d="M436.56 94 H597.82" stroke="#286b82"/>
+<circle cx="517.19" cy="94" r="3" fill="#286b82"/>
+<path d="M439.51 104 H665.25" stroke="#b65c36"/>
+<circle cx="552.38" cy="104" r="3" fill="#b65c36"/>
+<text x="20" y="133" font-size="12">first_three</text>
+<path d="M398.89 124 H510.99" stroke="#286b82"/>
+<circle cx="454.94" cy="124" r="3" fill="#286b82"/>
+<path d="M390.95 134 H601.97" stroke="#b65c36"/>
+<circle cx="496.46" cy="134" r="3" fill="#b65c36"/>
+<text x="20" y="163" font-size="12">two_pairs</text>
+<path d="M401.75 154 H510.05" stroke="#286b82"/>
+<circle cx="455.90" cy="154" r="3" fill="#286b82"/>
+<path d="M392.76 164 H606.48" stroke="#b65c36"/>
+<circle cx="499.62" cy="164" r="3" fill="#b65c36"/>
+<text x="20" y="193" font-size="12">zero_diastolic</text>
+<path d="M402.25 184 H511.34" stroke="#286b82"/>
+<circle cx="456.80" cy="184" r="3" fill="#286b82"/>
+<path d="M391.71 194 H607.40" stroke="#b65c36"/>
+<circle cx="499.55" cy="194" r="3" fill="#b65c36"/>
+<text x="20" y="223" font-size="12">zero_diastolic_common</text>
+<path d="M402.50 214 H511.40" stroke="#286b82"/>
+<circle cx="456.95" cy="214" r="3" fill="#286b82"/>
+<path d="M392.06 224 H607.72" stroke="#b65c36"/>
+<circle cx="499.89" cy="224" r="3" fill="#b65c36"/>
+<text x="20" y="253" font-size="12">exclude_pregnancy</text>
+<path d="M398.46 244 H507.24" stroke="#286b82"/>
+<circle cx="452.85" cy="244" r="3" fill="#286b82"/>
+<path d="M392.56 254 H615.61" stroke="#b65c36"/>
+<circle cx="504.08" cy="254" r="3" fill="#b65c36"/>
+<text x="20" y="283" font-size="12">weekend</text>
+<path d="M417.11 274 H631.86" stroke="#286b82"/>
+<circle cx="524.48" cy="274" r="3" fill="#286b82"/>
+<path d="M456.41 284 H619.78" stroke="#b65c36"/>
+<circle cx="538.09" cy="284" r="3" fill="#b65c36"/>
+<text x="20" y="313" font-size="12">weekday_common</text>
+<path d="M399.72 304 H510.34" stroke="#286b82"/>
+<circle cx="455.03" cy="304" r="3" fill="#286b82"/>
+<path d="M381.18 314 H601.28" stroke="#b65c36"/>
+<circle cx="491.23" cy="314" r="3" fill="#b65c36"/>
+<text x="20" y="343" font-size="12">weekend_common</text>
+<path d="M419.13 334 H635.54" stroke="#286b82"/>
+<circle cx="527.34" cy="334" r="3" fill="#286b82"/>
+<path d="M455.77 344 H620.42" stroke="#b65c36"/>
+<circle cx="538.10" cy="344" r="3" fill="#b65c36"/>
+<text x="20" y="373" font-size="12">M0_complete</text>
+<path d="M449.81 364 H533.77" stroke="#286b82"/>
+<circle cx="491.79" cy="364" r="3" fill="#286b82"/>
+<path d="M447.81 374 H671.72" stroke="#b65c36"/>
+<circle cx="559.77" cy="374" r="3" fill="#b65c36"/>
+<text x="20" y="403" font-size="12">M0_available</text>
+<path d="M447.79 394 H541.95" stroke="#286b82"/>
+<circle cx="494.87" cy="394" r="3" fill="#286b82"/>
+<path d="M456.14 404 H644.74" stroke="#b65c36"/>
+<circle cx="550.44" cy="404" r="3" fill="#b65c36"/>
+<text x="20" y="433" font-size="12">M1_complete</text>
+<path d="M439.45 424 H535.78" stroke="#286b82"/>
+<circle cx="487.61" cy="424" r="3" fill="#286b82"/>
+<path d="M425.02 434 H625.05" stroke="#b65c36"/>
+<circle cx="525.04" cy="434" r="3" fill="#b65c36"/>
+<text x="20" y="463" font-size="12">M1_available</text>
+<path d="M447.46 454 H539.76" stroke="#286b82"/>
+<circle cx="493.61" cy="454" r="3" fill="#286b82"/>
+<path d="M432.38 464 H603.23" stroke="#b65c36"/>
+<circle cx="517.81" cy="464" r="3" fill="#b65c36"/>
+<text x="20" y="493" font-size="12">M2_extended</text>
+<path d="M400.02 484 H511.43" stroke="#286b82"/>
+<circle cx="455.72" cy="484" r="3" fill="#286b82"/>
+<path d="M391.58 494 H606.05" stroke="#b65c36"/>
+<circle cx="498.82" cy="494" r="3" fill="#b65c36"/>
+<text x="20" y="523" font-size="12">M3_extended</text>
+<path d="M386.49 514 H502.37" stroke="#286b82"/>
+<circle cx="444.43" cy="514" r="3" fill="#286b82"/>
+<path d="M424.04 524 H614.19" stroke="#b65c36"/>
+<circle cx="519.11" cy="524" r="3" fill="#b65c36"/>
+<text x="250.00" y="565" text-anchor="middle" font-size="12">0.5</text>
+<text x="370.31" y="565" text-anchor="middle" font-size="12">0.75</text>
+<text x="455.67" y="565" text-anchor="middle" font-size="12">1</text>
+<text x="575.98" y="565" text-anchor="middle" font-size="12">1.5</text>
+<text x="661.35" y="565" text-anchor="middle" font-size="12">2</text>
+</g>
+</svg>

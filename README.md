@@ -2,7 +2,7 @@
 
 A reproducible, cross-sectional epidemiological analysis of public NHANES 2017–2018 data.
 
-**Status: independent statistical audit validated (Phase 7); sensitivity analyses pending.**
+**Status: sensitivity analyses and predictive margins validated (Phase 8); integrated reporting and packaging pending.**
 
 ## Research question
 
@@ -103,3 +103,9 @@ Verified Phase 7 ([CI run 26](https://github.com/Gaith2000korchid/nhanes-sleep-h
 ## Sensitivity and marginal prevalence (Phase 8)
 
 Run `uv run --locked python -m nhanes_sleep.sensitivity` after cohort construction. See [methods](docs/sensitivity.md).
+
+Verified Phase 8 ([CI run 30](https://github.com/Gaith2000korchid/nhanes-sleep-hypertension/actions/runs/51311088787)): 16 models, 32 sleep contrasts, separate nonlinear Wald test (p=0.4411), adjusted marginal prevalence short 48.64%, reference 48.70%, long 51.44%. The primary result is unchanged. Long weekend sleep has nominal p=0.0482, but residual-df p=0.1206; exploratory and uncorrected for multiplicity, not robust evidence. Available-case unadjusted long sleep also reaches nominal p=0.0490, but not with residual df. See [report](docs/evidence/phase8/report.md), [methods](docs/sensitivity.md), and [verification](docs/evidence/phase8/verification.json).
+
+![Sensitivity forest plot](docs/evidence/phase8/forest.svg)
+
+![Adjusted prevalence](docs/evidence/phase8/margins.svg)

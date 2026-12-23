@@ -1,0 +1,13 @@
+{
+  "baseline_max_error": 1.9984014443252818e-15,
+  "contrasts": 32,
+  "margin_covariance_max_error": 6.919378264802489e-16,
+  "margin_max_abs_error": 8.160139230994901e-13,
+  "max_abs_inference_error": 6.394884621840902e-14,
+  "max_abs_log_or_error": 1.887379141862766e-15,
+  "max_abs_se_error": 3.9968028886505635e-15,
+  "max_abs_wald_error": 5.3734794391857577e-14,
+  "nonlinear_max_error": 2.964295475749168e-14,
+  "status": "pass",
+  "variants": 16
+}
