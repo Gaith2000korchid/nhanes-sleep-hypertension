@@ -26,7 +26,7 @@ This observational analysis will estimate associations, not causal effects or in
 
 ## Project ownership
 
-Personal portfolio project maintained by Gaith Korchid. AI-assisted development is used; scientific decisions, implementation and results require review and verification.
+Personal research project maintained by Gaith Korchid. Methods, results, limitations and reproducibility checks are documented in the repository.
 
 ## Developer quickstart
 
